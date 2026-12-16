@@ -1,0 +1,57 @@
+const http = require("http");
+const fs = require("fs/promises");
+const path = require("path");
+
+const port = Number(process.env.PORT) || 3000;
+const publicFiles = new Map([
+  ["/", ["index.html", "text/html; charset=utf-8"]],
+  ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
+  ["/cards.json", ["cards.json", "application/json; charset=utf-8"]],
+]);
+
+const server = http.createServer(async (req, res) => {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    res.end("Method Not Allowed\n");
+    return;
+  }
+
+  let pathname;
+  try {
+    pathname = new URL(req.url, "http://localhost").pathname;
+  } catch {
+    res.writeHead(400);
+    res.end("Bad Request\n");
+    return;
+  }
+
+  const file = publicFiles.get(pathname);
+  if (!file) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not Found\n");
+    return;
+  }
+
+  try {
+    const body = await fs.readFile(path.join(__dirname, file[0]));
+    res.writeHead(200, {
+      "Content-Type": file[1],
+      "X-Content-Type-Options": "nosniff",
+    });
+    res.end(req.method === "HEAD" ? undefined : body);
+  } catch (error) {
+    console.error(`Unable to serve ${file[0]}:`, error);
+    res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Internal Server Error\n");
+  }
+});
+
+server.listen(port, "127.0.0.1", () => {
+  console.log(`Server running at http://127.0.0.1:${port}/`);
+});
+
+server.on("error", (error) => {
+  console.error("Unable to start server:", error);
+  process.exitCode = 1;
+});

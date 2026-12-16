@@ -1,0 +1,13 @@
+{
+  "name": "dontmemorise",
+  "version": "1.0.0",
+  "description": "ibdp physics revision applet",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "section": "A1: Kinematics",
+    "level": "Standard and Higher Level",
+    "eq": "v = u + at",
+    "vars": [
+      {"symbol": "v", "name": "v", "meaning": "final velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
+      {"symbol": "u", "name": "u", "meaning": "initial velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
+      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"},
+      {"symbol": "t", "name": "t", "meaning": "time interval", "unit": "\\mathrm{s}"}
+    ]
+  },
+  {
+    "section": "A1: Kinematics",
+    "level": "Standard and Higher Level",
+    "eq": "s = ut + \\frac{1}{2}at^2",
+    "vars": [
+      {"symbol": "s", "name": "s", "meaning": "displacement", "unit": "\\mathrm{m}"},
+      {"symbol": "u", "name": "u", "meaning": "initial velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
+      {"symbol": "t", "name": "t", "meaning": "time interval", "unit": "\\mathrm{s}"},
+      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"}
+    ]
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F = ma",
+    "vars": [
+      {"symbol": "F", "name": "F", "meaning": "resultant force", "unit": "\\mathrm{N}"},
+      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
+      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"}
+    ]
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "p = mv",
+    "vars": [
+      {"symbol": "p", "name": "p", "meaning": "momentum", "unit": "\\mathrm{kg\\,m\\,s^{-1}}"},
+      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
+      {"symbol": "v", "name": "v", "meaning": "velocity", "unit": "\\mathrm{m\\,s^{-1}}"}
+    ]
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "E_k = \\frac{1}{2}mv^2",
+    "vars": [
+      {"symbol": "E_k", "name": "E sub k", "meaning": "kinetic energy", "unit": "\\mathrm{J}"},
+      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
+      {"symbol": "v", "name": "v", "meaning": "speed", "unit": "\\mathrm{m\\,s^{-1}}"}
+    ]
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\tau = rF\\sin\\theta",
+    "vars": [
+      {"symbol": "\\tau", "name": "tau", "meaning": "torque about the pivot", "unit": "\\mathrm{N\\,m}"},
+      {"symbol": "r", "name": "r", "meaning": "distance from pivot to point of force application", "unit": "\\mathrm{m}"},
+      {"symbol": "F", "name": "F", "meaning": "force magnitude", "unit": "\\mathrm{N}"},
+      {"symbol": "\\theta", "name": "theta", "meaning": "angle between r and F", "unit": null}
+    ]
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\tau = I\\alpha",
+    "vars": [
+      {"symbol": "\\tau", "name": "tau", "meaning": "net torque", "unit": "\\mathrm{N\\,m}"},
+      {"symbol": "I", "name": "I", "meaning": "moment of inertia", "unit": "\\mathrm{kg\\,m^2}"},
+      {"symbol": "\\alpha", "name": "alpha", "meaning": "angular acceleration", "unit": "\\mathrm{rad\\,s^{-2}}"}
+    ]
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "Q = mc\\Delta T",
+    "vars": [
+      {"symbol": "Q", "name": "Q", "meaning": "thermal energy transferred", "unit": "\\mathrm{J}"},
+      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
+      {"symbol": "c", "name": "c", "meaning": "specific heat capacity", "unit": "\\mathrm{J\\,kg^{-1}\\,K^{-1}}"},
+      {"symbol": "\\Delta T", "name": "delta T", "meaning": "change in temperature", "unit": "\\mathrm{K}"}
+    ]
+  },
+  {
+    "section": "C2: Wave Model",
+    "level": "Standard and Higher Level",
+    "eq": "v = f\\lambda",
+    "vars": [
+      {"symbol": "v", "name": "v", "meaning": "wave speed", "unit": "\\mathrm{m\\,s^{-1}}"},
+      {"symbol": "f", "name": "f", "meaning": "frequency", "unit": "\\mathrm{Hz}"},
+      {"symbol": "\\lambda", "name": "lambda", "meaning": "wavelength", "unit": "\\mathrm{m}"}
+    ]
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Standard and Higher Level",
+    "eq": "F = \\frac{GMm}{r^2}",
+    "vars": [
+      {"symbol": "F", "name": "F", "meaning": "gravitational force magnitude", "unit": "\\mathrm{N}"},
+      {"symbol": "G", "name": "G", "meaning": "Newtonian constant of gravitation", "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"},
+      {"symbol": "M,\\,m", "name": "M and m", "meaning": "masses of the two bodies", "unit": "\\mathrm{kg}"},
+      {"symbol": "r", "name": "r", "meaning": "distance between their centres", "unit": "\\mathrm{m}"}
+    ]
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Standard and Higher Level",
+    "eq": "F = qE",
+    "vars": [
+      {"symbol": "F", "name": "F", "meaning": "electric force", "unit": "\\mathrm{N}"},
+      {"symbol": "q", "name": "q", "meaning": "charge", "unit": "\\mathrm{C}"},
+      {"symbol": "E", "name": "E", "meaning": "electric field strength", "unit": "\\mathrm{N\\,C^{-1}}"}
+    ]
+  },
+  {
+    "section": "D3: Motion in Electric and Magnetic Fields",
+    "level": "Standard and Higher Level",
+    "eq": "F = qvB\\sin\\theta",
+    "vars": [
+      {"symbol": "F", "name": "F", "meaning": "magnetic force magnitude on the moving charge", "unit": "\\mathrm{N}"},
+      {"symbol": "q", "name": "q", "meaning": "charge", "unit": "\\mathrm{C}"},
+      {"symbol": "v", "name": "v", "meaning": "speed of the charge", "unit": "\\mathrm{m\\,s^{-1}}"},
+      {"symbol": "B", "name": "B", "meaning": "magnetic flux density", "unit": "\\mathrm{T}"},
+      {"symbol": "\\theta", "name": "theta", "meaning": "angle between velocity and magnetic field", "unit": null}
+    ]
+  }
+]
