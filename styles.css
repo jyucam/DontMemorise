@@ -79,7 +79,7 @@ select {
 	padding: 11px 42px 11px 13px;
 	border: 1px solid var(--soft-jet);
 	border-radius: 10px;
-	background-color: var(--platinum);
+	background-color: white;
 	color: var(--jet-black);
 	font-weight: 650;
 	cursor: pointer;
@@ -167,7 +167,7 @@ select option {
 .topic-filter summary {
 	color: var(--jet-black);
 	font-size: .9rem;
-	font-weight: 750;
+	font-weight: 700;
 	cursor: pointer;
 }
 
@@ -293,7 +293,7 @@ select option {
 
 button {
 	font: inherit;
-	font-weight: 750;
+	font-weight: 700;
 	border: 0;
 	border-radius: 8px;
 	padding: 11px 15px;
@@ -304,7 +304,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-	outline: 3px solid var(--blush-rose);
+	outline: 3px solid var(--slate-blue);
 	outline-offset: 2px;
 }
 
