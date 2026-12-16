@@ -12,13 +12,12 @@
 	<main class="app">
 		<div class="eyebrow">IB Diploma Physics · Active recall</div>
 		<h1>Equation flashcards</h1>
-		<p class="lead">Choose topics and a course level, then practise each equation by recalling what its variables mean.</p>
+		<p class="lead">Choose topics, a course level, and a card count, then generate a deck to start practising.</p>
 
 		<section class="filters" aria-label="Deck filters">
 			<div class="filter-controls">
 				<label class="level-filter">My level
 					<select id="level">
-						<option value="all">All levels</option>
 						<option value="SL">Standard Level (SL)</option>
 						<option value="HL">Higher Level (HL)</option>
 					</select>
@@ -29,13 +28,17 @@
 			</div>
 			<details class="topic-filter" open>
 				<summary id="topicsSummary">Topics</summary>
-				<p class="filter-hint">Cards from any selected topic are included. Changing a filter generates a new random set.</p>
+				<p class="filter-hint">Cards from any selected topic are included.</p>
 				<div class="topic-actions">
 					<button class="tertiary" id="selectAllTopics" type="button">Select all</button>
 					<button class="tertiary" id="clearTopics" type="button">Clear selection</button>
 				</div>
 				<div class="topic-options" id="topicOptions"></div>
 			</details>
+			<div class="generate-controls">
+				<button class="primary" id="generateDeck" type="button" disabled>Generate deck</button>
+				<span>Filters only apply when you generate a new deck.</span>
+			</div>
 		</section>
 
 		<section class="card" aria-live="polite">
@@ -47,7 +50,6 @@
 				<div class="buttons">
 					<button class="primary" id="reveal" type="button" disabled>Reveal meanings</button>
 					<button class="secondary" id="next" type="button" disabled>Next card</button>
-					<button class="secondary" id="random" type="button" disabled>Random card</button>
 					<button class="secondary" id="clear" type="button" disabled>Clear answers</button>
 				</div>
 			</div>
@@ -61,6 +63,7 @@
 		const studyContent=document.querySelector('#studyContent');
 		const level=document.querySelector('#level');
 		const cardCount=document.querySelector('#cardCount');
+		const generateDeckButton=document.querySelector('#generateDeck');
 		const topicOptions=document.querySelector('#topicOptions');
 		const topicsSummary=document.querySelector('#topicsSummary');
 		const status=document.querySelector('#status');
@@ -100,29 +103,38 @@
 			}
 			return result;
 		}
-		function updateDeck(){
+		function updateTopicSummary(){
 			const topics=selectedTopics();
 			topicsSummary.textContent=`Topics (${topics.length} selected)`;
+		}
+		function clearDeck(message){
+			deck=[];
+			current=-1;
+			meaningsVisible=false;
+			studyContent.classList.add('hidden');
+			sectionBadge.textContent='';
+			count.textContent='';
+			actionButtons.forEach(button=>button.disabled=true);
+			status.textContent=message;
+		}
+		function filtersChanged(){
+			updateTopicSummary();
+			status.textContent=deck.length
+				?'Filters changed. Your current deck is unchanged until you generate a new one.'
+				:'Your deck is empty. Choose your filters and generate a deck to begin.';
+		}
+		function generateDeck(){
+			const topics=selectedTopics();
 			const matchingCards=cards.map((card,index)=>({card,index})).filter(item=>
 				topics.some(topic=>topic===item.card.section)&&matchesLevel(item.card)
 			);
 			if(matchingCards.length===0){
-				deck=[];
-				studyContent.classList.add('hidden');
-				sectionBadge.textContent='';
-				count.textContent='';
-				status.textContent='No cards match these filters. Select at least one topic and a level with cards.';
-				actionButtons.forEach(button=>button.disabled=true);
+				status.textContent='No cards match these filters. Your current deck has been kept.';
 				return;
 			}
 			const requestedCount=cardCount.valueAsNumber;
 			if(!Number.isInteger(requestedCount)||requestedCount<1){
-				deck=[];
-				studyContent.classList.add('hidden');
-				sectionBadge.textContent='';
-				count.textContent='';
-				status.textContent='Enter a whole number of cards greater than zero.';
-				actionButtons.forEach(button=>button.disabled=true);
+				status.textContent='Enter a whole number of cards greater than zero. Your current deck has been kept.';
 				return;
 			}
 			const generatedCount=Math.min(requestedCount,matchingCards.length);
@@ -176,11 +188,6 @@
 			const position=deck.findIndex(item=>item.index===current);
 			render(deck[(position+1)%deck.length].index);
 		}
-		function showRandom(){
-			const options=deck.filter(item=>item.index!==current);
-			const pool=options.length?options:deck;
-			render(pool[Math.floor(Math.random()*pool.length)].index);
-		}
 		function revealMeanings(){
 			meaningsVisible=!meaningsVisible;
 			document.querySelectorAll('.meaning').forEach(answer=>answer.classList.toggle('hidden',!meaningsVisible));
@@ -188,20 +195,20 @@
 			status.textContent=meaningsVisible?'Reference meanings are shown beside each answer box.':'Reference meanings are hidden.';
 		}
 
-		level.addEventListener('change',updateDeck);
-		cardCount.addEventListener('change',updateDeck);
-		topicOptions.addEventListener('change',updateDeck);
+		level.addEventListener('change',filtersChanged);
+		cardCount.addEventListener('change',filtersChanged);
+		topicOptions.addEventListener('change',filtersChanged);
 		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
 			topicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
-			updateDeck();
+			filtersChanged();
 		});
 		document.querySelector('#clearTopics').addEventListener('click',()=>{
 			topicOptions.querySelectorAll('input').forEach(input=>input.checked=false);
-			updateDeck();
+			filtersChanged();
 		});
+		generateDeckButton.addEventListener('click',generateDeck);
 		document.querySelector('#reveal').addEventListener('click',revealMeanings);
 		document.querySelector('#next').addEventListener('click',showNext);
-		document.querySelector('#random').addEventListener('click',showRandom);
 		document.querySelector('#clear').addEventListener('click',()=>{
 			document.querySelectorAll('#variables input').forEach(input=>input.value='');
 			status.textContent='Your answers have been cleared.';
@@ -214,12 +221,14 @@
 				cards=data;
 				cardCount.max=String(cards.length);
 				renderTopics();
-				updateDeck();
+				updateTopicSummary();
+				generateDeckButton.disabled=false;
+				status.textContent='Your deck is empty. Choose your filters and generate a deck to begin.';
 			})
 			.catch(error=>{
 				console.error('Unable to load flashcards:',error);
-				studyContent.classList.add('hidden');
-				status.textContent='Unable to load flashcards. Check that cards.json is available and served over HTTP.';
+				generateDeckButton.disabled=true;
+				clearDeck('Unable to load flashcards. Check that cards.json is available and served over HTTP.');
 			});
 	</script>
 </body>
