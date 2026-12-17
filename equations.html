@@ -276,10 +276,10 @@
 			status.textContent='Your answers have been cleared.';
 		});
 
-		fetch('cards.json')
+		fetch('equations.json')
 			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
 			.then(data=>{
-				if(!Array.isArray(data)||data.length===0)throw new Error('cards.json must contain a non-empty array');
+				if(!Array.isArray(data)||data.length===0)throw new Error('equations.json must contain a non-empty array');
 				if(!data.every(card=>typeof card.description==='string'&&card.description.trim())){
 					throw new Error('Every card must have a non-empty description');
 				}
@@ -293,7 +293,7 @@
 			.catch(error=>{
 				console.error('Unable to load flashcards:',error);
 				generateDeckButton.disabled=true;
-				clearDeck('Unable to load flashcards. Check that cards.json is available and served over HTTP.');
+				clearDeck('Unable to load flashcards. Check that equations.json is available and served over HTTP.');
 			});
 	</script>
 </body>
