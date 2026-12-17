@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>IB Physics Definition Flashcards — Don't Memorise</title>
+	<link rel="icon" type="image/x-icon" href="/favicon.ico">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+	<link rel="stylesheet" href="styles.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="site-brand" href="/" aria-label="Don't Memorise home"><span class="brand-mark">D</span>Don't Memorise</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/equations.html">Equations</a>
+			<a href="/definitions.html" aria-current="page">Definitions</a>
+		</nav>
+	</header>
+	<main class="app">
+		<div class="eyebrow">IB Diploma Physics · Active recall</div>
+		<h1>Definition flashcards</h1>
+		<p class="lead">Recall the definition for each physics term. Reveal the answer when you're ready.</p>
+
+		<section class="filters" aria-label="Deck filters">
+			<div class="filter-controls">
+				<label class="level-filter">My level
+					<select id="level">
+						<option value="SL">Standard Level (SL)</option>
+						<option value="HL">Higher Level (HL)</option>
+					</select>
+				</label>
+				<label class="quantity-filter">Cards to generate
+					<input id="cardCount" type="number" min="1" value="12" step="1">
+				</label>
+			</div>
+			<details class="topic-filter" open>
+				<summary id="topicsSummary">Topics</summary>
+				<p class="filter-hint">Cards from any selected topic are included.</p>
+				<div class="topic-actions">
+					<button class="tertiary" id="selectAllTopics" type="button">Select all</button>
+					<button class="tertiary" id="clearTopics" type="button">Clear selection</button>
+				</div>
+				<div class="topic-options" id="topicOptions"></div>
+			</details>
+			<div class="generate-controls">
+				<button class="primary" id="generateDeck" type="button" disabled>Generate deck</button>
+				<span>Filters only apply when you generate a new deck.</span>
+			</div>
+		</section>
+
+		<section class="card" aria-live="polite">
+			<div class="cardtop"><span class="badge" id="sectionBadge"></span><span class="count" id="count"></span></div>
+			<div id="studyContent" class="hidden">
+				<div class="flashcard">
+					<div class="flashcard-face">
+						<p class="flashcard-prompt">What does this term mean?</p>
+						<div class="flashcard-term" id="term" aria-label="Flashcard term"></div>
+						<div id="answer" class="hidden">
+							<p class="flashcard-meaning" id="definition"></p>
+						</div>
+					</div>
+				</div>
+				<div class="flashcard-actions">
+					<button class="primary" id="reveal" type="button" disabled>Reveal definition</button>
+					<button class="secondary" id="prev" type="button" disabled>Previous</button>
+					<button class="secondary" id="next" type="button" disabled>Next</button>
+				</div>
+			</div>
+			<p class="status" id="status" role="status">Loading flashcards…</p>
+		</section>
+		<p class="note">Terminology and definitions reproduced from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough. Check your current course materials for authoritative syllabus wording. In definitions.json, wrap inline equations in <code>$$...$$</code> and bold text in <code>**...**</code>.</p>
+	</main>
+	<script>
+		const level=document.querySelector('#level');
+		const cardCount=document.querySelector('#cardCount');
+		const generateButton=document.querySelector('#generateDeck');
+		const topicOptions=document.querySelector('#topicOptions');
+		const topicsSummary=document.querySelector('#topicsSummary');
+		const status=document.querySelector('#status');
+		const studyContent=document.querySelector('#studyContent');
+		const buttons=[...document.querySelectorAll('.flashcard-actions button')];
+		let cards=[];
+		let deck=[];
+		let position=0;
+		let answerVisible=false;
+
+		function selectedTopics(){
+			return [...topicOptions.querySelectorAll('input:checked')].map(input=>input.value);
+		}
+
+		function updateTopicSummary(){
+			topicsSummary.textContent=`Topics (${selectedTopics().length} selected)`;
+		}
+
+		function renderTopics(){
+			const topics=[...new Set(cards.map(card=>card.topic))];
+			topics.forEach((topic,index)=>{
+				const label=document.createElement('label');
+				label.className='topic-option';
+				const checkbox=document.createElement('input');
+				checkbox.type='checkbox';
+				checkbox.value=topic;
+				checkbox.checked=true;
+				checkbox.id=`topic-${index}`;
+				label.htmlFor=checkbox.id;
+				label.append(checkbox,document.createTextNode(topic));
+				topicOptions.append(label);
+			});
+			updateTopicSummary();
+		}
+
+		function cardMatchesLevel(card){
+			return level.value==='HL'||card.level==='SL';
+		}
+
+		function shuffle(items){
+			const result=[...items];
+			for(let index=result.length-1;index>0;index--){
+				const other=Math.floor(Math.random()*(index+1));
+				[result[index],result[other]]=[result[other],result[index]];
+			}
+			return result;
+		}
+
+		function renderDefinition(source){
+			const definition=document.querySelector('#definition');
+			definition.replaceChildren();
+			source.split(/(\*\*[\s\S]+?\*\*)/g).forEach(part=>{
+				if(part.startsWith('**')&&part.endsWith('**')&&part.length>4){
+					const bold=document.createElement('strong');
+					bold.textContent=part.slice(2,-2);
+					definition.append(bold);
+				}else{
+					definition.append(document.createTextNode(part));
+				}
+			});
+			renderMathInElement(definition,{
+						delimiters:[{left:'$$',right:'$$',display:false}],
+				throwOnError:false
+			});
+		}
+
+		function renderCard(){
+			const card=deck[position];
+			answerVisible=false;
+			document.querySelector('#sectionBadge').textContent=`${card.topic} · ${card.level==='SL'?'Standard Level':'Higher Level'}`;
+			document.querySelector('#count').textContent=`${position+1} / ${deck.length}`;
+			const term=document.querySelector('#term');
+			term.textContent=card.term;
+			term.setAttribute('aria-label',card.term);
+			renderDefinition(card.definition);
+			const answer=document.querySelector('#answer');
+			answer.classList.add('hidden');
+			document.querySelector('#reveal').textContent='Reveal definition';
+			status.textContent='';
+			studyContent.classList.remove('hidden');
+		}
+
+		function generateDeck(){
+			const topics=selectedTopics();
+			const matching=cards.filter(card=>topics.includes(card.topic)&&cardMatchesLevel(card));
+			if(matching.length===0){
+				status.textContent='No cards match these filters. Your current deck has been kept.';
+				return;
+			}
+			const requested=cardCount.valueAsNumber;
+			if(!Number.isInteger(requested)||requested<1){
+				status.textContent='Enter a whole number of cards greater than zero. Your current deck has been kept.';
+				return;
+			}
+			deck=shuffle(matching).slice(0,Math.min(requested,matching.length));
+			position=0;
+			buttons.forEach(button=>button.disabled=false);
+			renderCard();
+			status.textContent=`Generated ${deck.length} of ${matching.length} matching cards.`;
+		}
+
+		function changeCard(offset){
+			position=(position+offset+deck.length)%deck.length;
+			renderCard();
+		}
+
+		level.addEventListener('change',()=>{updateTopicSummary();status.textContent='Filters changed. Generate a new deck to apply them.'});
+		cardCount.addEventListener('change',()=>{status.textContent='Card count changed. Generate a new deck to apply it.'});
+		topicOptions.addEventListener('change',()=>{updateTopicSummary();status.textContent='Filters changed. Generate a new deck to apply them.'});
+		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
+			topicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
+			updateTopicSummary();
+			status.textContent='All topics selected.';
+		});
+		document.querySelector('#clearTopics').addEventListener('click',()=>{
+			topicOptions.querySelectorAll('input').forEach(input=>input.checked=false);
+			updateTopicSummary();
+			status.textContent='Topic selection cleared.';
+		});
+		generateButton.addEventListener('click',generateDeck);
+		document.querySelector('#reveal').addEventListener('click',()=>{
+			answerVisible=!answerVisible;
+			document.querySelector('#answer').classList.toggle('hidden',!answerVisible);
+			document.querySelector('#reveal').textContent=answerVisible?'Hide definition':'Reveal definition';
+			status.textContent=answerVisible?'Definition revealed.':'Definition hidden.';
+		});
+		document.querySelector('#prev').addEventListener('click',()=>changeCard(-1));
+		document.querySelector('#next').addEventListener('click',()=>changeCard(1));
+
+		fetch('definitions.json')
+			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
+			.then(data=>{
+				if(!data||typeof data!=='object'||!Array.isArray(data.definitions)||data.definitions.length===0){
+					throw new Error('definitions.json must contain a non-empty definitions array');
+				}
+				const definitions=data.definitions;
+				if(!definitions.every(card=>
+					typeof card.topic==='string'&&
+					(card.level==='SL'||card.level==='HL')&&
+					typeof card.term==='string'&&card.term.trim()&&
+					typeof card.definition==='string'&&card.definition.trim()
+				)){
+					throw new Error('Every definition must include a topic, SL/HL level, term, and non-empty definition');
+				}
+				cards=definitions;
+				cardCount.max=String(cards.length);
+				renderTopics();
+				generateButton.disabled=false;
+				status.textContent='Choose your filters and generate a deck to begin.';
+			})
+			.catch(error=>{
+				console.error('Unable to load definition flashcards:',error);
+				status.textContent='Unable to load flashcards. Check that definitions.json is available and served over HTTP.';
+			});
+	</script>
+</body>
+</html>

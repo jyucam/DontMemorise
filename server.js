@@ -6,8 +6,11 @@ const port = Number(process.env.PORT) || 3000;
 const publicFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+  ["/equations.html", ["equations.html", "text/html; charset=utf-8"]],
+  ["/definitions.html", ["definitions.html", "text/html; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/cards.json", ["cards.json", "application/json; charset=utf-8"]],
+  ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
 ]);
 
 const server = http.createServer(async (req, res) => {
