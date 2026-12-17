@@ -67,7 +67,8 @@ label {
 }
 
 select,
-input {
+input,
+textarea {
 	font: inherit;
 }
 
@@ -229,13 +230,51 @@ select option {
 	padding: 35px 0 20px;
 	font-size: clamp(2rem, 8vw, 3.3rem);
 	text-align: center;
-	overflow-x: auto;
+	overflow-x: hidden;
+}
+
+.equation.equation-long {
+	font-size: clamp(1.55rem, 6vw, 2.5rem);
+}
+
+.equation.equation-extra-long {
+	font-size: clamp(1.25rem, 5vw, 2rem);
+}
+
+.equation-description {
+	margin: 0 0 20px;
+	padding: 12px 14px;
+	border-left: 3px solid var(--slate-blue);
+	border-radius: 0 8px 8px 0;
+	background: var(--lavender-veil);
+	font-size: .9rem;
+	line-height: 1.5;
 }
 
 .prompt {
 	text-align: center;
 	color: var(--muted-jet);
 	margin: 0 0 19px;
+}
+
+.phenomenon-response {
+	display: grid;
+	gap: 7px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.phenomenon-response label {
+	font-size: .9rem;
+}
+
+.phenomenon-response textarea {
+	width: 100%;
+	min-height: 84px;
+	padding: 11px 12px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 8px;
+	resize: vertical;
 }
 
 .variables {
@@ -246,18 +285,20 @@ select option {
 
 .variable-row {
 	display: grid;
-	grid-template-columns: 52px minmax(0, 1fr) minmax(220px, .8fr);
+	grid-template-columns: var(--symbol-width, 52px) minmax(0, 1fr) minmax(220px, .8fr);
 	align-items: center;
 	gap: 12px;
 }
 
 .symbol {
 	display: flex;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: center;
 	min-height: 44px;
+	min-width: 0;
 	text-align: center;
-	font: 700 1.2rem Georgia, serif;
+	font: 700 1rem Georgia, serif;
+	overflow: hidden;
 }
 
 .variable-row input {
@@ -303,6 +344,7 @@ button {
 button:focus-visible,
 select:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
 	outline: 3px solid var(--slate-blue);
 	outline-offset: 2px;
@@ -360,7 +402,7 @@ button:disabled {
 	}
 
 	.variable-row {
-		grid-template-columns: 34px minmax(0, 1fr) minmax(90px, .9fr);
+		grid-template-columns: var(--symbol-width, 34px) minmax(0, 1fr) minmax(90px, .9fr);
 		gap: 6px;
 	}
 

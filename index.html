@@ -13,7 +13,7 @@
 	<main class="app">
 		<div class="eyebrow">IB Diploma Physics · Active recall</div>
 		<h1>Equation flashcards</h1>
-		<p class="lead">Choose topics, a course level, and a card count, then generate a deck to start practising.</p>
+		<p class="lead">Want to use your data booklet but forget what each variable means? Practice writing down what each variable means now!</p>
 
 		<section class="filters" aria-label="Deck filters">
 			<div class="filter-controls">
@@ -48,8 +48,14 @@
 				<div class="equation" id="equation"></div>
 				<p class="prompt">Write a meaning for every variable in its own row.</p>
 				<div class="variables" id="variables"></div>
+				<div class="phenomenon-response">
+					<label for="phenomenonAnswer">Describe the phenomenon this equation describes</label>
+					<textarea id="phenomenonAnswer" rows="3" placeholder="Your description…" autocomplete="off"></textarea>
+				</div>
+				<p class="equation-description hidden" id="equationDescription"></p>
 				<div class="buttons">
 					<button class="primary" id="reveal" type="button" disabled>Reveal meanings</button>
+					<button class="secondary" id="prev" type="button" disabled>Previous card</button>
 					<button class="secondary" id="next" type="button" disabled>Next card</button>
 					<button class="secondary" id="clear" type="button" disabled>Clear answers</button>
 				</div>
@@ -153,7 +159,15 @@
 			meaningsVisible=false;
 			sectionBadge.textContent=`${card.section} · ${card.level}`;
 			count.textContent=`${position+1} / ${deck.length}`;
-			katex.render(card.eq,document.querySelector('#equation'),{displayMode:true,throwOnError:false});
+			const description=document.querySelector('#equationDescription');
+			description.textContent=card.description;
+			description.classList.add('hidden');
+			const equation=document.querySelector('#equation');
+			equation.classList.remove('equation-long','equation-extra-long');
+			if(card.eq.length>120)equation.classList.add('equation-extra-long');
+			else if(card.eq.length>70)equation.classList.add('equation-long');
+			katex.render(card.eq,equation,{displayMode:true,throwOnError:false});
+			requestAnimationFrame(fitEquation);
 			const box=document.querySelector('#variables');
 			box.replaceChildren();
 			card.vars.forEach((variable,variableIndex)=>{
@@ -167,7 +181,7 @@
 				input.type='text';
 				input.autocomplete='off';
 				input.id=`answer-${index}-${variableIndex}`;
-				input.setAttribute('aria-label',`Your definition of ${variable.name}`);
+				input.setAttribute('aria-label',`Your definition of ${variable.symbol}`);
 				input.placeholder='Your definition…';
 				const answer=document.createElement('span');
 				answer.className='meaning hidden';
@@ -181,9 +195,38 @@
 				row.append(symbol,input,answer);
 				box.append(row);
 			});
+			requestAnimationFrame(fitVariableRows);
 			document.querySelector('#reveal').textContent='Reveal meanings';
 			status.textContent='';
 			studyContent.classList.remove('hidden');
+		}
+		function fitVariableRows(){
+			const rows=[...document.querySelectorAll('.variable-row')];
+			const widths=rows.map(row=>{
+				const symbol=row.querySelector('.symbol');
+				const katexContent=symbol.querySelector('.katex');
+				return katexContent
+					?katexContent.getBoundingClientRect().width
+					:Math.ceil(symbol.scrollWidth);
+			});
+			const sharedWidth=Math.ceil(Math.max(0,...widths))+16;
+			rows.forEach(row=>{
+				row.style.setProperty('--symbol-width',`${sharedWidth}px`);
+			});
+		}
+		function fitEquation(){
+			const equation=document.querySelector('#equation');
+			const available=Math.floor(equation.clientWidth);
+			if(!available)return;
+			const rendered=equation.scrollWidth;
+			if(rendered>available){
+				const current=parseFloat(getComputedStyle(equation).fontSize);
+				equation.style.fontSize=`${Math.max(12,Math.floor(current*available/rendered*0.96))}px`;
+			}
+		}
+		function showPrev(){
+			const position=deck.findIndex(item=>item.index===current);
+			render(deck[(position-1+deck.length)%deck.length].index);
 		}
 		function showNext(){
 			const position=deck.findIndex(item=>item.index===current);
@@ -192,6 +235,7 @@
 		function revealMeanings(){
 			meaningsVisible=!meaningsVisible;
 			document.querySelectorAll('.meaning').forEach(answer=>answer.classList.toggle('hidden',!meaningsVisible));
+			document.querySelector('#equationDescription').classList.toggle('hidden',!meaningsVisible);
 			document.querySelector('#reveal').textContent=meaningsVisible?'Hide meanings':'Reveal meanings';
 			status.textContent=meaningsVisible?'Reference meanings are shown beside each answer box.':'Reference meanings are hidden.';
 		}
@@ -199,6 +243,13 @@
 		level.addEventListener('change',filtersChanged);
 		cardCount.addEventListener('change',filtersChanged);
 		topicOptions.addEventListener('change',filtersChanged);
+		window.addEventListener('resize',()=>{
+			requestAnimationFrame(()=>{
+				document.querySelector('#equation').style.removeProperty('font-size');
+				fitEquation();
+				fitVariableRows();
+			});
+		});
 		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
 			topicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
 			filtersChanged();
@@ -209,9 +260,11 @@
 		});
 		generateDeckButton.addEventListener('click',generateDeck);
 		document.querySelector('#reveal').addEventListener('click',revealMeanings);
+		document.querySelector('#prev').addEventListener('click',showPrev);
 		document.querySelector('#next').addEventListener('click',showNext);
 		document.querySelector('#clear').addEventListener('click',()=>{
 			document.querySelectorAll('#variables input').forEach(input=>input.value='');
+			document.querySelector('#phenomenonAnswer').value='';
 			status.textContent='Your answers have been cleared.';
 		});
 
@@ -219,6 +272,9 @@
 			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
 			.then(data=>{
 				if(!Array.isArray(data)||data.length===0)throw new Error('cards.json must contain a non-empty array');
+				if(!data.every(card=>typeof card.description==='string'&&card.description.trim())){
+					throw new Error('Every card must have a non-empty description');
+				}
 				cards=data;
 				cardCount.max=String(cards.length);
 				renderTopics();

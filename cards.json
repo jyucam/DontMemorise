@@ -2,128 +2,3472 @@
   {
     "section": "A1: Kinematics",
     "level": "Standard and Higher Level",
+    "eq": "s = \\frac{u+v}{2} t",
+    "vars": [
+      {
+        "symbol": "s",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "initial velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "final velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Kinematics equation for constant acceleration. (Involving S, U, V, T)"
+  },
+  {
+    "section": "A1: Kinematics",
+    "level": "Standard and Higher Level",
     "eq": "v = u + at",
     "vars": [
-      {"symbol": "v", "name": "v", "meaning": "final velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
-      {"symbol": "u", "name": "u", "meaning": "initial velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
-      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"},
-      {"symbol": "t", "name": "t", "meaning": "time interval", "unit": "\\mathrm{s}"}
-    ]
+      {
+        "symbol": "v",
+        "meaning": "final velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "initial velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "a",
+        "meaning": "acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Kinematics equation for constant acceleration. (Involving U, V, A, T)"
   },
   {
     "section": "A1: Kinematics",
     "level": "Standard and Higher Level",
     "eq": "s = ut + \\frac{1}{2}at^2",
     "vars": [
-      {"symbol": "s", "name": "s", "meaning": "displacement", "unit": "\\mathrm{m}"},
-      {"symbol": "u", "name": "u", "meaning": "initial velocity", "unit": "\\mathrm{m\\,s^{-1}}"},
-      {"symbol": "t", "name": "t", "meaning": "time interval", "unit": "\\mathrm{s}"},
-      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"}
-    ]
+      {
+        "symbol": "s",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "initial velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "a",
+        "meaning": "acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      }
+    ],
+    "description": "Kinematics equation for constant acceleration. (Involving S, U, A, T)"
+  },
+  {
+    "section": "A1: Kinematics",
+    "level": "Standard and Higher Level",
+    "eq": "v^2 = u^2 + 2as",
+    "vars": [
+      {
+        "symbol": "v",
+        "meaning": "final velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "initial velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "a",
+        "meaning": "acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "s",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Kinematics equation for constant acceleration. (Involving S, U, V, A)"
   },
   {
     "section": "A2: Forces and Momentum",
     "level": "Standard and Higher Level",
-    "eq": "F = ma",
+    "eq": "F_f \\leq \\mu_s F_N",
     "vars": [
-      {"symbol": "F", "name": "F", "meaning": "resultant force", "unit": "\\mathrm{N}"},
-      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
-      {"symbol": "a", "name": "a", "meaning": "acceleration", "unit": "\\mathrm{m\\,s^{-2}}"}
-    ]
+      {
+        "symbol": "F_f",
+        "meaning": "static friction",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "\\mu_s",
+        "meaning": "coefficient of static friction",
+        "unit": null
+      },
+      {
+        "symbol": "F_N",
+        "meaning": "normal force",
+        "unit": "\\mathrm{N}"
+      }
+    ],
+    "description": "Static friction is the frictional force for a stationary object."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F_f = \\mu_d F_N",
+    "vars": [
+      {
+        "symbol": "F_f",
+        "meaning": "dynamic friction",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "\\mu_d",
+        "meaning": "coefficient of dynamic friction",
+        "unit": null
+      },
+      {
+        "symbol": "F_N",
+        "meaning": "normal force",
+        "unit": "\\mathrm{N}"
+      }
+    ],
+    "description": "Dynamic friction is the frictional force for a sliding object."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F_H = -kx",
+    "vars": [
+      {
+        "symbol": "F_H",
+        "meaning": "spring restorative force / Hooke's law force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "spring constant",
+        "unit": "\\mathrm{N\\,m^{-1}}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "displacement from equilibrium",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Hooke's law describes the force on a spring under a small displacement"
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F_d = 6\\pi \\eta rv",
+    "vars": [
+      {
+        "symbol": "F_d",
+        "meaning": "viscous drag force on a sphere",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "\\eta",
+        "meaning": "viscosity",
+        "unit": "\\mathrm{Pa\\, s}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "radius of sphere",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "velocity of sphere",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Stokes’ law gives the viscous drag on a small sphere moving slowly through a fluid."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F_b = \\rho Vg",
+    "vars": [
+      {
+        "symbol": "F_b",
+        "meaning": "buoyant force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "fluid density",
+        "unit": "\\mathrm{kg\\,m^{-3}}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume of fluid displaced",
+        "unit": "\\mathrm{m^3}"
+      },
+      {
+        "symbol": "g",
+        "meaning": "acceleration of free fall",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      }
+    ],
+    "description": "Archimedes' principle. The buoyant force on an immersed object equals the weight of the fluid it displaces."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F_g = mg",
+    "vars": [
+      {
+        "symbol": "F_g",
+        "meaning": "gravitational force or weight",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "g",
+        "meaning": "acceleration of free fall",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      }
+    ],
+    "description": "An object’s weight is the gravitational force on its mass near a planetary surface."
   },
   {
     "section": "A2: Forces and Momentum",
     "level": "Standard and Higher Level",
     "eq": "p = mv",
     "vars": [
-      {"symbol": "p", "name": "p", "meaning": "momentum", "unit": "\\mathrm{kg\\,m\\,s^{-1}}"},
-      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
-      {"symbol": "v", "name": "v", "meaning": "velocity", "unit": "\\mathrm{m\\,s^{-1}}"}
-    ]
+      {
+        "symbol": "p",
+        "meaning": "momentum",
+        "unit": "\\mathrm{kg\\,m\\,s^{-1}}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Definition of momentum."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "J = F\\Delta t",
+    "vars": [
+      {
+        "symbol": "J",
+        "meaning": "impulse",
+        "unit": "\\mathrm{N\\,s}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "resultant force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Definition of impulse."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "F = ma = \\frac{\\Delta p}{\\Delta t}",
+    "vars": [
+      {
+        "symbol": "F",
+        "meaning": "resultant force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "a",
+        "meaning": "acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "\\Delta p",
+        "meaning": "change in momentum",
+        "unit": "\\mathrm{kg\\,m\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Newton’s second law. The net force on an object is the rate of change of momentum."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "a = \\frac{v^2}{r} = \\omega^2 r = \\frac{4\\pi^2r}{T^2}",
+    "vars": [
+      {
+        "symbol": "a",
+        "meaning": "centripetal acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "linear speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "radius",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular speed",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "period",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Acceleration of a particle undergoing uniform circular motion."
+  },
+  {
+    "section": "A2: Forces and Momentum",
+    "level": "Standard and Higher Level",
+    "eq": "v = \\frac{2\\pi r}{T} = \\omega r",
+    "vars": [
+      {
+        "symbol": "v",
+        "meaning": "linear speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "radius",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "period",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular speed",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      }
+    ],
+    "description": "Linear speed of a particle undergoing uniform circular motion."
   },
   {
     "section": "A3: Work, Energy and Power",
     "level": "Standard and Higher Level",
-    "eq": "E_k = \\frac{1}{2}mv^2",
+    "eq": "W = Fs\\cos\\theta",
     "vars": [
-      {"symbol": "E_k", "name": "E sub k", "meaning": "kinetic energy", "unit": "\\mathrm{J}"},
-      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
-      {"symbol": "v", "name": "v", "meaning": "speed", "unit": "\\mathrm{m\\,s^{-1}}"}
-    ]
+      {
+        "symbol": "W",
+        "meaning": "work done",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "s",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "angle between force and displacement",
+        "unit": null
+      }
+    ],
+    "description": "Work done by a force."
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "E_k = \\frac{1}{2}mv^2 = \\frac{p^2}{2m}",
+    "vars": [
+      {
+        "symbol": "E_k",
+        "meaning": "kinetic energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "p",
+        "meaning": "momentum",
+        "unit": "\\mathrm{kg\\,m\\,s^{-1}}"
+      }
+    ],
+    "description": "Kinetic energy."
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "\\Delta E_p = mg\\Delta h",
+    "vars": [
+      {
+        "symbol": "\\Delta E_p",
+        "meaning": "change in gravitational potential energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "g",
+        "meaning": "acceleration of free fall",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "\\Delta h",
+        "meaning": "change in height",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Gravitational potential energy change."
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "E_H = \\frac{1}{2}k\\Delta x^2",
+    "vars": [
+      {
+        "symbol": "E_H",
+        "meaning": "elastic potential energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "spring constant",
+        "unit": "\\mathrm{N\\,m^{-1}}"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "displacement from equilibrium",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Elastic potential energy."
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "P = \\frac{\\Delta W}{\\Delta t} = Fv",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "power",
+        "unit": "\\mathrm{W}"
+      },
+      {
+        "symbol": "\\Delta W",
+        "meaning": "work done",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Power transferred."
+  },
+  {
+    "section": "A3: Work, Energy and Power",
+    "level": "Standard and Higher Level",
+    "eq": "\\eta = \\frac{\\text{useful work out}}{\\text{total work in}} = \\frac{\\text{useful power out}}{\\text{total power in}}",
+    "vars": [
+      {
+        "symbol": "\\eta",
+        "meaning": "efficiency",
+        "unit": null
+      }
+    ],
+    "description": "Efficiency."
   },
   {
     "section": "A4: Rigid Body Mechanics",
     "level": "Additional Higher Level",
-    "eq": "\\tau = rF\\sin\\theta",
+    "eq": "\\tau = Fr\\sin\\theta",
     "vars": [
-      {"symbol": "\\tau", "name": "tau", "meaning": "torque about the pivot", "unit": "\\mathrm{N\\,m}"},
-      {"symbol": "r", "name": "r", "meaning": "distance from pivot to point of force application", "unit": "\\mathrm{m}"},
-      {"symbol": "F", "name": "F", "meaning": "force magnitude", "unit": "\\mathrm{N}"},
-      {"symbol": "\\theta", "name": "theta", "meaning": "angle between r and F", "unit": null}
-    ]
+      {
+        "symbol": "\\tau",
+        "meaning": "torque about the pivot",
+        "unit": "\\mathrm{N\\,m}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "force magnitude",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from pivot to point of force application",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "angle between F and r",
+        "unit": null
+      }
+    ],
+    "description": "Torque from a force."
   },
   {
     "section": "A4: Rigid Body Mechanics",
     "level": "Additional Higher Level",
     "eq": "\\tau = I\\alpha",
     "vars": [
-      {"symbol": "\\tau", "name": "tau", "meaning": "net torque", "unit": "\\mathrm{N\\,m}"},
-      {"symbol": "I", "name": "I", "meaning": "moment of inertia", "unit": "\\mathrm{kg\\,m^2}"},
-      {"symbol": "\\alpha", "name": "alpha", "meaning": "angular acceleration", "unit": "\\mathrm{rad\\,s^{-2}}"}
-    ]
+      {
+        "symbol": "\\tau",
+        "meaning": "net torque",
+        "unit": "\\mathrm{N\\,m}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "moment of inertia",
+        "unit": "\\mathrm{kg\\,m^2}"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "angular acceleration",
+        "unit": "\\mathrm{rad\\,s^{-2}}"
+      }
+    ],
+    "description": "Rotational form of Newton’s second law."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta\\theta = \\frac{\\omega_f+\\omega_i}{2}t",
+    "vars": [
+      {
+        "symbol": "\\Delta\\theta",
+        "meaning": "angular displacement",
+        "unit": "\\mathrm{rad}"
+      },
+      {
+        "symbol": "\\omega_f",
+        "meaning": "final angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "initial angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Angular displacement at constant angular acceleration."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta\\theta = \\omega_i t + \\frac{1}{2}\\alpha t^2",
+    "vars": [
+      {
+        "symbol": "\\Delta\\theta",
+        "meaning": "angular displacement",
+        "unit": "\\mathrm{rad}"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "initial angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "angular acceleration",
+        "unit": "\\mathrm{rad\\,s^{-2}}"
+      }
+    ],
+    "description": "Angular displacement at constant angular acceleration."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\omega_f = \\omega_i + \\alpha t",
+    "vars": [
+      {
+        "symbol": "\\omega_f",
+        "meaning": "final angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "initial angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "angular acceleration",
+        "unit": "\\mathrm{rad\\,s^{-2}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Angular velocity at constant angular acceleration."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\omega_f^2 = \\omega_i^2 + 2\\alpha\\Delta\\theta",
+    "vars": [
+      {
+        "symbol": "\\omega_f",
+        "meaning": "final angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\omega_i",
+        "meaning": "initial angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "angular acceleration",
+        "unit": "\\mathrm{rad\\,s^{-2}}"
+      },
+      {
+        "symbol": "\\Delta\\theta",
+        "meaning": "angular displacement",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Angular velocity and displacement relation."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "I = \\Sigma mr^2",
+    "vars": [
+      {
+        "symbol": "I",
+        "meaning": "moment of inertia",
+        "unit": "\\mathrm{kg\\,m^2}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "particle mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from the axis",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Moment of inertia of a particle system."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "L = I\\omega",
+    "vars": [
+      {
+        "symbol": "L",
+        "meaning": "angular momentum",
+        "unit": "\\mathrm{kg\\,m^2\\,s^{-1}}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "moment of inertia",
+        "unit": "\\mathrm{kg\\,m^2}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      }
+    ],
+    "description": "Angular momentum."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta L = \\tau\\Delta t",
+    "vars": [
+      {
+        "symbol": "\\Delta L",
+        "meaning": "change in angular momentum",
+        "unit": "\\mathrm{kg\\,m^2\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\tau",
+        "meaning": "net torque",
+        "unit": "\\mathrm{N\\,m}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Angular impulse."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta L = \\Delta(I\\omega)",
+    "vars": [
+      {
+        "symbol": "\\Delta L",
+        "meaning": "change in angular momentum",
+        "unit": "\\mathrm{kg\\,m^2\\,s^{-1}}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "moment of inertia",
+        "unit": "\\mathrm{kg\\,m^2}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      }
+    ],
+    "description": "Change in angular momentum."
+  },
+  {
+    "section": "A4: Rigid Body Mechanics",
+    "level": "Additional Higher Level",
+    "eq": "E_k = \\frac{1}{2}I\\omega^2 = \\frac{L^2}{2I}",
+    "vars": [
+      {
+        "symbol": "E_k",
+        "meaning": "rotational kinetic energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "moment of inertia",
+        "unit": "\\mathrm{kg\\,m^2}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular velocity",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "angular momentum",
+        "unit": "\\mathrm{kg\\,m^2\\,s^{-1}}"
+      }
+    ],
+    "description": "Rotational kinetic energy."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "x'=x-vt",
+    "vars": [
+      {
+        "symbol": "x'",
+        "meaning": "position in the moving frame",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "position in the stationary frame",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Galilean position transformation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "t'=t",
+    "vars": [
+      {
+        "symbol": "t'",
+        "meaning": "time in the moving frame",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time in the stationary frame",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Galilean time transformation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "u'=u-v",
+    "vars": [
+      {
+        "symbol": "u'",
+        "meaning": "velocity in the moving frame",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "velocity in the stationary frame",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Galilean velocity transformation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "x'=\\gamma(x-vt)",
+    "vars": [
+      {
+        "symbol": "x'",
+        "meaning": "position in the moving frame",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "Lorentz factor",
+        "unit": null
+      },
+      {
+        "symbol": "x",
+        "meaning": "position in the stationary frame",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Lorentz position transformation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "\\gamma = \\frac{1}{\\sqrt{1-\\frac{v^2}{c^2}}}",
+    "vars": [
+      {
+        "symbol": "\\gamma",
+        "meaning": "Lorentz factor",
+        "unit": null
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Lorentz factor."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "t'=\\gamma\\left(t-\\frac{vx}{c^2}\\right)",
+    "vars": [
+      {
+        "symbol": "t'",
+        "meaning": "time in the moving frame",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "Lorentz factor",
+        "unit": null
+      },
+      {
+        "symbol": "t",
+        "meaning": "time in the stationary frame",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "position",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Lorentz time transformation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "u'=\\frac{u-v}{1-\\frac{uv}{c^2}}",
+    "vars": [
+      {
+        "symbol": "u'",
+        "meaning": "velocity in the moving frame",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u",
+        "meaning": "velocity in the stationary frame",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Relativistic velocity addition."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "(\\Delta s)^2=(c\\Delta t)^2-(\\Delta x)^2",
+    "vars": [
+      {
+        "symbol": "\\Delta s",
+        "meaning": "spacetime interval",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "proper time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "spatial interval",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Spacetime interval."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta t=\\gamma\\Delta t_0",
+    "vars": [
+      {
+        "symbol": "\\Delta t",
+        "meaning": "dilated time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "Lorentz factor",
+        "unit": null
+      },
+      {
+        "symbol": "\\Delta t_0",
+        "meaning": "proper time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Time dilation."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "L=\\frac{L_0}{\\gamma}",
+    "vars": [
+      {
+        "symbol": "L",
+        "meaning": "contracted length",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "L_0",
+        "meaning": "proper length",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\gamma",
+        "meaning": "Lorentz factor",
+        "unit": null
+      }
+    ],
+    "description": "Length contraction."
+  },
+  {
+    "section": "A5: Galilean and Special Relativity",
+    "level": "Additional Higher Level",
+    "eq": "\\tan\\theta = \\frac{v}{c}",
+    "vars": [
+      {
+        "symbol": "\\theta",
+        "meaning": "angle of the space-time diagram axes",
+        "unit": null
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Space-time diagram angle."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "\\rho = \\frac{m}{V}",
+    "vars": [
+      {
+        "symbol": "\\rho",
+        "meaning": "density",
+        "unit": "\\mathrm{kg\\,m^{-3}}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume",
+        "unit": "\\mathrm{m^3}"
+      }
+    ],
+    "description": "Density."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "E_k = \\frac{3}{2}k_B T",
+    "vars": [
+      {
+        "symbol": "E_k",
+        "meaning": "average kinetic energy per particle",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "k_B",
+        "meaning": "Boltzmann constant",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Mean kinetic energy of a gas particle."
   },
   {
     "section": "B1: Thermal Energy Transfers",
     "level": "Standard and Higher Level",
     "eq": "Q = mc\\Delta T",
     "vars": [
-      {"symbol": "Q", "name": "Q", "meaning": "thermal energy transferred", "unit": "\\mathrm{J}"},
-      {"symbol": "m", "name": "m", "meaning": "mass", "unit": "\\mathrm{kg}"},
-      {"symbol": "c", "name": "c", "meaning": "specific heat capacity", "unit": "\\mathrm{J\\,kg^{-1}\\,K^{-1}}"},
-      {"symbol": "\\Delta T", "name": "delta T", "meaning": "change in temperature", "unit": "\\mathrm{K}"}
-    ]
+      {
+        "symbol": "Q",
+        "meaning": "thermal energy transferred",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "specific heat capacity",
+        "unit": "\\mathrm{J\\,kg^{-1}\\,K^{-1}}"
+      },
+      {
+        "symbol": "\\Delta T",
+        "meaning": "change in temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Thermal energy transfer during temperature change."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "Q = mL",
+    "vars": [
+      {
+        "symbol": "Q",
+        "meaning": "thermal energy transferred during a phase change",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "specific latent heat",
+        "unit": "\\mathrm{J\\,kg^{-1}}"
+      }
+    ],
+    "description": "Thermal energy transfer during a change of state."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "L = \\sigma AT^4",
+    "vars": [
+      {
+        "symbol": "L",
+        "meaning": "luminosity or total radiated power",
+        "unit": "\\mathrm{W}"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "Stefan-Boltzmann constant",
+        "unit": "\\mathrm{W\\,m^{-2}\\,K^{-4}}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "surface area",
+        "unit": "\\mathrm{m^2}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Thermal conduction rate."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "b = \\frac{L}{4\\pi d^2}",
+    "vars": [
+      {
+        "symbol": "b",
+        "meaning": "apparent brightness",
+        "unit": "\\mathrm{W\\,m^{-2}}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "luminosity",
+        "unit": "\\mathrm{W}"
+      },
+      {
+        "symbol": "d",
+        "meaning": "distance from the source",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Power radiated by a blackbody."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "\\lambda_\\text{max}T = 2.9\\times10^{-3}\\,\\mathrm{m\\,K}",
+    "vars": [
+      {
+        "symbol": "\\lambda_\\text{max}",
+        "meaning": "wavelength at peak emission",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Apparent brightness of a source."
+  },
+  {
+    "section": "B1: Thermal Energy Transfers",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{\\Delta Q}{\\Delta t}=-kA\\frac{\\Delta T}{\\Delta x}",
+    "vars": [
+      {
+        "symbol": "\\Delta Q",
+        "meaning": "thermal energy transferred",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "thermal conductivity",
+        "unit": "\\mathrm{W\\,m^{-1}\\,K^{-1}}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "cross-sectional area",
+        "unit": "\\mathrm{m^2}"
+      },
+      {
+        "symbol": "\\Delta T",
+        "meaning": "temperature difference",
+        "unit": "\\mathrm{K}"
+      },
+      {
+        "symbol": "\\Delta x",
+        "meaning": "thickness",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Wien’s displacement law."
+  },
+  {
+    "section": "B2: Greenhouse Effect",
+    "level": "Standard and Higher Level",
+    "eq": "\\text{emissivity}=\\frac{\\text{power radiated per unit area}}{\\sigma T^4}",
+    "vars": [
+      {
+        "symbol": "\\sigma",
+        "meaning": "Stefan-Boltzmann constant",
+        "unit": "\\mathrm{W\\,m^{-2}\\,K^{-4}}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Emissivity of a surface."
+  },
+  {
+    "section": "B2: Greenhouse Effect",
+    "level": "Standard and Higher Level",
+    "eq": "\\text{albedo}=\\frac{\\text{total scattered power}}{\\text{total incident power}}",
+    "vars": [
+      {
+        "symbol": "\\text{albedo}",
+        "meaning": "albedo",
+        "unit": null
+      },
+      {
+        "symbol": "\\text{total scattered power}",
+        "meaning": "power scattered by the body",
+        "unit": "\\mathrm{W}"
+      },
+      {
+        "symbol": "\\text{total incident power}",
+        "meaning": "power incident on the body",
+        "unit": "\\mathrm{W}"
+      }
+    ],
+    "description": "Albedo of a surface."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "P = \\frac{F}{A}",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "normal force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "area",
+        "unit": "\\mathrm{m^2}"
+      }
+    ],
+    "description": "Pressure."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "n = \\frac{N}{N_A}",
+    "vars": [
+      {
+        "symbol": "n",
+        "meaning": "amount of substance",
+        "unit": "\\mathrm{mol}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of particles",
+        "unit": null
+      },
+      {
+        "symbol": "N_A",
+        "meaning": "Avogadro constant",
+        "unit": "\\mathrm{mol^{-1}}"
+      }
+    ],
+    "description": "Amount of substance."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{PV}{T}=\\text{constant}",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume",
+        "unit": "\\mathrm{m^3}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Combined gas law."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "PV=nRT=Nk_BT",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume",
+        "unit": "\\mathrm{m^3}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "amount of substance",
+        "unit": "\\mathrm{mol}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "gas constant",
+        "unit": "\\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of particles",
+        "unit": null
+      },
+      {
+        "symbol": "k_B",
+        "meaning": "Boltzmann constant",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      }
+    ],
+    "description": "Ideal gas law."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "P = \\frac{1}{3}\\rho v^2",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "gas density",
+        "unit": "\\mathrm{kg\\,m^{-3}}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "mean square speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Kinetic theory pressure relation."
+  },
+  {
+    "section": "B3: Gas Laws",
+    "level": "Standard and Higher Level",
+    "eq": "U=\\frac{3}{2}nRT=\\frac{3}{2}Nk_BT",
+    "vars": [
+      {
+        "symbol": "U",
+        "meaning": "internal energy of an ideal monatomic gas",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume",
+        "unit": "\\mathrm{m^3}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "amount of substance",
+        "unit": "\\mathrm{mol}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "gas constant",
+        "unit": "\\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of particles",
+        "unit": null
+      },
+      {
+        "symbol": "k_B",
+        "meaning": "Boltzmann constant",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      }
+    ],
+    "description": "Internal energy of an ideal monatomic gas."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "Q = \\Delta U + W",
+    "vars": [
+      {
+        "symbol": "Q",
+        "meaning": "thermal energy transferred to the system",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "\\Delta U",
+        "meaning": "change in internal energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "W",
+        "meaning": "work done by the system",
+        "unit": "\\mathrm{J}"
+      }
+    ],
+    "description": "First law of thermodynamics."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "W=P\\Delta V",
+    "vars": [
+      {
+        "symbol": "W",
+        "meaning": "work done by gas",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "\\Delta V",
+        "meaning": "change in volume",
+        "unit": "\\mathrm{m^3}"
+      }
+    ],
+    "description": "Work done by a gas at constant pressure."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta U=\\frac{3}{2}nR\\Delta T=\\frac{3}{2}Nk_B\\Delta T",
+    "vars": [
+      {
+        "symbol": "\\Delta U",
+        "meaning": "change in internal energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "amount of substance",
+        "unit": "\\mathrm{mol}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "gas constant",
+        "unit": "\\mathrm{J\\,mol^{-1}\\,K^{-1}}"
+      },
+      {
+        "symbol": "\\Delta T",
+        "meaning": "change in temperature",
+        "unit": "\\mathrm{K}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of particles",
+        "unit": null
+      },
+      {
+        "symbol": "k_B",
+        "meaning": "Boltzmann constant",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      }
+    ],
+    "description": "Internal energy change of an ideal monatomic gas."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "\\Delta S = \\frac{\\Delta Q}{T}",
+    "vars": [
+      {
+        "symbol": "\\Delta S",
+        "meaning": "change in entropy",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      },
+      {
+        "symbol": "\\Delta Q",
+        "meaning": "thermal energy transferred reversibly",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "absolute temperature",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Entropy change in a reversible process."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "S=k_B\\ln\\Omega",
+    "vars": [
+      {
+        "symbol": "S",
+        "meaning": "entropy",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      },
+      {
+        "symbol": "k_B",
+        "meaning": "Boltzmann constant",
+        "unit": "\\mathrm{J\\,K^{-1}}"
+      },
+      {
+        "symbol": "\\Omega",
+        "meaning": "number of possible microstates",
+        "unit": null
+      }
+    ],
+    "description": "Boltzmann entropy."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "PV^{\\frac{5}{3}}=\\text{constant}",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "pressure",
+        "unit": "\\mathrm{Pa}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "volume",
+        "unit": "\\mathrm{m^3}"
+      },
+      {
+        "symbol": "text{type of process}",
+        "meaning": "adiabatic, i.e. no heat loss to surroundings",
+        "unit": "\\text{N/A}"
+      }
+    ],
+    "description": "Adiabatic gas law."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "\\eta=\\frac{\\text{useful work}}{\\text{input energy}}",
+    "vars": [
+      {
+        "symbol": "\\eta",
+        "meaning": "efficiency",
+        "unit": null
+      },
+      {
+        "symbol": "\\text{useful work}",
+        "meaning": "useful work output",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "\\text{input energy}",
+        "meaning": "energy input",
+        "unit": "\\mathrm{J}"
+      }
+    ],
+    "description": "Thermal efficiency."
+  },
+  {
+    "section": "B4: Thermodynamics",
+    "level": "Additional Higher Level",
+    "eq": "\\eta_\\text{Carnot}=1-\\frac{T_c}{T_h}",
+    "vars": [
+      {
+        "symbol": "\\eta_\\text{Carnot}",
+        "meaning": "Carnot efficiency",
+        "unit": null
+      },
+      {
+        "symbol": "T_c",
+        "meaning": "temperature of the cold reservoir",
+        "unit": "\\mathrm{K}"
+      },
+      {
+        "symbol": "T_h",
+        "meaning": "temperature of the hot reservoir",
+        "unit": "\\mathrm{K}"
+      }
+    ],
+    "description": "Carnot efficiency."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "I = \\frac{\\Delta q}{\\Delta t}",
+    "vars": [
+      {
+        "symbol": "I",
+        "meaning": "current",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "\\Delta q",
+        "meaning": "charge transferred",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Current."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "I=I_1=I_2=\\ldots",
+    "vars": [
+      {
+        "symbol": "I",
+        "meaning": "total current in series",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "I_1,I_2,\\ldots",
+        "meaning": "branch or component currents",
+        "unit": "\\mathrm{A}"
+      }
+    ],
+    "description": "Current in a series circuit."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "I=I_1+I_2+\\ldots",
+    "vars": [
+      {
+        "symbol": "I",
+        "meaning": "total current in parallel",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "I_1,I_2,\\ldots",
+        "meaning": "branch currents",
+        "unit": "\\mathrm{A}"
+      }
+    ],
+    "description": "Current in a parallel circuit."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "V = \\frac{W}{q}",
+    "vars": [
+      {
+        "symbol": "V",
+        "meaning": "potential difference",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "W",
+        "meaning": "work done",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "q",
+        "meaning": "charge",
+        "unit": "\\mathrm{C}"
+      }
+    ],
+    "description": "Potential difference."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "V=V_1+V_2+\\ldots",
+    "vars": [
+      {
+        "symbol": "V",
+        "meaning": "total potential difference",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "V_1,V_2,\\ldots",
+        "meaning": "individual potential differences",
+        "unit": "\\mathrm{V}"
+      }
+    ],
+    "description": "Potential difference in a series circuit."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "V=V_1=V_2=\\ldots",
+    "vars": [
+      {
+        "symbol": "V",
+        "meaning": "total potential difference in parallel",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "V_1,V_2,\\ldots",
+        "meaning": "component potential differences",
+        "unit": "\\mathrm{V}"
+      }
+    ],
+    "description": "Potential difference in a parallel circuit."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "R = \\frac{V}{I}",
+    "vars": [
+      {
+        "symbol": "R",
+        "meaning": "resistance",
+        "unit": "\\mathrm{\\Omega}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "potential difference",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current",
+        "unit": "\\mathrm{A}"
+      }
+    ],
+    "description": "Resistance."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "R_s = R_1+R_2+\\ldots",
+    "vars": [
+      {
+        "symbol": "R_s",
+        "meaning": "total series resistance",
+        "unit": "\\mathrm{\\Omega}"
+      },
+      {
+        "symbol": "R_1, R_2, \\ldots",
+        "meaning": "individual resistances",
+        "unit": "\\mathrm{\\Omega}"
+      }
+    ],
+    "description": "Equivalent resistance in series."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "\\rho = \\frac{RA}{L}",
+    "vars": [
+      {
+        "symbol": "\\rho",
+        "meaning": "resistivity",
+        "unit": "\\mathrm{\\Omega\\,m}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "resistance",
+        "unit": "\\mathrm{\\Omega}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "cross-sectional area",
+        "unit": "\\mathrm{m^2}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "length",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Resistance of a conductor."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "P = IV = I^2R = \\frac{V^2}{R}",
+    "vars": [
+      {
+        "symbol": "P",
+        "meaning": "power",
+        "unit": "\\mathrm{W}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "potential difference",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "resistance",
+        "unit": "\\mathrm{\\Omega}"
+      }
+    ],
+    "description": "Electric power."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{1}{R_p}=\\frac{1}{R_1}+\\frac{1}{R_2}+\\ldots",
+    "vars": [
+      {
+        "symbol": "R_p",
+        "meaning": "total parallel resistance",
+        "unit": "\\mathrm{\\Omega}"
+      },
+      {
+        "symbol": "R_1, R_2, \\ldots",
+        "meaning": "individual resistances",
+        "unit": "\\mathrm{\\Omega}"
+      }
+    ],
+    "description": "Equivalent resistance in parallel."
+  },
+  {
+    "section": "B5: Current and Circuits",
+    "level": "Standard and Higher Level",
+    "eq": "\\varepsilon = I(R+r)",
+    "vars": [
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "electromotive force (emf)",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "R",
+        "meaning": "external resistance",
+        "unit": "\\mathrm{\\Omega}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "internal resistance",
+        "unit": "\\mathrm{\\Omega}"
+      }
+    ],
+    "description": "Emf and internal resistance."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Standard and Higher Level",
+    "eq": "a=-\\omega^2x",
+    "vars": [
+      {
+        "symbol": "a",
+        "meaning": "acceleration",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "displacement from equilibrium",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Acceleration in simple harmonic motion."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Standard and Higher Level",
+    "eq": "T=\\frac{1}{f}=\\frac{2\\pi}{\\omega}",
+    "vars": [
+      {
+        "symbol": "T",
+        "meaning": "period",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      }
+    ],
+    "description": "Period and frequency."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Standard and Higher Level",
+    "eq": "T=2\\pi\\sqrt{\\frac{m}{k}}",
+    "vars": [
+      {
+        "symbol": "T",
+        "meaning": "period of a mass-spring system",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "spring constant",
+        "unit": "\\mathrm{N\\,m^{-1}}"
+      }
+    ],
+    "description": "Period of a mass–spring oscillator."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Standard and Higher Level",
+    "eq": "T=2\\pi\\sqrt{\\frac{l}{g}}",
+    "vars": [
+      {
+        "symbol": "T",
+        "meaning": "period of a simple pendulum",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "l",
+        "meaning": "pendulum length",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "g",
+        "meaning": "acceleration of free fall",
+        "unit": "\\mathrm{m\\,s^{-2}}"
+      }
+    ],
+    "description": "Period of a simple pendulum."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Additional Higher Level",
+    "eq": "x=x_0\\sin(\\omega t+\\phi)",
+    "vars": [
+      {
+        "symbol": "x",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "x_0",
+        "meaning": "maximum displacement or amplitude",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "phase angle",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Displacement in simple harmonic motion."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Additional Higher Level",
+    "eq": "v=\\omega x_0\\cos(\\omega t+\\phi)",
+    "vars": [
+      {
+        "symbol": "v",
+        "meaning": "velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "x_0",
+        "meaning": "amplitude",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "phase angle",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Velocity in simple harmonic motion."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Additional Higher Level",
+    "eq": "v=\\pm\\omega\\sqrt{x_0^2-x^2}",
+    "vars": [
+      {
+        "symbol": "v",
+        "meaning": "velocity",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "x_0",
+        "meaning": "amplitude",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Speed in simple harmonic motion."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Additional Higher Level",
+    "eq": "E_T=\\frac{1}{2}m\\omega^2x_0^2",
+    "vars": [
+      {
+        "symbol": "E_T",
+        "meaning": "total energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "x_0",
+        "meaning": "amplitude",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Total energy in simple harmonic motion."
+  },
+  {
+    "section": "C1: Simple Harmonic Motion",
+    "level": "Additional Higher Level",
+    "eq": "E_p=\\frac{1}{2}m\\omega^2x^2",
+    "vars": [
+      {
+        "symbol": "E_p",
+        "meaning": "potential energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "\\omega",
+        "meaning": "angular frequency",
+        "unit": "\\mathrm{rad\\,s^{-1}}"
+      },
+      {
+        "symbol": "x",
+        "meaning": "displacement",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Potential energy in simple harmonic motion."
   },
   {
     "section": "C2: Wave Model",
     "level": "Standard and Higher Level",
-    "eq": "v = f\\lambda",
+    "eq": "v=f\\lambda=\\frac{\\lambda}{T}",
     "vars": [
-      {"symbol": "v", "name": "v", "meaning": "wave speed", "unit": "\\mathrm{m\\,s^{-1}}"},
-      {"symbol": "f", "name": "f", "meaning": "frequency", "unit": "\\mathrm{Hz}"},
-      {"symbol": "\\lambda", "name": "lambda", "meaning": "wavelength", "unit": "\\mathrm{m}"}
-    ]
+      {
+        "symbol": "v",
+        "meaning": "wave speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "T",
+        "meaning": "period",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Wave speed."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{n_1}{n_2}=\\frac{\\sin\\theta_2}{\\sin\\theta_1}=\\frac{v_2}{v_1}",
+    "vars": [
+      {
+        "symbol": "n_1",
+        "meaning": "refractive index of medium 1",
+        "unit": null
+      },
+      {
+        "symbol": "n_2",
+        "meaning": "refractive index of medium 2",
+        "unit": null
+      },
+      {
+        "symbol": "\\theta_1",
+        "meaning": "angle of incidence",
+        "unit": null
+      },
+      {
+        "symbol": "\\theta_2",
+        "meaning": "angle of refraction",
+        "unit": null
+      },
+      {
+        "symbol": "v_1",
+        "meaning": "wave speed in medium 1",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "v_2",
+        "meaning": "wave speed in medium 2",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Refraction at a boundary."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Standard and Higher Level",
+    "eq": "\\text{path difference}=n\\lambda",
+    "vars": [
+      {
+        "symbol": "\\text{path difference}",
+        "meaning": "path difference for constructive interference",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "integer order",
+        "unit": null
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Condition for constructive interference."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Standard and Higher Level",
+    "eq": "\\text{path difference}=\\left(n+\\frac{1}{2}\\right)\\lambda",
+    "vars": [
+      {
+        "symbol": "\\text{path difference}",
+        "meaning": "path difference for destructive interference",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "integer",
+        "unit": null
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Condition for destructive interference."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Standard and Higher Level",
+    "eq": "s=\\frac{\\lambda D}{d}",
+    "vars": [
+      {
+        "symbol": "s",
+        "meaning": "fringe separation",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "D",
+        "meaning": "slit-to-screen distance",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "d",
+        "meaning": "slit separation",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Double-slit fringe spacing."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Additional Higher Level",
+    "eq": "\\theta=\\frac{\\lambda}{b}",
+    "vars": [
+      {
+        "symbol": "\\theta",
+        "meaning": "first minimum diffraction angle",
+        "unit": "\\mathrm{rad}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "b",
+        "meaning": "slit width",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Single-slit diffraction angle."
+  },
+  {
+    "section": "C3: Wave Phenomena",
+    "level": "Additional Higher Level",
+    "eq": "n\\lambda=d\\sin\\theta",
+    "vars": [
+      {
+        "symbol": "n",
+        "meaning": "diffraction order (integer)",
+        "unit": null
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "d",
+        "meaning": "slit spacing",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "diffraction angle",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Diffraction grating."
+  },
+  {
+    "section": "C5: Doppler Effect",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{\\Delta f}{f}=\\frac{\\Delta\\lambda}{\\lambda}\\approx\\frac{v}{c}",
+    "vars": [
+      {
+        "symbol": "\\Delta f",
+        "meaning": "change in frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "reference frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "\\Delta\\lambda",
+        "meaning": "change in wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "reference wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "relative speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "wave speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Approximate Doppler shift for light / electromagnetic radiation."
+  },
+  {
+    "section": "C5: Doppler Effect",
+    "level": "Additional Higher Level",
+    "eq": "f'=f\\frac{v}{v\\pm u_s}",
+    "vars": [
+      {
+        "symbol": "f'",
+        "meaning": "observed frequency for a moving source",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "source frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "wave speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u_s",
+        "meaning": "source speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Doppler shift (for sound) from a moving source."
+  },
+  {
+    "section": "C5: Doppler Effect",
+    "level": "Additional Higher Level",
+    "eq": "f'=f\\frac{v\\pm u_o}{v}",
+    "vars": [
+      {
+        "symbol": "f'",
+        "meaning": "observed frequency for a moving observer",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "source frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "wave speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "u_o",
+        "meaning": "observer speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Doppler shift (for sound) from a moving observer."
   },
   {
     "section": "D1: Gravitational Fields",
     "level": "Standard and Higher Level",
     "eq": "F = \\frac{GMm}{r^2}",
     "vars": [
-      {"symbol": "F", "name": "F", "meaning": "gravitational force magnitude", "unit": "\\mathrm{N}"},
-      {"symbol": "G", "name": "G", "meaning": "Newtonian constant of gravitation", "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"},
-      {"symbol": "M,\\,m", "name": "M and m", "meaning": "masses of the two bodies", "unit": "\\mathrm{kg}"},
-      {"symbol": "r", "name": "r", "meaning": "distance between their centres", "unit": "\\mathrm{m}"}
-    ]
+      {
+        "symbol": "F",
+        "meaning": "gravitational force magnitude",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "Newtonian constant of gravitation",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "M,\\,m",
+        "meaning": "masses of the two bodies",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance between their centres",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Newton's Universal Law of Gravity. (Gravitational force between two point masses)"
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Standard and Higher Level",
+    "eq": "g=\\frac{F}{m}=G\\frac{M}{r^2}",
+    "vars": [
+      {
+        "symbol": "g",
+        "meaning": "gravitational field strength",
+        "unit": "\\mathrm{N\\,kg^{-1}}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "gravitational force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "test mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational constant",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "M",
+        "meaning": "central mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from the centre",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Gravitational field strength."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "g=-\\frac{\\Delta V_g}{\\Delta r}",
+    "vars": [
+      {
+        "symbol": "g",
+        "meaning": "gravitational field strength",
+        "unit": "\\mathrm{N\\,kg^{-1}}"
+      },
+      {
+        "symbol": "\\Delta V_g",
+        "meaning": "change in gravitational potential",
+        "unit": "\\mathrm{J\\,kg^{-1}}"
+      },
+      {
+        "symbol": "\\Delta r",
+        "meaning": "change in position",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Gravitational field strength is the (negative) gradient of the gravitational potential."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "E_p=-G\\frac{m_1m_2}{r}",
+    "vars": [
+      {
+        "symbol": "E_p",
+        "meaning": "gravitational potential energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational constant",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "m_1",
+        "meaning": "first mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "m_2",
+        "meaning": "second mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "separation",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Gravitational potential energy."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "V_g=-G\\frac{M}{r}",
+    "vars": [
+      {
+        "symbol": "V_g",
+        "meaning": "gravitational potential",
+        "unit": "\\mathrm{J\\,kg^{-1}}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational constant",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "M",
+        "meaning": "central mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from the centre",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Gravitational potential."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "W=m\\Delta V_g",
+    "vars": [
+      {
+        "symbol": "W",
+        "meaning": "work done",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "\\Delta V_g",
+        "meaning": "change in gravitational potential",
+        "unit": "\\mathrm{J\\,kg^{-1}}"
+      }
+    ],
+    "description": "Work done in a gravitational field."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "v_\\text{esc}=\\sqrt{\\frac{2GM}{r}}",
+    "vars": [
+      {
+        "symbol": "v_\\text{esc}",
+        "meaning": "escape speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational constant",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "M",
+        "meaning": "central mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from the centre",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Escape speed."
+  },
+  {
+    "section": "D1: Gravitational Fields",
+    "level": "Additional Higher Level",
+    "eq": "v_\\text{orbital}=\\sqrt{\\frac{GM}{r}}",
+    "vars": [
+      {
+        "symbol": "v_\\text{orbital}",
+        "meaning": "orbital speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "G",
+        "meaning": "gravitational constant",
+        "unit": "\\mathrm{N\\,m^2\\,kg^{-2}}"
+      },
+      {
+        "symbol": "M",
+        "meaning": "central mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "orbital radius",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Orbital speed."
   },
   {
     "section": "D2: Electric and Magnetic Fields",
     "level": "Standard and Higher Level",
-    "eq": "F = qE",
+    "eq": "F=k\\frac{q_1q_2}{r^2}",
     "vars": [
-      {"symbol": "F", "name": "F", "meaning": "electric force", "unit": "\\mathrm{N}"},
-      {"symbol": "q", "name": "q", "meaning": "charge", "unit": "\\mathrm{C}"},
-      {"symbol": "E", "name": "E", "meaning": "electric field strength", "unit": "\\mathrm{N\\,C^{-1}}"}
-    ]
+      {
+        "symbol": "F",
+        "meaning": "electric force magnitude",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "Coulomb constant",
+        "unit": "\\mathrm{N\\,m^2\\,C^{-2}}"
+      },
+      {
+        "symbol": "q_1",
+        "meaning": "first charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "q_2",
+        "meaning": "second charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "separation between charges",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Electric force between two point charges."
   },
   {
-    "section": "D3: Motion in Electric and Magnetic Fields",
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Standard and Higher Level",
+    "eq": "k=\\frac{1}{4\\pi\\varepsilon_0}",
+    "vars": [
+      {
+        "symbol": "k",
+        "meaning": "Coulomb constant",
+        "unit": "\\mathrm{N\\,m^2\\,C^{-2}}"
+      },
+      {
+        "symbol": "\\varepsilon_0",
+        "meaning": "permittivity of free space",
+        "unit": "\\mathrm{C^2\\,N^{-1}\\,m^{-2}}"
+      }
+    ],
+    "description": "Coulomb constant."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Standard and Higher Level",
+    "eq": "E=\\frac{F}{q}",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "electric field strength",
+        "unit": "\\mathrm{N\\,C^{-1}}"
+      },
+      {
+        "symbol": "F",
+        "meaning": "electric force",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "q",
+        "meaning": "test charge",
+        "unit": "\\mathrm{C}"
+      }
+    ],
+    "description": "Definition of electric field strength."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Standard and Higher Level",
+    "eq": "E=\\frac{V}{d}",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "electric field strength",
+        "unit": "\\mathrm{N\\,C^{-1}}"
+      },
+      {
+        "symbol": "V",
+        "meaning": "potential difference",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "d",
+        "meaning": "distance between plates",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Uniform electric field between parallel plates."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Additional Higher Level",
+    "eq": "E_p=k\\frac{q_1q_2}{r}",
+    "vars": [
+      {
+        "symbol": "E_p",
+        "meaning": "electric potential energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "Coulomb constant",
+        "unit": "\\mathrm{N\\,m^2\\,C^{-2}}"
+      },
+      {
+        "symbol": "q_1",
+        "meaning": "first charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "q_2",
+        "meaning": "second charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "separation",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Electric potential energy between two point charges."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Additional Higher Level",
+    "eq": "E=-\\frac{\\Delta V_e}{\\Delta r}",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "electric field strength",
+        "unit": "\\mathrm{N\\,C^{-1}}"
+      },
+      {
+        "symbol": "\\Delta V_e",
+        "meaning": "change in electric potential",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "\\Delta r",
+        "meaning": "change in position",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Electric field is the (negative) gradient of the electric potential."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Additional Higher Level",
+    "eq": "V_e=k\\frac{Q}{r}",
+    "vars": [
+      {
+        "symbol": "V_e",
+        "meaning": "electric potential",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "k",
+        "meaning": "Coulomb constant",
+        "unit": "\\mathrm{N\\,m^2\\,C^{-2}}"
+      },
+      {
+        "symbol": "Q",
+        "meaning": "source charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "distance from the charge",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Electric potential around a point charge."
+  },
+  {
+    "section": "D2: Electric and Magnetic Fields",
+    "level": "Additional Higher Level",
+    "eq": "W=q\\Delta V_e",
+    "vars": [
+      {
+        "symbol": "W",
+        "meaning": "work done",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "q",
+        "meaning": "charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "\\Delta V_e",
+        "meaning": "change in electric potential",
+        "unit": "\\mathrm{V}"
+      }
+    ],
+    "description": "Work done moving charge through a potential difference."
+  },
+  {
+    "section": "D3: Motion in electromagnetic fields",
     "level": "Standard and Higher Level",
     "eq": "F = qvB\\sin\\theta",
     "vars": [
-      {"symbol": "F", "name": "F", "meaning": "magnetic force magnitude on the moving charge", "unit": "\\mathrm{N}"},
-      {"symbol": "q", "name": "q", "meaning": "charge", "unit": "\\mathrm{C}"},
-      {"symbol": "v", "name": "v", "meaning": "speed of the charge", "unit": "\\mathrm{m\\,s^{-1}}"},
-      {"symbol": "B", "name": "B", "meaning": "magnetic flux density", "unit": "\\mathrm{T}"},
-      {"symbol": "\\theta", "name": "theta", "meaning": "angle between velocity and magnetic field", "unit": null}
-    ]
+      {
+        "symbol": "F",
+        "meaning": "magnetic force magnitude on the moving charge",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "q",
+        "meaning": "charge",
+        "unit": "\\mathrm{C}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "speed of the charge",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "B",
+        "meaning": "magnetic flux density",
+        "unit": "\\mathrm{T}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "angle between velocity and magnetic field",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Magnetic force on a moving charge."
+  },
+  {
+    "section": "D3: Motion in electromagnetic fields",
+    "level": "Standard and Higher Level",
+    "eq": "F=BIL\\sin\\theta",
+    "vars": [
+      {
+        "symbol": "F",
+        "meaning": "magnetic force on a current-carrying wire",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "B",
+        "meaning": "magnetic flux density",
+        "unit": "\\mathrm{T}"
+      },
+      {
+        "symbol": "I",
+        "meaning": "current",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "wire length",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "angle between current and magnetic field",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Magnetic force on a current-carrying wire."
+  },
+  {
+    "section": "D3: Motion in electromagnetic fields",
+    "level": "Standard and Higher Level",
+    "eq": "\\frac{F}{L}=\\mu_0\\frac{I_1I_2}{2\\pi r}",
+    "vars": [
+      {
+        "symbol": "F",
+        "meaning": "force between parallel wires",
+        "unit": "\\mathrm{N}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "wire length",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\mu_0",
+        "meaning": "permeability of free space",
+        "unit": "\\mathrm{N\\,A^{-2}}"
+      },
+      {
+        "symbol": "I_1",
+        "meaning": "current in first wire",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "I_2",
+        "meaning": "current in second wire",
+        "unit": "\\mathrm{A}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "separation between wires",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Force between parallel current-carrying wires."
+  },
+  {
+    "section": "D4: Induction",
+    "level": "Additional Higher Level",
+    "eq": "\\Phi=BA\\cos\\theta",
+    "vars": [
+      {
+        "symbol": "\\Phi",
+        "meaning": "magnetic flux",
+        "unit": "\\mathrm{Wb}"
+      },
+      {
+        "symbol": "B",
+        "meaning": "magnetic flux density",
+        "unit": "\\mathrm{T}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "area",
+        "unit": "\\mathrm{m^2}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "angle between field and normal to surface",
+        "unit": "\\mathrm{rad}"
+      }
+    ],
+    "description": "Magnetic flux through a surface."
+  },
+  {
+    "section": "D4: Induction",
+    "level": "Additional Higher Level",
+    "eq": "\\varepsilon=-N\\frac{\\Delta\\Phi}{\\Delta t}",
+    "vars": [
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "induced electromotive force (emf)",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of turns",
+        "unit": null
+      },
+      {
+        "symbol": "\\Delta\\Phi",
+        "meaning": "change in magnetic flux",
+        "unit": "\\mathrm{Wb}"
+      },
+      {
+        "symbol": "\\Delta t",
+        "meaning": "time interval",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Faraday’s law of electromagnetic induction. Induced emf is the (negative of the) rate of change of magnetic flux linkage."
+  },
+  {
+    "section": "D4: Induction",
+    "level": "Additional Higher Level",
+    "eq": "\\varepsilon=BvL",
+    "vars": [
+      {
+        "symbol": "\\varepsilon",
+        "meaning": "induced electromotive force (emf)",
+        "unit": "\\mathrm{V}"
+      },
+      {
+        "symbol": "B",
+        "meaning": "magnetic flux density",
+        "unit": "\\mathrm{T}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "speed of the conductor",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "L",
+        "meaning": "length of conductor",
+        "unit": "\\mathrm{m}"
+      }
+    ],
+    "description": "Induced emf across a straight conductor moving in a uniform magnetic field."
+  },
+  {
+    "section": "E1: Structure of the Atom",
+    "level": "Standard and Higher Level",
+    "eq": "E=hf",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "photon energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "h",
+        "meaning": "Planck constant",
+        "unit": "\\mathrm{J\\,s}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "frequency",
+        "unit": "\\mathrm{Hz}"
+      }
+    ],
+    "description": "Energy of a photon."
+  },
+  {
+    "section": "E1: Structure of the Atom",
+    "level": "Additional Higher Level",
+    "eq": "E=-\\frac{13.6}{n^2}\\,\\mathrm{eV}",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "energy of hydrogen energy level",
+        "unit": "\\mathrm{eV}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "shell number / hydrogen energy level",
+        "unit": null
+      }
+    ],
+    "description": "Energy levels of hydrogen."
+  },
+  {
+    "section": "E1: Structure of the Atom",
+    "level": "Additional Higher Level",
+    "eq": "R=R_0A^{1/3}",
+    "vars": [
+      {
+        "symbol": "R",
+        "meaning": "nuclear radius",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "R_0",
+        "meaning": "Fermi radius",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "A",
+        "meaning": "nucleon number",
+        "unit": null
+      }
+    ],
+    "description": "Nuclear radius."
+  },
+  {
+    "section": "E1: Structure of the Atom",
+    "level": "Additional Higher Level",
+    "eq": "mvr=\\frac{nh}{2\\pi}",
+    "vars": [
+      {
+        "symbol": "m",
+        "meaning": "electron mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "v",
+        "meaning": "electron speed",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "r",
+        "meaning": "orbital radius",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "n",
+        "meaning": "principal quantum number",
+        "unit": null
+      },
+      {
+        "symbol": "h",
+        "meaning": "Planck constant",
+        "unit": "\\mathrm{J\\,s}"
+      }
+    ],
+    "description": "Quantized angular momentum in the Bohr model."
+  },
+  {
+    "section": "E2: Quantum Physics",
+    "level": "Additional Higher Level",
+    "eq": "E_{max}=hf-\\Phi",
+    "vars": [
+      {
+        "symbol": "E_{max}",
+        "meaning": "maximum kinetic energy of emitted electrons",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "h",
+        "meaning": "Planck constant",
+        "unit": "\\mathrm{J\\,s}"
+      },
+      {
+        "symbol": "f",
+        "meaning": "incident photon frequency",
+        "unit": "\\mathrm{Hz}"
+      },
+      {
+        "symbol": "\\Phi",
+        "meaning": "work function",
+        "unit": "\\mathrm{J}"
+      }
+    ],
+    "description": "Photoelectric effect."
+  },
+  {
+    "section": "E2: Quantum Physics",
+    "level": "Additional Higher Level",
+    "eq": "\\lambda=\\frac{h}{p}",
+    "vars": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "de Broglie wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "h",
+        "meaning": "Planck constant",
+        "unit": "\\mathrm{J\\,s}"
+      },
+      {
+        "symbol": "p",
+        "meaning": "momentum",
+        "unit": "\\mathrm{kg\\,m\\,s^{-1}}"
+      }
+    ],
+    "description": "de Broglie wavelength. (relates momentum to wavelength of quantum particles, e.g. electrons and photons)"
+  },
+  {
+    "section": "E2: Quantum Physics",
+    "level": "Additional Higher Level",
+    "eq": "\\lambda_f-\\lambda_i=\\Delta\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta)",
+    "vars": [
+      {
+        "symbol": "\\lambda_f",
+        "meaning": "scattered wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\lambda_i",
+        "meaning": "incident wavelength",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "\\Delta\\lambda",
+        "meaning": "Compton wavelength shift",
+        "unit": "\\mathrm{m}"
+      },
+      {
+        "symbol": "h",
+        "meaning": "Planck constant",
+        "unit": "\\mathrm{J\\,s}"
+      },
+      {
+        "symbol": "m_e",
+        "meaning": "electron rest mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "scattering angle",
+        "unit": null
+      }
+    ],
+    "description": "Compton scattering."
+  },
+  {
+    "section": "E3: Radioactive Decay",
+    "level": "Standard and Higher Level",
+    "eq": "E=mc^2",
+    "vars": [
+      {
+        "symbol": "E",
+        "meaning": "energy",
+        "unit": "\\mathrm{J}"
+      },
+      {
+        "symbol": "m",
+        "meaning": "mass",
+        "unit": "\\mathrm{kg}"
+      },
+      {
+        "symbol": "c",
+        "meaning": "speed of light in vacuum",
+        "unit": "\\mathrm{m\\,s^{-1}}"
+      }
+    ],
+    "description": "Mass–energy equivalence."
+  },
+  {
+    "section": "E3: Radioactive Decay",
+    "level": "Additional Higher Level",
+    "eq": "N=N_0e^{-\\lambda t}",
+    "vars": [
+      {
+        "symbol": "N",
+        "meaning": "number of undecayed nuclei",
+        "unit": null
+      },
+      {
+        "symbol": "N_0",
+        "meaning": "initial number of nuclei",
+        "unit": null
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "decay constant",
+        "unit": "\\mathrm{s^{-1}}"
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Radioactive decay law."
+  },
+  {
+    "section": "E3: Radioactive Decay",
+    "level": "Additional Higher Level",
+    "eq": "A=\\lambda N=\\lambda N_0e^{-\\lambda t}",
+    "vars": [
+      {
+        "symbol": "A",
+        "meaning": "activity",
+        "unit": "\\mathrm{Bq}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "decay constant",
+        "unit": "\\mathrm{s^{-1}}"
+      },
+      {
+        "symbol": "N",
+        "meaning": "number of undecayed nuclei",
+        "unit": null
+      },
+      {
+        "symbol": "N_0",
+        "meaning": "initial number of nuclei",
+        "unit": null
+      },
+      {
+        "symbol": "t",
+        "meaning": "time",
+        "unit": "\\mathrm{s}"
+      }
+    ],
+    "description": "Activity of a radioactive sample."
+  },
+  {
+    "section": "E3: Radioactive Decay",
+    "level": "Additional Higher Level",
+    "eq": "T_{1/2}=\\frac{\\ln 2}{\\lambda}",
+    "vars": [
+      {
+        "symbol": "T_{1/2}",
+        "meaning": "half-life",
+        "unit": "\\mathrm{s}"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "decay constant",
+        "unit": "\\mathrm{s^{-1}}"
+      }
+    ],
+    "description": "Radioactive half-life."
+  },
+  {
+    "section": "E5: Fusion and Stars",
+    "level": "Standard and Higher Level",
+    "eq": "d(\\mathrm{parsec})=\\frac{1}{p(\\mathrm{arc-second})}",
+    "vars": [
+      {
+        "symbol": "d",
+        "meaning": "distance in parsecs",
+        "unit": "\\mathrm{pc}"
+      },
+      {
+        "symbol": "p",
+        "meaning": "parallax angle in arcseconds",
+        "unit": "\\mathrm{arc-second}"
+      }
+    ],
+    "description": "Distance from stellar parallax."
   }
 ]
