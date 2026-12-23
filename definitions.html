@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>IB Physics Definition Flashcards — Don't Memorise</title>
+	<link rel="icon" type="image/x-icon" href="/favicon.ico">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="booklet.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+	<script src="booklet.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<a class="site-brand" href="/" aria-label="Don't Memorise home"><span class="brand-mark">D</span>Don't Memorise</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/equations.html">Equations</a>
+			<details class="nav-dropdown">
+				<summary aria-current="page">Definitions</summary>
+				<div class="nav-dropdown-menu">
+					<a href="/definitions.html?view=flashcards">Flashcards</a>
+					<a href="/definitions.html?view=list">All definitions</a>
+				</div>
+			</details>
+		</nav>
+	</header>
+	<main class="app">
+		<div class="eyebrow">IB Diploma Physics · Active recall</div>
+		<h1 id="pageTitle">Definition flashcards</h1>
+		<p class="lead" id="pageLead">Recall the definition for each physics term. Reveal the answer when you're ready.</p>
+
+		<div id="flashcardView">
+		<section class="filters" aria-label="Deck filters">
+			<div class="filter-controls">
+				<label class="level-filter">My level
+					<select id="level">
+						<option value="SL">Standard Level (SL)</option>
+						<option value="HL">Higher Level (HL)</option>
+					</select>
+				</label>
+				<label class="quantity-filter">Cards to generate
+					<input id="cardCount" type="number" min="1" value="12" step="1">
+				</label>
+			</div>
+			<details class="topic-filter" open>
+				<summary id="topicsSummary">Topics</summary>
+				<p class="filter-hint">Cards from any selected topic are included.</p>
+				<div class="topic-actions">
+					<button class="tertiary" id="selectAllTopics" type="button">Select all</button>
+					<button class="tertiary" id="clearTopics" type="button">Clear selection</button>
+				</div>
+				<div class="topic-options" id="topicOptions"></div>
+			</details>
+			<div class="generate-controls">
+				<button class="primary" id="generateDeck" type="button" disabled>Generate deck</button>
+				<span>Filters only apply when you generate a new deck.</span>
+			</div>
+		</section>
+
+		<section class="card" aria-live="polite">
+			<div class="cardtop"><span class="badge" id="sectionBadge"></span><span class="count" id="count"></span></div>
+			<div id="studyContent" class="hidden">
+				<div class="flashcard">
+					<div class="flashcard-face">
+						<p class="flashcard-prompt">What does this term mean?</p>
+						<div class="flashcard-term" id="term" aria-label="Flashcard term"></div>
+						<div id="answer" class="hidden">
+							<p class="flashcard-meaning" id="definition"></p>
+						</div>
+					</div>
+				</div>
+				<div class="flashcard-actions">
+					<button class="primary" id="reveal" type="button" disabled>Reveal definition</button>
+					<button class="secondary" id="prev" type="button" disabled>Previous</button>
+					<button class="secondary" id="next" type="button" disabled>Next</button>
+				</div>
+			</div>
+			<p class="status" id="status" role="status">Loading flashcards…</p>
+		</section>
+		<p class="note">Terminology and definitions reproduced from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough. Check your current course materials for authoritative syllabus wording. In definitions.json, wrap inline equations in <code>$$...$$</code> and bold text in <code>**...**</code>.</p>
+		</div>
+
+		<section id="listView" class="definition-list hidden" aria-labelledby="listHeading">
+			<div class="definition-list-heading">
+				<div class="definition-list-title-row">
+					<h2 id="listHeading">All definitions</h2>
+					<button class="filter-toggle" id="listFilterToggle" type="button" aria-label="Show definition filters" aria-controls="listFilters" aria-expanded="false">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M4 5h16l-6.5 7.2V19l-3 1.5v-8.3L4 5Z"></path>
+						</svg>
+					</button>
+				</div>
+				<p>Every term in syllabus order, including both SL and HL definitions.</p>
+			</div>
+			<div id="listFilters" class="definition-list-filters hidden" aria-label="Definition filters">
+				<label>Level
+					<select id="listLevel">
+						<option value="all">All levels</option>
+						<option value="SL">Standard Level (SL)</option>
+						<option value="HL">Higher Level (HL)</option>
+					</select>
+				</label>
+				<details class="topic-filter" open>
+					<summary id="listTopicsSummary">Topics</summary>
+					<p class="filter-hint">Definitions from any selected topic are included.</p>
+					<div class="topic-actions">
+						<button class="tertiary" id="selectAllListTopics" type="button">Select all</button>
+						<button class="tertiary" id="clearListTopics" type="button">Clear selection</button>
+					</div>
+					<div class="topic-options" id="listTopicOptions"></div>
+				</details>
+			</div>
+			<p class="status" id="listStatus" role="status">Loading definitions…</p>
+			<div id="definitionList"></div>
+		</section>
+	</main>
+	<data-booklet data-title="Data booklet" data-toggle-label="Data booklet"></data-booklet>
+	<script>
+		const level=document.querySelector('#level');
+		const cardCount=document.querySelector('#cardCount');
+		const generateButton=document.querySelector('#generateDeck');
+		const topicOptions=document.querySelector('#topicOptions');
+		const topicsSummary=document.querySelector('#topicsSummary');
+		const status=document.querySelector('#status');
+		const listStatus=document.querySelector('#listStatus');
+		const studyContent=document.querySelector('#studyContent');
+		const flashcardView=document.querySelector('#flashcardView');
+		const listView=document.querySelector('#listView');
+		const definitionList=document.querySelector('#definitionList');
+		const listLevel=document.querySelector('#listLevel');
+		const listTopicOptions=document.querySelector('#listTopicOptions');
+		const listTopicsSummary=document.querySelector('#listTopicsSummary');
+		const listFilters=document.querySelector('#listFilters');
+		const listFilterToggle=document.querySelector('#listFilterToggle');
+		const booklet=document.querySelector('data-booklet');
+		const buttons=[...document.querySelectorAll('.flashcard-actions button')];
+		let cards=[];
+		let deck=[];
+		let position=0;
+		let answerVisible=false;
+
+		function selectedTopics(container){
+			return [...container.querySelectorAll('input:checked')].map(input=>input.value);
+		}
+
+		function updateTopicSummary(container,summary){
+			summary.textContent=`Topics (${selectedTopics(container).length} selected)`;
+		}
+
+		function renderTopicOptions(container,summary,idPrefix){
+			const topics=[...new Set(cards.map(card=>card.topic))];
+			topics.forEach((topic,index)=>{
+				const label=document.createElement('label');
+				label.className='topic-option';
+				const checkbox=document.createElement('input');
+				checkbox.type='checkbox';
+				checkbox.value=topic;
+				checkbox.checked=true;
+				checkbox.id=`${idPrefix}-${index}`;
+				label.htmlFor=checkbox.id;
+				label.append(checkbox,document.createTextNode(topic));
+				container.append(label);
+			});
+			updateTopicSummary(container,summary);
+		}
+
+		function renderTopics(){
+			renderTopicOptions(topicOptions,topicsSummary,'topic');
+		}
+
+		function renderListTopics(){
+			renderTopicOptions(listTopicOptions,listTopicsSummary,'list-topic');
+		}
+
+		function selectedView(){
+			return new URLSearchParams(window.location.search).get('view')==='list'?'list':'flashcards';
+		}
+
+		function applyView(){
+			const listMode=selectedView()==='list';
+			flashcardView.classList.toggle('hidden',listMode);
+			listView.classList.toggle('hidden',!listMode);
+			document.querySelector('#pageTitle').textContent=listMode?'All definition terms':'Definition flashcards';
+			document.querySelector('#pageLead').textContent=listMode
+				?'Browse every definition in syllabus order.'
+				:'Recall the definition for each physics term. Reveal the answer when you\'re ready.';
+			document.title=listMode
+				?'All IB Physics Definitions — Don\'t Memorise'
+				:'IB Physics Definition Flashcards — Don\'t Memorise';
+		}
+
+		function toggleListFilters(){
+			const hidden=listFilters.classList.toggle('hidden');
+			listFilterToggle.setAttribute('aria-expanded',String(!hidden));
+			listFilterToggle.setAttribute('aria-label',hidden?'Show definition filters':'Hide definition filters');
+		}
+
+		function renderDefinitionList(){
+			definitionList.replaceChildren();
+			const topics=selectedTopics(listTopicOptions);
+			const level=listLevel.value;
+			const matching=cards.filter(card=>
+				topics.includes(card.topic)&&
+				(level==='all'||card.level===level)
+			);
+			let currentTopic='';
+			matching.forEach(card=>{
+				if(card.topic!==currentTopic){
+					currentTopic=card.topic;
+					const heading=document.createElement('h3');
+					heading.className='definition-topic-heading';
+					heading.textContent=`Topic ${card.topic}`;
+					definitionList.append(heading);
+				}
+				const item=document.createElement('article');
+				item.className='definition-list-item';
+				const heading=document.createElement('h4');
+				heading.textContent=card.term;
+				const badge=document.createElement('span');
+				badge.className='definition-level';
+				badge.textContent=card.level;
+				const definition=document.createElement('p');
+				definition.className='definition-list-text';
+				renderDefinition(card.definition,definition);
+				item.append(heading,definition,badge);
+				definitionList.append(item);
+			});
+			listStatus.textContent=matching.length
+				?`Showing ${matching.length} of ${cards.length} definitions in syllabus order.`
+				:'No definitions match these filters.';
+		}
+
+		function cardMatchesLevel(card){
+			return level.value==='HL'||card.level==='SL';
+		}
+
+		function shuffle(items){
+			const result=[...items];
+			for(let index=result.length-1;index>0;index--){
+				const other=Math.floor(Math.random()*(index+1));
+				[result[index],result[other]]=[result[other],result[index]];
+			}
+			return result;
+		}
+
+		function renderDefinition(source,target=document.querySelector('#definition')){
+			const definition=target;
+			definition.replaceChildren();
+			source.split(/(\*\*[\s\S]+?\*\*)/g).forEach(part=>{
+				if(part.startsWith('**')&&part.endsWith('**')&&part.length>4){
+					const bold=document.createElement('strong');
+					bold.textContent=part.slice(2,-2);
+					definition.append(bold);
+				}else{
+					definition.append(document.createTextNode(part));
+				}
+			});
+			renderMathInElement(definition,{
+						delimiters:[{left:'$$',right:'$$',display:false}],
+				throwOnError:false
+			});
+		}
+
+		function renderCard(){
+			const card=deck[position];
+			answerVisible=false;
+			document.querySelector('#sectionBadge').textContent=`${card.topic} · ${card.level==='SL'?'Standard Level':'Higher Level'}`;
+			document.querySelector('#count').textContent=`${position+1} / ${deck.length}`;
+			const term=document.querySelector('#term');
+			term.textContent=card.term;
+			term.setAttribute('aria-label',card.term);
+			renderDefinition(card.definition);
+			const answer=document.querySelector('#answer');
+			answer.classList.add('hidden');
+			document.querySelector('#reveal').textContent='Reveal definition';
+			status.textContent='';
+			studyContent.classList.remove('hidden');
+		}
+
+		function generateDeck(){
+			const topics=selectedTopics(topicOptions);
+			const matching=cards.filter(card=>topics.includes(card.topic)&&cardMatchesLevel(card));
+			if(matching.length===0){
+				status.textContent='No cards match these filters. Your current deck has been kept.';
+				return;
+			}
+			const requested=cardCount.valueAsNumber;
+			if(!Number.isInteger(requested)||requested<1){
+				status.textContent='Enter a whole number of cards greater than zero. Your current deck has been kept.';
+				return;
+			}
+			deck=shuffle(matching).slice(0,Math.min(requested,matching.length));
+			position=0;
+			buttons.forEach(button=>button.disabled=false);
+			renderCard();
+			status.textContent=`Generated ${deck.length} of ${matching.length} matching cards.`;
+		}
+
+		function changeCard(offset){
+			position=(position+offset+deck.length)%deck.length;
+			renderCard();
+		}
+
+		level.addEventListener('change',()=>{updateTopicSummary(topicOptions,topicsSummary);status.textContent='Filters changed. Generate a new deck to apply them.'});
+		cardCount.addEventListener('change',()=>{status.textContent='Card count changed. Generate a new deck to apply it.'});
+		topicOptions.addEventListener('change',()=>{updateTopicSummary(topicOptions,topicsSummary);status.textContent='Filters changed. Generate a new deck to apply them.'});
+		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
+			topicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
+			updateTopicSummary(topicOptions,topicsSummary);
+			status.textContent='All topics selected.';
+		});
+		document.querySelector('#clearTopics').addEventListener('click',()=>{
+			topicOptions.querySelectorAll('input').forEach(input=>input.checked=false);
+			updateTopicSummary(topicOptions,topicsSummary);
+			status.textContent='Topic selection cleared.';
+		});
+		generateButton.addEventListener('click',generateDeck);
+		document.querySelector('#reveal').addEventListener('click',()=>{
+			answerVisible=!answerVisible;
+			document.querySelector('#answer').classList.toggle('hidden',!answerVisible);
+			document.querySelector('#reveal').textContent=answerVisible?'Hide definition':'Reveal definition';
+			status.textContent=answerVisible?'Definition revealed.':'Definition hidden.';
+		});
+		document.querySelector('#prev').addEventListener('click',()=>changeCard(-1));
+		document.querySelector('#next').addEventListener('click',()=>changeCard(1));
+		listTopicOptions.addEventListener('change',()=>{
+			updateTopicSummary(listTopicOptions,listTopicsSummary);
+			renderDefinitionList();
+		});
+		listLevel.addEventListener('change',renderDefinitionList);
+		listFilterToggle.addEventListener('click',toggleListFilters);
+		document.querySelector('#selectAllListTopics').addEventListener('click',()=>{
+			listTopicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
+			updateTopicSummary(listTopicOptions,listTopicsSummary);
+			renderDefinitionList();
+		});
+		document.querySelector('#clearListTopics').addEventListener('click',()=>{
+			listTopicOptions.querySelectorAll('input').forEach(input=>input.checked=false);
+			updateTopicSummary(listTopicOptions,listTopicsSummary);
+			renderDefinitionList();
+		});
+		window.addEventListener('popstate',applyView);
+
+		fetch('definitions.json')
+			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
+			.then(data=>{
+				if(!data||typeof data!=='object'||!Array.isArray(data.definitions)||data.definitions.length===0){
+					throw new Error('definitions.json must contain a non-empty definitions array');
+				}
+				const definitions=data.definitions;
+				if(!definitions.every(card=>
+					typeof card.topic==='string'&&
+					(card.level==='SL'||card.level==='HL')&&
+					typeof card.term==='string'&&card.term.trim()&&
+					typeof card.definition==='string'&&card.definition.trim()
+				)){
+					throw new Error('Every definition must include a topic, SL/HL level, term, and non-empty definition');
+				}
+				cards=definitions;
+				cardCount.max=String(cards.length);
+				renderTopics();
+				renderListTopics();
+				renderDefinitionList();
+				generateButton.disabled=false;
+				status.textContent='Choose your filters and generate a deck to begin.';
+				applyView();
+			})
+			.catch(error=>{
+				console.error('Unable to load definition flashcards:',error);
+				booklet.setError('Unable to load the definition reference.');
+				status.textContent='Unable to load flashcards. Check that definitions.json is available and served over HTTP.';
+				listStatus.textContent='Unable to load definitions. Check that definitions.json is available and served over HTTP.';
+			});
+		booklet.loadEquations('equations.json');
+		applyView();
+	</script>
+</body>
+</html>

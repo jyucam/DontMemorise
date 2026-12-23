@@ -3,290 +3,47 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>IB Physics Equation Flashcards</title>
+	<meta name="description" content="A calmer way to practise IB Physics equations and definitions with active-recall flashcards.">
+	<title>Don't Memorise — IB Physics revision</title>
 	<link rel="icon" type="image/x-icon" href="/favicon.ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 	<link rel="stylesheet" href="styles.css">
-	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 </head>
 <body>
-	<main class="app">
-		<div class="eyebrow">IB Diploma Physics · Active recall</div>
-		<h1>Equation flashcards</h1>
-		<p class="lead">Want to use your data booklet but forget what each variable means? Practice writing down what each variable means now!</p>
-
-		<section class="filters" aria-label="Deck filters">
-			<div class="filter-controls">
-				<label class="level-filter">My level
-					<select id="level">
-						<option value="SL">Standard Level (SL)</option>
-						<option value="HL">Higher Level (HL)</option>
-					</select>
-				</label>
-				<label class="quantity-filter">Cards to generate
-					<input id="cardCount" type="number" min="1" value="5" step="1">
-				</label>
-			</div>
-			<details class="topic-filter" open>
-				<summary id="topicsSummary">Topics</summary>
-				<p class="filter-hint">Cards from any selected topic are included.</p>
-				<div class="topic-actions">
-					<button class="tertiary" id="selectAllTopics" type="button">Select all</button>
-					<button class="tertiary" id="clearTopics" type="button">Clear selection</button>
-				</div>
-				<div class="topic-options" id="topicOptions"></div>
-			</details>
-			<div class="generate-controls">
-				<button class="primary" id="generateDeck" type="button" disabled>Generate deck</button>
-				<span>Filters only apply when you generate a new deck.</span>
-			</div>
+	<header class="site-header">
+		<a class="site-brand" href="/" aria-label="Don't Memorise home"><span class="brand-mark">D</span>Don't Memorise</a>
+		<nav class="site-nav" aria-label="Main navigation">
+			<a href="/" aria-current="page">Home</a>
+			<a href="/equations.html">Equations</a>
+			<a href="/definitions.html">Definitions</a>
+		</nav>
+	</header>
+	<main class="app home">
+		<section class="home-hero">
+			<div class="eyebrow">IB Diploma Physics · Active recall</div>
+			<h1>Understand it.<br>Then remember it.</h1>
+			<p class="lead">Build confidence with focused practice for the equations and definitions in your Physics course. Short sessions, one card at a time.</p>
+			<a class="primary" href="/equations.html">Start studying</a>
 		</section>
 
-		<section class="card" aria-live="polite">
-			<div class="cardtop"><span class="badge" id="sectionBadge"></span><span class="count" id="count"></span></div>
-			<div id="studyContent" class="hidden">
-				<div class="equation" id="equation"></div>
-				<p class="prompt">Write a meaning for every variable in its own row.</p>
-				<div class="variables" id="variables"></div>
-				<div class="phenomenon-response">
-					<label for="phenomenonAnswer">Describe the phenomenon this equation describes</label>
-					<textarea id="phenomenonAnswer" rows="3" placeholder="Your description…" autocomplete="off"></textarea>
-				</div>
-				<p class="equation-description hidden" id="equationDescription"></p>
-				<div class="buttons">
-					<button class="primary" id="reveal" type="button" disabled>Reveal meanings</button>
-					<button class="secondary" id="prev" type="button" disabled>Previous card</button>
-					<button class="secondary" id="next" type="button" disabled>Next card</button>
-					<button class="secondary" id="clear" type="button" disabled>Clear answers</button>
-				</div>
-			</div>
-			<p class="status" id="status" role="status">Loading flashcards…</p>
+		<div class="section-heading">
+			<h2>Choose your practice</h2>
+			<p>Pick a deck and get straight to active recall.</p>
+		</div>
+		<section class="study-options" aria-label="Study options">
+			<a class="study-option" href="/equations.html">
+				<span class="study-icon" aria-hidden="true">∑</span>
+				<h3>Equation practice</h3>
+				<p>Work through an equation, recall what each variable means, and describe the physics behind it.</p>
+				<span class="study-link">Explore equations →</span>
+			</a>
+			<a class="study-option" href="/definitions.html">
+				<span class="study-icon" aria-hidden="true">Aa</span>
+				<h3>Definition flashcards</h3>
+				<p>See a symbol, think of its definition, then reveal the meaning and unit to check your recall.</p>
+				<span class="study-link">Explore definitions →</span>
+			</a>
 		</section>
-		<p class="note">Study aid: equation selection and notation may vary by syllabus version. Check the current IB Physics data booklet for authoritative wording and coverage.</p>
+		<footer class="page-footer">Made for thoughtful practice. Check the current IB Physics data booklet for authoritative syllabus wording.</footer>
 	</main>
-	<script>
-		const sectionBadge=document.querySelector('#sectionBadge');
-		const count=document.querySelector('#count');
-		const studyContent=document.querySelector('#studyContent');
-		const level=document.querySelector('#level');
-		const cardCount=document.querySelector('#cardCount');
-		const generateDeckButton=document.querySelector('#generateDeck');
-		const topicOptions=document.querySelector('#topicOptions');
-		const topicsSummary=document.querySelector('#topicsSummary');
-		const status=document.querySelector('#status');
-		const actionButtons=[...document.querySelectorAll('.buttons button')];
-		let cards=[];
-		let deck=[];
-		let current=-1;
-		let meaningsVisible=false;
-
-		function renderMath(source,target){katex.render(source,target,{throwOnError:false})}
-		function selectedTopics(){return [...topicOptions.querySelectorAll('input:checked')].map(input=>input.value)}
-		function renderTopics(){
-			const topics=[...new Set(cards.map(card=>card.section))];
-			topics.forEach((topic,index)=>{
-				const label=document.createElement('label');
-				label.className='topic-option';
-				const checkbox=document.createElement('input');
-				checkbox.type='checkbox';
-				checkbox.value=topic;
-				checkbox.checked=true;
-				checkbox.id=`topic-${index}`;
-				label.htmlFor=checkbox.id;
-				label.append(checkbox,document.createTextNode(topic));
-				topicOptions.append(label);
-			});
-		}
-		function matchesLevel(card){
-			return level.value==='all' ||
-				(level.value==='SL' && card.level==='Standard and Higher Level') ||
-				(level.value==='HL' && (card.level==='Standard and Higher Level' || card.level==='Additional Higher Level'));
-		}
-		function shuffled(items){
-			const result=[...items];
-			for(let index=result.length-1;index>0;index--){
-				const other=Math.floor(Math.random()*(index+1));
-				[result[index],result[other]]=[result[other],result[index]];
-			}
-			return result;
-		}
-		function updateTopicSummary(){
-			const topics=selectedTopics();
-			topicsSummary.textContent=`Topics (${topics.length} selected)`;
-		}
-		function clearDeck(message){
-			deck=[];
-			current=-1;
-			meaningsVisible=false;
-			studyContent.classList.add('hidden');
-			sectionBadge.textContent='';
-			count.textContent='';
-			actionButtons.forEach(button=>button.disabled=true);
-			status.textContent=message;
-		}
-		function filtersChanged(){
-			updateTopicSummary();
-			status.textContent=deck.length
-				?'Filters changed. Your current deck is unchanged until you generate a new one.'
-				:'Your deck is empty. Choose your filters and generate a deck to begin.';
-		}
-		function generateDeck(){
-			const topics=selectedTopics();
-			const matchingCards=cards.map((card,index)=>({card,index})).filter(item=>
-				topics.some(topic=>topic===item.card.section)&&matchesLevel(item.card)
-			);
-			if(matchingCards.length===0){
-				status.textContent='No cards match these filters. Your current deck has been kept.';
-				return;
-			}
-			const requestedCount=cardCount.valueAsNumber;
-			if(!Number.isInteger(requestedCount)||requestedCount<1){
-				status.textContent='Enter a whole number of cards greater than zero. Your current deck has been kept.';
-				return;
-			}
-			const generatedCount=Math.min(requestedCount,matchingCards.length);
-			deck=shuffled(matchingCards).slice(0,generatedCount);
-			actionButtons.forEach(button=>button.disabled=false);
-			current=deck[0].index;
-			render(current);
-			status.textContent=`Generated ${deck.length} of ${matchingCards.length} matching cards.`;
-		}
-		function render(index){
-			const position=deck.findIndex(item=>item.index===index);
-			if(position<0)return;
-			current=index;
-			const card=deck[position].card;
-			meaningsVisible=false;
-			sectionBadge.textContent=`${card.section} · ${card.level}`;
-			count.textContent=`${position+1} / ${deck.length}`;
-			const description=document.querySelector('#equationDescription');
-			description.textContent=card.description;
-			description.classList.add('hidden');
-			const equation=document.querySelector('#equation');
-			equation.classList.remove('equation-long','equation-extra-long');
-			if(card.eq.length>120)equation.classList.add('equation-extra-long');
-			else if(card.eq.length>70)equation.classList.add('equation-long');
-			katex.render(card.eq,equation,{displayMode:true,throwOnError:false});
-			requestAnimationFrame(fitEquation);
-			const box=document.querySelector('#variables');
-			box.replaceChildren();
-			card.vars.forEach((variable,variableIndex)=>{
-				const row=document.createElement('div');
-				row.className='variable-row';
-				const symbol=document.createElement('span');
-				symbol.className='symbol';
-				symbol.setAttribute('aria-hidden','true');
-				renderMath(variable.symbol,symbol);
-				const input=document.createElement('input');
-				input.type='text';
-				input.autocomplete='off';
-				input.id=`answer-${index}-${variableIndex}`;
-				input.setAttribute('aria-label',`Your definition of ${variable.symbol}`);
-				input.placeholder='Your definition…';
-				const answer=document.createElement('span');
-				answer.className='meaning hidden';
-				answer.append(document.createTextNode(variable.meaning));
-				if(variable.unit){
-					const unit=document.createElement('span');
-					unit.className='unit';
-					answer.append(document.createTextNode(' ('),unit,document.createTextNode(')'));
-					renderMath(variable.unit,unit);
-				}
-				row.append(symbol,input,answer);
-				box.append(row);
-			});
-			requestAnimationFrame(fitVariableRows);
-			document.querySelector('#reveal').textContent='Reveal meanings';
-			status.textContent='';
-			studyContent.classList.remove('hidden');
-		}
-		function fitVariableRows(){
-			const rows=[...document.querySelectorAll('.variable-row')];
-			const widths=rows.map(row=>{
-				const symbol=row.querySelector('.symbol');
-				const katexContent=symbol.querySelector('.katex');
-				return katexContent
-					?katexContent.getBoundingClientRect().width
-					:Math.ceil(symbol.scrollWidth);
-			});
-			const sharedWidth=Math.ceil(Math.max(0,...widths))+16;
-			rows.forEach(row=>{
-				row.style.setProperty('--symbol-width',`${sharedWidth}px`);
-			});
-		}
-		function fitEquation(){
-			const equation=document.querySelector('#equation');
-			const available=Math.floor(equation.clientWidth);
-			if(!available)return;
-			const rendered=equation.scrollWidth;
-			if(rendered>available){
-				const current=parseFloat(getComputedStyle(equation).fontSize);
-				equation.style.fontSize=`${Math.max(12,Math.floor(current*available/rendered*0.96))}px`;
-			}
-		}
-		function showPrev(){
-			const position=deck.findIndex(item=>item.index===current);
-			render(deck[(position-1+deck.length)%deck.length].index);
-		}
-		function showNext(){
-			const position=deck.findIndex(item=>item.index===current);
-			render(deck[(position+1)%deck.length].index);
-		}
-		function revealMeanings(){
-			meaningsVisible=!meaningsVisible;
-			document.querySelectorAll('.meaning').forEach(answer=>answer.classList.toggle('hidden',!meaningsVisible));
-			document.querySelector('#equationDescription').classList.toggle('hidden',!meaningsVisible);
-			document.querySelector('#reveal').textContent=meaningsVisible?'Hide meanings':'Reveal meanings';
-			status.textContent=meaningsVisible?'Reference meanings are shown beside each answer box.':'Reference meanings are hidden.';
-		}
-
-		level.addEventListener('change',filtersChanged);
-		cardCount.addEventListener('change',filtersChanged);
-		topicOptions.addEventListener('change',filtersChanged);
-		window.addEventListener('resize',()=>{
-			requestAnimationFrame(()=>{
-				document.querySelector('#equation').style.removeProperty('font-size');
-				fitEquation();
-				fitVariableRows();
-			});
-		});
-		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
-			topicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
-			filtersChanged();
-		});
-		document.querySelector('#clearTopics').addEventListener('click',()=>{
-			topicOptions.querySelectorAll('input').forEach(input=>input.checked=false);
-			filtersChanged();
-		});
-		generateDeckButton.addEventListener('click',generateDeck);
-		document.querySelector('#reveal').addEventListener('click',revealMeanings);
-		document.querySelector('#prev').addEventListener('click',showPrev);
-		document.querySelector('#next').addEventListener('click',showNext);
-		document.querySelector('#clear').addEventListener('click',()=>{
-			document.querySelectorAll('#variables input').forEach(input=>input.value='');
-			document.querySelector('#phenomenonAnswer').value='';
-			status.textContent='Your answers have been cleared.';
-		});
-
-		fetch('cards.json')
-			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
-			.then(data=>{
-				if(!Array.isArray(data)||data.length===0)throw new Error('cards.json must contain a non-empty array');
-				if(!data.every(card=>typeof card.description==='string'&&card.description.trim())){
-					throw new Error('Every card must have a non-empty description');
-				}
-				cards=data;
-				cardCount.max=String(cards.length);
-				renderTopics();
-				updateTopicSummary();
-				generateDeckButton.disabled=false;
-				status.textContent='Your deck is empty. Choose your filters and generate a deck to begin.';
-			})
-			.catch(error=>{
-				console.error('Unable to load flashcards:',error);
-				generateDeckButton.disabled=true;
-				clearDeck('Unable to load flashcards. Check that cards.json is available and served over HTTP.');
-			});
-	</script>
 </body>
 </html>
