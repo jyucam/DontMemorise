@@ -9,6 +9,9 @@ const publicFiles = new Map([
   ["/equations.html", ["equations.html", "text/html; charset=utf-8"]],
   ["/definitions.html", ["definitions.html", "text/html; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
+  ["/booklet.css", ["booklet.css", "text/css; charset=utf-8"]],
+  ["/booklet.js", ["booklet.js", "application/javascript; charset=utf-8"]],
+  ["/equations.json", ["equations.json", "application/json; charset=utf-8"]],
   ["/cards.json", ["cards.json", "application/json; charset=utf-8"]],
   ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
 ]);

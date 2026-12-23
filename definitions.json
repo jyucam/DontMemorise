@@ -7,808 +7,766 @@
   },
   "definitions": [
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Velocity",
       "definition": "**Vector** that describes the **rate of change of position** of an object with respect to time, i.e. $$v = \\frac{\\Delta x}{\\Delta t}$$. (Unit: $$\\mathrm{m\\,s^{-1}}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Acceleration",
       "definition": "**Vector** that describes the **rate of change of velocity** of an object with respect to time, i.e. $$a = \\frac{\\Delta v}{\\Delta t}$$. (Unit: $$\\mathrm{m\\,s^{-2}}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Displacement",
       "definition": "**Vector** that describes the **net change in position** of an object. (Unit: $$\\mathrm{m}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Distance",
       "definition": "**Scalar** that describes the **total path length** travelled by an object. (Unit: $$\\mathrm{m}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Instantaneous velocity",
       "definition": "Velocity of an object at a **specific instant in time**, i.e. $$v = \\frac{\\mathrm{d}x}{\\mathrm{d}t}$$ at time $$t$$. (Unit: $$\\mathrm{m\\,s^{-1}}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Average velocity",
       "definition": "**Total displacement** of an object divided by the **total time taken**, i.e. $$v_\\text{avg} = \\frac{x_2 - x_1}{t_2 - t_1}$$. (Unit: $$\\mathrm{m\\,s^{-1}}$$)"
     },
     {
-      "topic": "A1",
+      "topic": "A1: Kinematics",
       "level": "SL",
       "term": "Equations of motion",
       "definition": "Formulas that describe (kinematic) relationships between displacement, velocity, acceleration, and time, e.g. SUVAT equations and $$a = -\\omega^2 x$$"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Newton's 1st law of motion",
       "definition": "An object at rest stays at rest and an object in motion stays in motion with a constant velocity unless acted upon by a net force."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Newton's 2nd law of motion",
       "definition": "The net force acting on an object is the **rate of change of momentum**, i.e. $$F = \\frac{\\Delta p}{\\Delta t}$$."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Newton's 3rd law of motion",
       "definition": "If A exerts a force on B, then B exerts a force of **equal magnitude** and **opposite direction** on A, i.e. $$F_\\text{A on B} = F_\\text{B on A}$$."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Force",
       "definition": "**Vector** that can change the state of motion of an object caused by the **interaction between bodies**. (Unit: $$\\mathrm{N}$$)"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Resultant / net force",
       "definition": "**Vector sum** of all the forces acting on an object. It determines the acceleration of the object according to Newton's second law, i.e. $$F = ma$$. (Unit: $$\\mathrm{N}$$)"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
+      "level": "SL",
+      "term": "Equilibrium",
+      "definition": "The **net force** on an object is **zero**, the object experiences **no acceleration**."
+    },
+    {
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Normal force",
       "definition": "**Contact force** that acts **perpendicular to the surface of contact** and prevents objects from passing through each other."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Frictional force",
       "definition": "**Contact force** that acts **parallel to the surface of contact** and **opposes** the **relative motion or tendency of motion** between two surfaces in contact. It is proportional to the normal force."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Coefficient of static friction",
       "definition": "**Ratio** of **maximum frictional force** to **normal force** for a stationary object, i.e. $$\\mu_s = \\frac{F_f}{F_N}$$"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Coefficient of dynamic friction",
       "definition": "**Ratio** of **frictional force** to **normal force** for an object in motion, i.e. $$\\mu_d = \\frac{F_f}{F_N}$$"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Linear momentum",
-      "definition": "**Vector** defined as the **product** of an object's **mass** and its **velocity**, i.e. $$p = mv$$. (Units: $$\\mathrm{kg\\,m\\,s^{-1}$$)"
+      "definition": "**Vector** defined as the **product** of an object's **mass** and its **velocity**, i.e. $$p = mv$$. (Units: $$\\mathrm{kg\\,m\\,s^{-1}}$$)"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Impulse",
-      "definition": "**Change in momentum** of an object, i.e. $$J = p_2 - p_1 = F\\Delta t$$. (Units: $$\\mathrm{kg\\,m\\,s^{-1}$$ or $$\\mathrm{N\\,s}$$)"
+      "definition": "**Change in momentum** of an object, i.e. $$J = p_2 - p_1 = F\\Delta t$$. (Units: $$\\mathrm{kg\\,m\\,s^{-1}}$$ or $$\\mathrm{N\\,s}$$)"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Elastic collision",
       "definition": "Collision in which **both momentum and kinetic energy are conserved**."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Inelastic collision",
       "definition": "Collision in which **momentum is conserved** but **kinetic energy is not conserved**. Some of the kinetic energy is transformed into other forms of energy, such as heat or sound."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Explosion",
-      "definition": "Process in which a system **breaks apart into multiple parts**, typically releasing energy. In an explosion, the **total momentum** before and after the explosion is **zero**."
+      "definition": "Process in which a system **breaks apart into multiple parts**, typically releasing energy. **Total momentum** before and after an explosion is **zero**."
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Centripetal acceleration",
-      "definition": "Acceleration experienced by an object moving in a circular path, directed **toward the center of the circle**, i.e. $$a_c = \\frac{v^2}{r} = \\omega^2 r = \\frac{4\\pi^2 r}{T^2}$$"
+      "definition": "Acceleration experienced by an object moving in a circular path, directed **toward the center of the circle**, i.e. $$a_c = \\frac{v^2}{r} = \\omega^2 r = \\frac{4\\pi^2 r}{T^2}$$. (Units: $$\\mathrm{m\\,s^{-2}}$$)"
     },
     {
-      "topic": "A2",
+      "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Centripetal force",
       "definition": "Force that **provides the centripetal acceleration** for an object moving in a circular path, directed **toward the center of the circle**, i.e. $$F = ma_c$$. (Units: $$\\mathrm{N}$$)"
     },
     {
-      "topic": "A3",
+      "topic": "A3: Work, Energy and Power",
       "level": "SL",
       "term": "Work",
       "definition": "Work is the **transfer of energy** that occurs when a **force is applied** to an object, equal to the **product** of the **force applied** on the object and its **displacement in the direction of the force**, i.e. $$W = Fs \\cos{\\theta}$$. (Units: $$\\mathrm{J}$$)"
     },
     {
-      "topic": "A3",
+      "topic": "A3: Work, Energy and Power",
       "level": "SL",
       "term": "Mechanical energy",
       "definition": "**Sum** of an object's **kinetic energy** ($$E_k = \\frac{1}{2} mv^2$$), **gravitational potential energy** ($$\\Delta E_p = mg \\Delta h$$) and **elastic potential energy** ($$E_H = \\frac{1}{2} k \\Delta x^2$$). (Units: $$\\mathrm{J}$$)"
     },
     {
-      "topic": "A3",
+      "topic": "A3: Work, Energy and Power",
       "level": "SL",
       "term": "Power",
       "definition": "**Rate** of **work done**, i.e. $$P = \\frac{\\Delta W}{\\Delta t} = Fv$$. (Units: $$\\mathrm{W}$$)"
     },
     {
-      "topic": "A3",
+      "topic": "A3: Work, Energy and Power",
       "level": "SL",
       "term": "Efficiency",
       "definition": "**Ratio** of **useful output** work / power to **total input** work / power, i.e. $$\\eta = \\frac{\\text{useful work out}}{\\text{total work in}} = \\frac{\\text{useful power out}}{\\text{total power in}}$$."
     },
     {
-      "topic": "A3",
+      "topic": "A3: Work, Energy and Power",
       "level": "SL",
       "term": "Energy density",
       "definition": "Amount of **energy stored** in a system or region of space **per unit volume** (Units: $$\\mathrm{J\\,m^{-3}}$$) or **per unit mass** (Units: $$\\mathrm{J\\,kg^{-1}}$$)."
     },
     {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Torque",
-      "definition": "Torque is a measure of the rotational force that causes an object to rotate about an axis. It is given by τ = Fr sin(θ), where F is the force applied, r is the distance from the axis of rotation to the point where the force is applied, and θ is the angle between the force vector and the lever arm."
+      "definition": "Product of **force** and its **perpendicular distance** away **from the pivot**, i.e. $$\\tau = Fr\\sin\\theta$$ (Unit: $$\\mathrm{N\\,m}$$)"
     },
     {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Rotational equilibrium",
-      "definition": "Rotational equilibrium is a state in which the net torque acting on an object is zero, resulting in no change in the object's rotational motion."
+      "definition": "The **net torque** on a rigid body is **zero**, the rigid body experiences **no angular acceleration**."
     },
     {
-      "topic": "A4",
-      "level": "HL",
-      "term": "Angular acceleration",
-      "definition": "Angular acceleration is the rate of change of angular velocity with respect to time. It is a vector quantity and is given by α = Δω/Δt, where Δω is the change in angular velocity and Δt is the time over which the change occurs."
-    },
-    {
-      "topic": "A4",
-      "level": "HL",
-      "term": "Angular displacement",
-      "definition": "Angular displacement is the angle through which an object rotates about an axis. It is a vector quantity and is typically measured in radians (rad)."
-    },
-    {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Angular velocity",
-      "definition": "Angular velocity is the rate of change of angular displacement with respect to time. It is a vector quantity and is given by ω = Δθ/Δt, where Δθ is the change in angular displacement and Δt is the time over which the change occurs."
+      "definition": "**Vector** that describes the **rate of change of angular displacement** of a rigid body with respect to time, i.e. $$\\omega = \\frac{\\Delta\\theta}{\\Delta t}$$ (Unit: $$\\mathrm{rad\\,s^{-1}}$$)"
     },
     {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
+      "level": "HL",
+      "term": "Angular acceleration",
+      "definition": "**Vector** that describes the **rate of change of angular velocity** of a rigid body with respect to time, i.e. $$\\alpha = \\frac{\\Delta\\omega}{\\Delta t}$$ (Unit: $$\\mathrm{rad\\,s^{-2}}$$)"
+    },
+    {
+      "topic": "A4: Rigid Body Mechanics",
+      "level": "HL",
+      "term": "Angular displacement",
+      "definition": "**Vector** that describes the **net change in angle of rotation** of a rigid body, i.e. $$\\Delta\\theta$$ (Unit: $$\\mathrm{rad}$$)"
+    },
+    {
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Moment of inertia",
-      "definition": "Moment of inertia is a measure of an object's resistance to changes in its rotational motion. It depends on the distribution of the object's mass relative to the axis of rotation and is given by I = Σmr^2 for a system of point masses, where m is the mass of each point and r is the distance from the axis of rotation."
+      "definition": "**Distribution of mass** of a rigid body, analogous to mass (inertia) in rotational motion, i.e. $$I = \\sum mr^2$$ (Unit: $$\\mathrm{kg\\,m^2}$$)"
     },
     {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Angular momentum",
-      "definition": "Angular momentum is a vector quantity that describes the rotational momentum of an object. The total It is given by L = Iω, where I is the moment of inertia and ω is the angular velocity."
+      "definition": "**Vector** defined as the **product** of an object's **moment of inertia** and its **angular velocity**, i.e. $$L = I \\omega$$. (Units: $$\\mathrm{kg\\,m^2\\,s^{-1}}$$)"
     },
     {
-      "topic": "A4",
-      "level": "HL",
-      "term": "Conservation of Angular momentum",
-      "definition": "If no external torque acts on a system, its total angular momentum remains constant."
-    },
-    {
-      "topic": "A4",
+      "topic": "A4: Rigid Body Mechanics",
       "level": "HL",
       "term": "Angular impulse",
-      "definition": "Angular impulse is the change in angular momentum of an object. It is given by ΔL = τΔt = Δ(Iω), where τ is the torque, Δt is the time over which the torque acts, I is the moment of inertia, and ω is the angular velocity."
+      "definition": "**Change in angular momentum** of a rigid body, i.e. $$\\Delta L = \\tau\\Delta t = \\Delta(I\\omega)$$ (Unit: $$\\mathrm{kg\\,m^2\\,s^{-1}}$$)"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Reference frame",
-      "definition": "A reference frame is a coordinate system used to describe the position and motion of objects. An inertial reference frame is a frame where objects move at constant velocity unless acted upon by external forces, following Newton's laws without fictitious forces. A non-inertial reference frame is one that accelerates relative to an inertial frame."
+      "definition": "**Coordinate system** used to **describe the position and motion** of objects."
     },
     {
-      "topic": "A5",
-      "level": "HL",
-      "term": "Galilean relativity",
-      "definition": "Galilean relativity is the principle that the laws of mechanics are the same in all inertial reference frames. It states that the position and time of an event in one frame can be related to another frame using the equations x' = x - vt and t' = t, where x and t are the position and time in the first frame, x' and t' are the position and time in the second frame, and v is the relative velocity between the frames."
-    },
-    {
-      "topic": "A5",
-      "level": "HL",
-      "term": "Lorentz transformation",
-      "definition": "Lorentz transformation is a set of equations used in special relativity to relate the coordinates of an event in one inertial reference frame to another. They are given by x' = γ(x - vt), t' = γ(t - vx/c^2), where γ = 1/√(1 - v^2/c^2), x and t are the position and time in the first frame, x' and t' are the position and time in the second frame, v is the relative velocity between the frames, and c is the speed of light."
-    },
-    {
-      "topic": "A5",
-      "level": "HL",
-      "term": "Relativistic velocity addition",
-      "definition": "Relativistic velocity addition is the formula used in special relativity to determine the velocity of an object as observed from different inertial reference frames. It is given by u' = (u - v)/(1 - uv/c^2), where u is the velocity of the object in the first frame, v is the relative velocity between the frames, and c is the speed of light."
-    },
-    {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Space-time interval",
-      "definition": "The space-time interval is a measure of the separation between two events in space-time. It is an invariant quantity given by (Δs)^2 = (cΔt)^2 - Δx^2, where c is the speed of light, Δt is the time interval, and Δx is the spatial separation between the events."
+      "definition": "**Measure of separation** between two events in **space-time**, i.e. $$(\\Delta s)^2 = (c\\Delta t)^2-(\\Delta x)^2$$ (Units: $$\\mathrm{m}$$)"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Proper time",
-      "definition": "Proper time is the time interval measured by a clock moving along with an object. It is the time experienced by an observer in the rest frame of the object."
+      "definition": "**Time interval** measured by a clock in its **rest frame** (not moving relative to the observer)"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Proper length",
-      "definition": "Proper length is the length of an object measured in its rest frame, where it is not moving relative to the observer."
+      "definition": "**Length** of an object measured in its **rest frame** (not moving relative to the observer)"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Time dilation",
-      "definition": "Time dilation is a consequence of special relativity where time appears to pass more slowly for an object in motion relative to an observer. It is given by Δt = γΔt_0, where Δt is the time interval measured by the observer, Δt_0 is the proper time interval, and γ = 1/√(1 - v^2/c^2) is the Lorentz factor."
+      "definition": "Time appears to pass **more slowly** for an object **in motion relative to an observer**, i.e. $$\\Delta t = \\gamma\\Delta t_0$$"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Length contraction",
-      "definition": "Length contraction is a consequence of special relativity where the length of an object appears shorter to an observer when the object is moving relative to the observer. It is given by L = L_0/γ, where L is the contracted length, L_0 is the proper length, and γ = 1/√(1 - v^2/c^2) is the Lorentz factor."
+      "definition": "The length of an object appears **shorter** to an observer when the object is **moving relative to the observer**, i.e. $$L = L_0/\\gamma$$"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Relativity of simultaneity",
-      "definition": "Relativity of simultaneity is the principle in special relativity that two events that are simultaneous in one inertial reference frame may not be simultaneous in another frame moving relative to the first."
+      "definition": "Two events that are simultaneous in one inertial reference frame **may not be simultaneous** in another frame **moving relative to the first**"
     },
     {
-      "topic": "A5",
+      "topic": "A5: Galilean and special relativity ",
       "level": "HL",
       "term": "Space-time diagram",
-      "definition": "A space-time diagram is a graphical representation used to visualize the relationship between space and time in special relativity. It plots the position of objects or events against time on a two-dimensional graph."
+      "definition": "**Graphical representation** used to visualize the **relationship between space and time** in special relativity, with axes $x$ and $ct$."
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Molecular theory",
-      "definition": "Molecular theory describes the behavior of matter in terms of the motion and interactions of its constituent particles, such as atoms and molecules. It provides a microscopic explanation for the macroscopic properties of solids, liquids, and gases."
+      "definition": "Description of matter in terms of the **motion and interactions of particles**, e.g. **atoms** and **molecules**."
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Density",
-      "definition": "Density is the mass per unit volume of a substance. It is given by ρ = m/V, where ρ is the density, m is the mass, and V is the volume."
+      "definition": "**Mass per unit volume** of a substance, i.e. $$\\rho = m/V$$ (Unit: $$\\mathrm{kg\\,m^{-3}}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Temperature",
-      "definition": "Temperature is a measure of the average kinetic energy of the particles in a substance. It is typically measured in degrees Celsius (°C) or Kelvin (K), with the relationship between the two scales given by T(K) = T(°C) + 273."
+      "definition": "Measure of **average random kinetic energy** of **particles** in a substance, i.e. $$\\bar{E_k} = \\frac{3}{2} k_B T$$, where $$T(\\mathrm{K}) = T(^{\\circ}\\mathrm{C})+273$$ (Unit: $$\\mathrm{K}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Internal energy",
-      "definition": "Internal energy is the total energy of a system due to the kinetic and potential energies of its particles. It includes the random kinetic energy of the particles and the intermolecular potential energy."
+      "definition": "Sum of the **random kinetic energy** and **potential energy** of the particles in a system, i.e. $$U = E_k + E_p$$. (Unit: $$\\mathrm{J}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Phase change",
-      "definition": "A phase change is a transition of a substance from one state of matter to another, such as from solid to liquid or liquid to gas. It involves a change in the energy of the substance at a constant temperature."
+      "definition": "Transition of a substance from one state of matter to another,e.g. from solid to liquid or liquid to gas."
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Specific heat capacity",
-      "definition": "Specific heat capacity is the amount of heat energy required to raise the temperature of a unit mass of a substance by one degree Celsius or Kelvin. It is given by c = Q/(mΔT), where Q is the heat energy, m is the mass, and ΔT is the change in temperature."
+      "definition": "**Heat** required to raise the temperature of a substance by $$1\\,\\mathrm{K}$$ per unit mass, i.e. $$Q = mc\\Delta T$$ (Unit: $$\\mathrm{J\\,kg^{-1}\\,K^{-1}}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Specific latent heat",
-      "definition": "Specific latent heat is the amount of heat energy required to change the phase of a unit mass of a substance without a change in temperature. It is given by L = Q/m, where Q is the heat energy and m is the mass."
+      "definition": "**Heat** required to change the phase of a substance per unit mass, i.e. $$Q = mL$$ (Unit: $$\\mathrm{J\\,kg^{-1}}$$)"
     },
     {
-      "topic": "B1",
-      "level": "SL",
-      "term": "Conduction",
-      "definition": "Conduction is the transfer of thermal energy through a material without the movement of the material itself. It occurs due to the transfer of kinetic energy between particles in direct contact."
-    },
-    {
-      "topic": "B1",
-      "level": "SL",
-      "term": "Convection",
-      "definition": "Convection is the transfer of thermal energy by the movement of a fluid. It occurs due to the differences in density within the fluid, causing warmer, less dense fluid to rise and cooler, denser fluid to sink."
-    },
-    {
-      "topic": "B1",
-      "level": "SL",
-      "term": "Thermal radiation",
-      "definition": "Thermal radiation is the transfer of thermal energy by electromagnetic waves. It does not require a medium and can occur through a vacuum."
-    },
-    {
-      "topic": "B1",
-      "level": "SL",
-      "term": "Stefan-Boltzmann law",
-      "definition": "The Stefan-Boltzmann law states that the total energy radiated per unit surface area of a black body is proportional to the fourth power of its absolute temperature. It is given by L = σAT^4, where L is the luminosity, A is the surface area, T is the absolute temperature, and σ is the Stefan-Boltzmann constant."
-    },
-    {
-      "topic": "B1",
-      "level": "SL",
-      "term": "Apparent brightness",
-      "definition": "Apparent brightness is the amount of energy received per unit time per unit area from a light source. It is given by b = L/4πd^2, where b is the apparent brightness, L is the luminosity of the source, and d is the distance to the source."
-    },
-    {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
       "term": "Luminosity",
-      "definition": "Luminosity is the total amount of energy emitted per unit time by a light source. It is typically measured in watts (W)."
+      "definition": "**Power** radiated **per unit area** of a black body, i.e. $$L = \\sigma AT^4$$ (Unit: $$\\mathrm{W}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
-      "term": "Emission spectrum",
-      "definition": "An emission spectrum is the distribution of electromagnetic radiation emitted by a substance when it is excited. It provides information about the energy levels of the substance's atoms or molecules."
+      "term": "Apparent brightness",
+      "definition": "**Power** received **per unit area** from a light source, also known as **intensity**, i.e. $$b = \\frac{L}{4\\pi d^2}$$ (Unit: $$\\mathrm{W\\,m^{-2}}$$)"
     },
     {
-      "topic": "B1",
+      "topic": "B1: Thermal Energy Transfers",
       "level": "SL",
-      "term": "Wien's displacement law",
-      "definition": "Wien's displacement law states that the wavelength at which the intensity of the radiation from a black body is at its maximum is inversely proportional to the absolute temperature of the body. It is given by λ_maxT = 2.9 × 10^−3 mK, where λ_max is the peak wavelength and T is the absolute temperature."
+      "term": "Luminosity",
+      "definition": "**total amount of energy** emitted per unit time by a light source (Unit: $$\\mathrm{W}$$)"
     },
     {
-      "topic": "B2",
+      "topic": "B1: Thermal Energy Transfers",
+      "level": "SL",
+      "term": "Black body spectrum",
+      "definition": "**Distribution** of **brightness / intensity** emitted by a black body over all **wavelengths**."
+    },
+    {
+      "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Emissivity",
-      "definition": "Emissivity is a measure of a surface's ability to emit thermal radiation compared to an ideal black body at the same temperature. It is given by emissivity = power radiated per unit area / σT^4, where σ is the Stefan-Boltzmann constant and T is the absolute temperature."
+      "definition": "**measure of a surface**'s ability to emit thermal radiation compared to an ideal black body at the same temperature $$e = \\frac{P/A}{\\sigma T^4}$$"
     },
     {
-      "topic": "B2",
+      "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Albedo",
-      "definition": "Albedo is the measure of the reflectivity of a surface, defined as the ratio of the total scattered power to the total incident power. It is given by albedo = total scattered power / total incident power."
+      "definition": "**measure of the reflectivity** of a surface, defined as the ratio of the total scattered power to the total incident power $$\\alpha = \\frac{\\text{scattered power}}{\\text{incident power}}$$"
     },
     {
-      "topic": "B2",
+      "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Solar constant",
-      "definition": "The solar constant is the amount of solar electromagnetic radiation received per unit area per unit time at the top of Earth's atmosphere, typically measured in watts per square meter (W/m^2)."
+      "definition": "**amount of solar electromagnetic** radiation received per unit area per unit time at the top of Earth's atmosphere, typically measured in watts per square meter (W/m^2) (Unit: $$\\mathrm{W\\,m^{-2}}$$)"
     },
     {
-      "topic": "B2",
+      "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Greenhouse gases",
-      "definition": "Greenhouse gases are gases in Earth's atmosphere that absorb and emit infrared radiation, contributing to the greenhouse effect. Examples include methane (CH 4 ), water vapor (H 2 O), carbon dioxide (CO 2 ), and nitrous oxide (N 2 O)."
+      "definition": "**gases in Earth**'s atmosphere that absorb and emit infrared radiation, contributing to the greenhouse effect"
     },
     {
-      "topic": "B2",
+      "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Greenhouse effect",
-      "definition": "The greenhouse effect is the process by which greenhouse gases in Earth's atmosphere trap heat, leading to an increase in the planet's surface temperature. It is explained by the absorption and re-emission of infrared radiation by these gases."
+      "definition": "**process by which greenhouse** gases in Earth's atmosphere trap heat, leading to an increase in the planet's surface temperature"
     },
     {
-      "topic": "B3",
+      "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Pressure",
-      "definition": "Pressure is the force per unit area exerted on a surface. It is given by P = F/A, where P is the pressure, F is the force, and A is the area over which the force is applied."
+      "definition": "**force per unit area** exerted on a surface $$P = F/A$$ (Unit: $$\\mathrm{Pa}$$)"
     },
     {
-      "topic": "B3",
+      "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Amount of substance",
-      "definition": "Amount of substance is a measure of the number of particles (atoms, molecules, ions, or electrons) in a sample. It is given by n = N/N_A, where n is the amount of substance, N is the number of particles, and N_A is the Avogadro constant."
+      "definition": "**measure of the number** of particles (atoms, molecules, ions, or electrons) in a sample $$n = N/N_A$$ (Unit: $$\\mathrm{mol}$$)"
     },
     {
-      "topic": "B3",
+      "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Ideal gas",
-      "definition": "An ideal gas is a theoretical gas composed of a large number of particles that interact only through elastic collisions. It obeys the ideal gas law, given by PV = nRT or PV = Nk_BT, where P is the pressure, V is the volume, n is the amount of substance, R is the universal gas constant, T is the temperature, N is the number of molecules, and k_B is the Boltzmann constant."
+      "definition": "**theoretical gas composed of** a large number of particles that interact only through elastic collisions $$PV = nRT = Nk_BT$$"
     },
     {
-      "topic": "B3",
+      "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Ideal gas law",
-      "definition": "The ideal gas law is an equation that describes the behavior of an ideal gas. It is given by PV = nRT or PV = Nk_BT, where P is the pressure, V is the volume, n is the amount of substance, R is the universal gas constant, T is the temperature, N is the number of molecules, and k_B is the Boltzmann constant."
+      "definition": "**equation that describes the** behavior of an ideal gas $$PV = nRT = Nk_BT$$"
     },
     {
-      "topic": "B3",
+      "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Internal energy of an ideal gas",
-      "definition": "The internal energy of an ideal monatomic gas is the total energy of the gas due to the random motion of its particles. It is given by U = 3/2N*k_B*T or U = 3/2RnT, where U is the internal energy, N is the number of molecules, k_B is the Boltzmann constant, R is the universal gas constant, n is the amount of substance, and T is the temperature in Kelvin."
+      "definition": "**internal energy of an** ideal monatomic gas is the total energy of the gas due to the random motion of its particles $$U = \\frac{3}{2}Nk_BT = \\frac{3}{2}nRT$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "First law of thermodynamics",
-      "definition": "The first law of thermodynamics is a statement of the conservation of energy for a thermodynamic system. It states that the change in internal energy of a system is equal to the heat added to the system minus the work done by the system, given by Q = ΔU + W, where Q is the heat added, ΔU is the change in internal energy, and W is the work done on the system."
+      "definition": "**statement of the conservation** of energy for a thermodynamic system $$\\Delta U = Q-W$$"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Work done by a system",
-      "definition": "Work done by a system is the energy transferred when the system changes its volume against an external pressure. It is given by W = PΔV, where W is the work done, P is the pressure, and ΔV is the change in volume."
+      "definition": "**energy transferred when the** system changes its volume against an external pressure $$W = P\\Delta V$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Entropy",
-      "definition": "Entropy is a measure of the disorder or randomness of a system. It is a thermodynamic quantity that can be determined in terms of macroscopic quantities as ΔS = ΔQ/T, where ΔS is the change in entropy, ΔQ is the heat added, and T is the temperature, or in terms of the properties of individual particles as S = k_B ln(Ω), where k_B is the Boltzmann constant and Ω is the number of possible microstates."
+      "definition": "**measure of the disorder** or randomness of a system $$\\Delta S = \\frac{\\Delta Q}{T},\\; S = k_B\\ln\\Omega$$ (Unit: $$\\mathrm{J\\,K^{-1}}$$)"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Second law of thermodynamics",
-      "definition": "The second law of thermodynamics states that the total entropy of an isolated system can never decrease over time. It sets constraints on the direction of natural processes, stating that they tend to increase the overall entropy of the system and its surroundings."
+      "definition": "**second law of thermodynamics** states that the total entropy of an isolated system can never decrease over time"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isovolumetric process",
-      "definition": "An isovolumetric process is a thermodynamic process in which the volume of the system remains constant."
+      "definition": "**thermodynamic process in which** the volume of the system remains constant"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isobaric process",
-      "definition": "An isobaric process is a thermodynamic process in which the pressure of the system remains constant."
+      "definition": "**thermodynamic process in which** the pressure of the system remains constant"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isothermal process",
-      "definition": "An isothermal process is a thermodynamic process in which the temperature of the system remains constant."
+      "definition": "**thermodynamic process in which** the temperature of the system remains constant"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Adiabatic process",
-      "definition": "An adiabatic process is a thermodynamic process in which no heat is exchanged with the surroundings. It is described by the equation PV 5/3 = constant for an ideal gas, where P is the pressure and V is the volume."
+      "definition": "**thermodynamic process in which** no heat is exchanged with the surroundings $$PV^{\\gamma} = \\text{constant}$$"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Heat engine",
-      "definition": "A heat engine is a device that converts thermal energy into mechanical work. It operates through cyclic processes and is characterized by its efficiency, given by η = useful work / input energy, where η is the efficiency."
+      "definition": "**device that converts thermal** energy into mechanical work $$\\eta = \\frac{W_{\\text{out}}}{Q_{\\text{in}}}$$"
     },
     {
-      "topic": "B4",
+      "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Carnot cycle",
-      "definition": "The Carnot cycle is an idealized thermodynamic cycle that provides the maximum possible efficiency for a heat engine operating between two heat reservoirs. It is given by η_Carnot = 1 - T_c/T_h, where η_Carnot is the Carnot efficiency, T_c is the temperature of the cold reservoir, and T_h is the temperature of the hot reservoir."
+      "definition": "**idealized thermodynamic cycle that** provides the maximum possible efficiency for a heat engine operating between two heat reservoirs $$\\eta_C = 1-\\frac{T_c}{T_h}$$"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electromotive force (emf) & Internal resistance",
-      "definition": "Electromotive force (emf) is the voltage generated by a source of electrical energy, such as a battery or a generator. It is measured in volts (V) and is given by ε = I(R + r), where ε is the emf, I is the current, R is the external resistance, and r is the internal resistance of the source."
+      "definition": "**Electromotive force** (emf) is the voltage generated by a source of electrical energy, such as a battery or a generator $$\\epsilon = I(R+r)$$ (Unit: $$\\mathrm{V}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Direct current (dc)",
-      "definition": "Direct current (dc) is an electric current that flows in one direction only. It is given by I = Δq/Δt, where I is the current, Δq is the charge transferred, and Δt is the time over which the charge is transferred."
+      "definition": "**electric current that flows** in one direction only $$I = \\Delta q/\\Delta t$$ (Unit: $$\\mathrm{A}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electric potential difference",
-      "definition": "Electric potential difference is the work done per unit charge to move a positive charge between two points in an electric field. It is measured in volts (V) and is given by V = W/q, where V is the potential difference, W is the work done, and q is the charge."
+      "definition": "**work done per unit** charge to move a positive charge between two points in an electric field $$V = W/q$$ (Unit: $$\\mathrm{V}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electrical conductor",
-      "definition": "An electrical conductor is a material that allows the flow of electric charge due to the mobility of its charge carriers."
+      "definition": "**material that allows the** flow of electric charge due to the mobility of its charge carriers"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electrical insulator",
-      "definition": "An electrical insulator is a material that does not allow the flow of electric charge due to the immobility of its charge carriers."
+      "definition": "**material that does not** allow the flow of electric charge due to the immobility of its charge carriers"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electrical resistance",
-      "definition": "Electrical resistance is the opposition to the flow of electric current through a material. It is given by R = V/I, where R is the resistance, V is the potential difference, and I is the current."
+      "definition": "**opposition to the flow** of electric current through a material $$R = V/I$$ (Unit: $$\\mathrm{\\Omega}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Resistivity",
-      "definition": "Resistivity is a measure of a material's ability to resist the flow of electric current. It is given by ρ = RA/L, where ρ is the resistivity, R is the resistance, A is the cross-sectional area, and L is the length of the material."
+      "definition": "**measure of a material**'s ability to resist the flow of electric current $$\\rho = RA/L$$ (Unit: $$\\mathrm{\\Omega\\,m}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Ohm's law",
-      "definition": "Ohm's law states that the current through a conductor between two points is directly proportional to the voltage across the two points given that the temperature of the conductor is constant. It is given by V = IR, where V is the voltage, I is the current, and R is the resistance."
+      "definition": "**Ohm**'s law states that the current through a conductor between two points is directly proportional to the voltage across the two points given that the temperature of the conductor is constant $$V = IR$$"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Ohmic behavior",
-      "definition": "Ohmic behavior is the characteristic of a material that obeys Ohm's law, meaning the current through the material is directly proportional to the voltage across it."
+      "definition": "**characteristic of a material** that obeys Ohm's law, meaning the current through the material is directly proportional to the voltage across it"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Non-ohmic behavior",
-      "definition": "Non-ohmic behavior is the characteristic of a material that does not obey Ohm's law, meaning the current through the material is not directly proportional to the voltage across it."
+      "definition": "**characteristic of a material** that does not obey Ohm's law, meaning the current through the material is not directly proportional to the voltage across it"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Electrical power",
-      "definition": "Electrical power is the rate at which electrical energy is transferred or converted. It is given by P = IV = I^2R = V^2/R, where P is the power, I is the current, V is the voltage, and R is the resistance."
+      "definition": "**rate at which electrical** energy is transferred or converted $$P = IV = I^2R = \\frac{V^2}{R}$$ (Unit: $$\\mathrm{W}$$)"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Series circuit",
-      "definition": "A series circuit is an electrical circuit in which the components are connected end-to-end, so that the same current flows through each component. The total resistance in a series circuit is the sum of the individual resistances, given by R_s = R_1 + R_2 + ..."
+      "definition": "**electrical circuit in which** the components are connected end-to-end, so that the same current flows through each component $$R_s = R_1+R_2+\\cdots$$"
     },
     {
       "topic": "B5",
       "level": "SL",
       "term": "Parallel circuit",
-      "definition": "A parallel circuit is an electrical circuit in which the components are connected across the same two points, so that the voltage across each component is the same. The reciprocal of the total resistance in a parallel circuit is the sum of the reciprocals of the individual resistances, given by 1/R_p = 1/R_1 + 1/R_2 + ..."
+      "definition": "**electrical circuit in which** the components are connected across the same two points, so that the voltage across each component is the same $$\\frac{1}{R_p} = \\frac{1}{R_1}+\\frac{1}{R_2}+\\cdots$$"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Simple harmonic motion",
-      "definition": "Simple harmonic motion is a type of periodic motion in which the restoring force is directly proportional to the displacement from the equilibrium position and acts in the opposite direction. It is described by the equation a = -ω^2x, where a is the acceleration, ω is the angular frequency, and x is the displacement."
+      "definition": "**type of periodic motion** in which the restoring force is directly proportional to the displacement from the equilibrium position and acts in the opposite direction $$a = -\\omega^2x$$"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Time period",
-      "definition": "Time period is the time taken for one complete cycle of a periodic motion. It is given by T = 1/f = 2π/ω, where T is the time period, f is the frequency, and ω is the angular frequency."
+      "definition": "**time taken for one** complete cycle of a periodic motion $$T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$$ (Unit: $$\\mathrm{s}$$)"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Frequency",
-      "definition": "Frequency is the number of complete cycles of a periodic motion per unit time. It is given by f = 1/T = ω/2π, where f is the frequency, T is the time period, and ω is the angular frequency."
+      "definition": "**number of complete cycles** of a periodic motion per unit time $$f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}$$ (Unit: $$\\mathrm{Hz}$$)"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Angular frequency",
-      "definition": "Angular frequency is the rate of change of the phase of a sinusoidal waveform. It is given by ω = 2πf = 2π/T, where ω is the angular frequency, f is the frequency, and T is the time period."
+      "definition": "**rate of change of** the phase of a sinusoidal waveform $$\\omega = 2\\pi f = \\frac{2\\pi}{T}$$ (Unit: $$\\mathrm{rad\\,s^{-1}}$$)"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Amplitude",
-      "definition": "Amplitude is the maximum displacement from the equilibrium position in a periodic motion."
+      "definition": "**maximum displacement from the** equilibrium position in a periodic motion (Unit: $$\\mathrm{m}$$)"
     },
     {
       "topic": "C1",
       "level": "SL",
       "term": "Equilibrium position",
-      "definition": "Equilibrium position is the position at which the net force on an object is zero, and the object is at rest if it is not disturbed."
+      "definition": "**position at which the** net force on an object is zero, and the object is at rest if it is not disturbed"
     },
     {
       "topic": "C1",
       "level": "HL",
       "term": "Phase angle",
-      "definition": "Phase angle is a measure of the position of a point within a cycle of a periodic motion. It is typically measured in radians (rad) and is given by φ = ωt + φ_0, where φ is the phase angle, ω is the angular frequency, t is the time, and φ_0 is the initial phase angle."
+      "definition": "**measure of the position** of a point within a cycle of a periodic motion $$\\phi = \\omega t+\\phi_0$$ (Unit: $$\\mathrm{rad}$$)"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Transverse wave",
-      "definition": "A transverse wave is a wave in which the oscillations are perpendicular to the direction of wave propagation."
+      "definition": "**wave in which the** oscillations are perpendicular to the direction of wave propagation"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Longitudinal wave",
-      "definition": "A longitudinal wave is a wave in which the oscillations are parallel to the direction of wave propagation."
+      "definition": "**wave in which the** oscillations are parallel to the direction of wave propagation"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Wavelength",
-      "definition": "Wavelength is the distance between two consecutive points on a wave that are in phase. It is typically measured in meters (m) and is given by λ = v/f, where λ is the wavelength, v is the wave speed, and f is the frequency."
+      "definition": "**distance between two consecutive** points on a wave that are in phase $$\\lambda = \\frac{v}{f}$$ (Unit: $$\\mathrm{m}$$)"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Wave speed",
-      "definition": "Wave speed is the speed at which a wave travels through a medium. It is given by v = fλ = λ/T, where v is the wave speed, f is the frequency, λ is the wavelength, and T is the time period."
+      "definition": "**speed at which a** wave travels through a medium $$v = f\\lambda = \\frac{\\lambda}{T}$$ (Unit: $$\\mathrm{m\\,s^{-1}}$$)"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Sound wave",
-      "definition": "A sound wave is a type of mechanical wave that is an oscillation of pressure transmitted through a medium, such as air or water."
+      "definition": "**type of mechanical wave** that is an oscillation of pressure transmitted through a medium, such as air or water"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Electromagnetic wave",
-      "definition": "An electromagnetic wave is a wave of electric and magnetic field oscillations that propagate through space, carrying energy and momentum. It does not require a medium and can travel through a vacuum."
+      "definition": "**wave of electric and** magnetic field oscillations that propagate through space, carrying energy and momentum"
     },
     {
       "topic": "C2",
       "level": "SL",
       "term": "Mechanical wave",
-      "definition": "A mechanical wave is a wave that requires a medium to propagate, such as sound waves or water waves. It involves the transfer of energy through the oscillations of the medium's particles."
+      "definition": "**wave that requires a** medium to propagate, such as sound waves or water waves"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Wavefront",
-      "definition": "A wavefront is an imaginary surface that represents all points in space that are in phase with each other and are at the same distance from the source of the wave."
+      "definition": "**imaginary surface that represents** all points in space that are in phase with each other and are at the same distance from the source of the wave"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Ray",
-      "definition": "A ray is a line drawn perpendicular to the wavefronts of a wave, representing the direction of wave propagation."
+      "definition": "**line drawn perpendicular to** the wavefronts of a wave, representing the direction of wave propagation"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Reflection",
-      "definition": "Reflection is the change in direction of a wavefront at an interface between two different media so that the wavefront returns into the medium from which it originated."
+      "definition": "**change in direction of** a wavefront at an interface between two different media so that the wavefront returns into the medium from which it originated"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Refraction",
-      "definition": "Refraction is the change in direction of a wavefront as it passes from one medium to another, due to a change in wave speed."
+      "definition": "**change in direction of** a wavefront as it passes from one medium to another, due to a change in wave speed"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Transmission",
-      "definition": "Transmission is the passage of a wave through a medium or an interface between two media without significant change in direction."
+      "definition": "**passage of a wave** through a medium or an interface between two media without significant change in direction"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Diffraction",
-      "definition": "Diffraction is the bending of waves around obstacles or through apertures, resulting in the spreading of the wave into regions that would otherwise be shadowed."
+      "definition": "**bending of waves around** obstacles or through apertures, resulting in the spreading of the wave into regions that would otherwise be shadowed"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Snell's law",
-      "definition": "Snell's law describes the relationship between the angles of incidence and refraction when a wave passes from one medium to another. It is given by n_1/n_2 = sin(θ_2)/sin(θ_1) = v_2/v_1, where n_1 and n_2 are the refractive indices of the two media, θ_1 and θ_2 are the angles of incidence and refraction, respectively, and v_1 and v_2 are the wave speeds in the two media."
+      "definition": "**relationship between the angles** of incidence and refraction at an interface $$\\frac{n_1}{n_2} = \\frac{\\sin\\theta_2}{\\sin\\theta_1} = \\frac{v_2}{v_1}$$"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Critical angle",
-      "definition": "The critical angle is the angle of incidence at which the angle of refraction is 90 degrees, resulting in total internal reflection. It is given by sin(θ_c) = n_2/n_1, where θ_c is the critical angle, and n_1 and n_2 are the refractive indices of the two media."
+      "definition": "**angle of incidence at** which the angle of refraction is 90 degrees, resulting in total internal reflection $$\\sin\\theta_c = \\frac{n_2}{n_1}$$"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Total internal reflection",
-      "definition": "Total internal reflection is the complete reflection of a wave at the boundary between two media when the angle of incidence exceeds the critical angle."
+      "definition": "**complete reflection of a** wave at the boundary between two media when the angle of incidence exceeds the critical angle"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Superposition",
-      "definition": "Superposition is the principle that when two or more waves meet, the resulting wave displacement is the algebraic sum of the individual waves’ particle displacement."
+      "definition": "**principle that when two** or more waves meet, the resulting wave displacement is the algebraic sum of the individual waves’ particle displacement"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Coherent sources",
-      "definition": "Coherent sources are two or more wave sources that maintain a constant phase."
+      "definition": "**two or more wave** sources that maintain a constant phase"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Constructive interference",
-      "definition": "Constructive interference occurs when two waves combine to produce a wave with a larger amplitude. It occurs when the path difference between the waves is an integer multiple of the wavelength, given by path difference = nλ, where n is an integer."
+      "definition": "**Constructive interference occurs when** two waves combine to produce a wave with a larger amplitude $$\\text{path difference} = n\\lambda$$"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Destructive interference",
-      "definition": "Destructive interference occurs when two waves combine to produce a wave with a smaller amplitude. It occurs when the path difference between the waves is a half-integer multiple of the wavelength, given by path difference = (n + 1/2)λ, where n is an integer."
+      "definition": "**Destructive interference occurs when** two waves combine to produce a wave with a smaller amplitude $$\\text{path difference} = (n+\\tfrac{1}{2})\\lambda$$"
     },
     {
       "topic": "C3",
       "level": "SL",
       "term": "Young's double-slit experiment",
-      "definition": "Young's double-slit experiment is an experiment that demonstrates the interference of light waves. It involves passing light through two closely spaced slits and observing the resulting interference pattern on a screen. The separation of fringes is given by s = λD/d, where s is the separation of fringes, λ is the wavelength, D is the distance from the slits to the screen, and d is the separation of the slits."
+      "definition": "**experiment that demonstrates the** interference of light waves $$s = \\frac{\\lambda D}{d}$$"
     },
     {
       "topic": "C3",
       "level": "HL",
       "term": "Single-slit diffraction",
-      "definition": "Single-slit diffraction is the spreading of a wave as it passes through a single slit, resulting in a diffraction pattern. The angle at which the first minimum occurs is given by θ = λ/b, where θ is the angle, λ is the wavelength, and b is the slit width."
+      "definition": "**spreading of a wave** as it passes through a single slit, resulting in a diffraction pattern $$\\sin\\theta = \\frac{\\lambda}{b}$$"
     },
     {
       "topic": "C3",
       "level": "HL",
       "term": "Diffraction grating",
-      "definition": "A diffraction grating is an optical component with a periodic structure that splits and diffracts light into several beams traveling in different directions. The condition for constructive interference is given by nλ = d sin(θ), where n is the order of the diffraction, λ is the wavelength, d is the spacing between the lines of the grating, and θ is the angle of diffraction."
+      "definition": "**optical component with a** periodic structure that splits and diffracts light into several beams traveling in different directions $$n\\lambda = d\\sin\\theta$$"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Standing wave",
-      "definition": "A standing wave is a wave pattern that results from the superposition of the incident and reflected waves of the same frequency and amplitude traveling in opposite directions. It is characterized by nodes and antinodes."
+      "definition": "**wave pattern that results** from the superposition of the incident and reflected waves of the same frequency and amplitude traveling in opposite directions"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Node",
-      "definition": "A node is a point on a standing wave where the amplitude is zero and the particles of the medium do not move."
+      "definition": "**point on a standing** wave where the amplitude is zero and the particles of the medium do not move"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Antinode",
-      "definition": "An antinode is a point on a standing wave where the amplitude is maximum and the particles of the medium oscillate with the greatest displacement."
+      "definition": "**point on a standing** wave where the amplitude is maximum and the particles of the medium oscillate with the greatest displacement"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Resonance",
-      "definition": "Resonance is the phenomenon in which a system oscillates with greater amplitude at certain frequencies, known as resonant frequencies, when it is driven by an external force."
+      "definition": "**phenomenon in which a** system oscillates with greater amplitude at certain frequencies, known as resonant frequencies, when it is driven by an external force"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Natural frequency",
-      "definition": "Natural frequency is the frequency at which a system tends to oscillate in the absence of any driving or damping force. It is the frequency at which the system resonates when disturbed."
+      "definition": "**frequency at which a** system tends to oscillate in the absence of any driving or damping force (Unit: $$\\mathrm{Hz}$$)"
     },
     {
       "topic": "C4",
       "level": "SL",
       "term": "Damping",
-      "definition": "Damping is the process by which the amplitude of an oscillating system is reduced over time due to the dissipation of energy. It can be classified as light, critical, or heavy damping, depending on the rate of energy loss."
+      "definition": "**process by which the** amplitude of an oscillating system is reduced over time due to the dissipation of energy"
     },
     {
       "topic": "C5",
       "level": "SL",
       "term": "Doppler effect",
-      "definition": "The Doppler effect is the change in frequency or wavelength of a wave in relation to an observer who is moving relative to the wave source. It is observed in both sound waves and electromagnetic waves."
+      "definition": "**change in frequency or** wavelength of a wave in relation to an observer who is moving relative to the wave source"
     },
     {
       "topic": "C5",
       "level": "SL",
       "term": "Wavefront diagram",
-      "definition": "A wavefront diagram is a graphical representation used to illustrate the propagation of waves, showing the positions of wavefronts at different times. It helps visualize the effects of the Doppler shift on wave patterns."
+      "definition": "**graphical representation used to** illustrate the propagation of waves, showing the positions of wavefronts at different times"
     },
     {
       "topic": "D1",
@@ -898,277 +856,277 @@
       "topic": "D3",
       "level": "SL",
       "term": "Magnetic field",
-      "definition": "A magnetic field is a vector field that describes the magnetic influence of electric currents and magnetic materials. It is typically measured in Tesla (T)."
+      "definition": "**vector field that describes** the magnetic influence of electric currents and magnetic materials (Unit: $$\\mathrm{T}$$)"
     },
     {
       "topic": "D3",
       "level": "SL",
       "term": "Force on a charge in a magnetic field",
-      "definition": "The force on a charge moving in a magnetic field is given by F = qvB sin(θ), where F is the force, q is the charge, v is the velocity of the charge, B is the magnetic field, and θ is the angle between the velocity and the magnetic field."
+      "definition": "**force on a charge** moving in a magnetic field is $$F = qvB\\sin\\theta$$ (Unit: $$\\mathrm{N}$$)"
     },
     {
       "topic": "D3",
       "level": "SL",
       "term": "Force on a current-carrying conductor in a magnetic field",
-      "definition": "The force on a current-carrying conductor in a magnetic field is given by F = BIL sin(θ), where F is the force, B is the magnetic field, I is the current, L is the length of the conductor, and θ is the angle between the current and the magnetic field."
+      "definition": "**force on a conductor** carrying current I in a magnetic field $$F = BIL\\sin\\theta$$ (Unit: $$\\mathrm{N}$$)"
     },
     {
       "topic": "D3",
       "level": "SL",
       "term": "Force per unit length between parallel wires",
-      "definition": "The force per unit length between two parallel current-carrying wires is given by F/L = μ_0 I_1I_2/2πr, where F/L is the force per unit length, μ_0 is the permeability of free space, I_1 and I_2 are the currents in the wires, and r is the separation between the wires."
+      "definition": "**force per unit length** between two parallel current-carrying wires is $$\\frac{F}{L} = \\frac{\\mu_0I_1I_2}{2\\pi r}$$ (Unit: $$\\mathrm{N\\,m^{-1}}$$)"
     },
     {
       "topic": "D4",
       "level": "HL",
       "term": "Magnetic flux",
-      "definition": "Magnetic flux is a measure of the quantity of magnetism, taking into account the strength and the extent of a magnetic field. It is given by Φ = BA cos(θ), where Φ is the magnetic flux, B is the magnetic field, A is the area through which the field passes, and θ is the angle between the field and the normal to the area."
+      "definition": "**measure of the quantity** of magnetism, taking into account the strength and the extent of a magnetic field $$\\Phi = BA\\cos\\theta$$ (Unit: $$\\mathrm{Wb}$$)"
     },
     {
       "topic": "D4",
       "level": "HL",
       "term": "Faraday's law of induction",
-      "definition": "Faraday's law of induction states that the induced electromotive force (emf) in a closed loop is equal to the negative rate of change of magnetic flux through the loop. It is given by ε = -N ΔΦ/Δt, where ε is the induced emf, N is the number of turns in the coil, ΔΦ is the change in magnetic flux, and Δt is the time over which the change occurs."
+      "definition": "**induced emf equals the** negative rate of change of magnetic flux $$\\epsilon = -N\\frac{\\Delta\\Phi}{\\Delta t}$$ (Unit: $$\\mathrm{V}$$)"
     },
     {
       "topic": "D4",
       "level": "HL",
       "term": "Lenz's law",
-      "definition": "Lenz's law states that the direction of the induced current in a conductor is such that it opposes the change in magnetic flux that produced it. It is a consequence of the conservation of energy."
+      "definition": "**Lenz**'s law states that the direction of the induced current in a conductor is such that it opposes the change in magnetic flux that produced it"
     },
     {
       "topic": "E1",
       "level": "SL",
       "term": "Geiger–Marsden–Rutherford experiment",
-      "definition": "The Geiger–Marsden–Rutherford experiment, also known as the gold foil experiment, was a series of experiments that led to the discovery of the atomic nucleus. It demonstrated that atoms have a small, dense, positively charged nucleus surrounded by a cloud of electrons."
+      "definition": "**Geiger**–Marsden–Rutherford experiment, also known as the gold foil experiment, was a series of experiments that led to the discovery of the atomic nucleus"
     },
     {
       "topic": "E1",
       "level": "SL",
       "term": "Nuclear notation",
-      "definition": "Nuclear notation is a way to represent the composition of an atomic nucleus , where A is the nucleon number (total number of using the format protons and neutrons), Z is the proton number (atomic number), and X is the chemical symbol of the element."
+      "definition": "**notation that represents an** atomic nucleus, with A the nucleon number and Z the proton number $${}^{A}_{Z}X$$"
     },
     {
       "topic": "E1",
       "level": "SL",
       "term": "Emission spectrum",
-      "definition": "Emission spectrum is formed when excited atoms release energy as they return to lower energy states, resulting in a spectrum with discrete colored lines corresponding to specific wavelengths of emitted light."
+      "definition": "**formed when excited atoms** release energy as they return to lower energy states, resulting in a spectrum with discrete colored lines corresponding to specific wavelengths of emitted light"
     },
     {
       "topic": "E1",
       "level": "SL",
       "term": "Absorption spectrum",
-      "definition": "Absorption spectrum occurs when atoms absorb energy from light, causing electrons to jump to higher energy levels. The spectrum shows dark lines where light has been absorbed, indicating the wavelengths of light that match the energy differences between atomic or molecular states."
+      "definition": "**Absorption spectrum occurs when** atoms absorb energy from light, causing electrons to jump to higher energy levels"
     },
     {
       "topic": "E1",
       "level": "HL",
       "term": "Photon",
-      "definition": "A photon is a quantum of electromagnetic energy, characterized by its frequency and wavelength. It is emitted or absorbed during atomic transitions and carries energy given by E = hf, where E is the energy, h is Planck's constant, and f is the frequency."
+      "definition": "**quantum of electromagnetic energy**, characterized by its frequency and wavelength $$E = hf$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
       "topic": "E1",
       "level": "HL",
       "term": "Bohr model",
-      "definition": "The Bohr model is a model of the atom that describes electrons orbiting the hydrogen nucleus in discrete energy levels. It explains the quantization of energy and the emission and absorption of photons during electron transitions."
+      "definition": "**model of the atom** that describes electrons orbiting the hydrogen nucleus in discrete energy levels"
     },
     {
       "topic": "E1",
       "level": "HL",
       "term": "Rutherford scattering",
-      "definition": "Rutherford scattering is the scattering of alpha particles by a thin metal foil, which led to the discovery of the atomic nucleus. It demonstrated that atoms have a small, dense, positively charged nucleus."
+      "definition": "**scattering of alpha particles** by a thin metal foil, which led to the discovery of the atomic nucleus"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "Photoelectric effect",
-      "definition": "The photoelectric effect is the emission of electrons from a metal surface when it is exposed to light of sufficient frequency. It provided evidence for the particle nature of light and led to the development of quantum theory."
+      "definition": "**emission of electrons from** a metal surface when it is exposed to light of sufficient frequency"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "Threshold frequency",
-      "definition": "Threshold frequency is the minimum frequency of light required to cause the photoelectric effect in a given material. It is related to the work function of the material by the equation hf_0 = Φ, where h is Planck's constant, f_0 is the threshold frequency, and Φ is the work function."
+      "definition": "**minimum frequency of light** required to cause the photoelectric effect in a given material $$hf_0 = \\Phi$$ (Unit: $$\\mathrm{Hz}$$)"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "Work function",
-      "definition": "Work function is the minimum energy required to liberate an electron from the surface of a material. It is given by Φ = hf_0, where Φ is the work function, h is Planck's constant, and f_0 is the threshold frequency."
+      "definition": "**minimum energy required to** liberate an electron from the surface of a material $$\\Phi = hf_0$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "Wave-particle duality",
-      "definition": "Wave-particle duality is the concept that all matter and energy exhibit both wave-like and particle-like properties."
+      "definition": "**concept that all matter** and energy exhibit both wave-like and particle-like properties"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "De Broglie wavelength",
-      "definition": "De Broglie wavelength is the wavelength associated with a particle, given by λ = h/p, where λ is the wavelength, h is Planck's constant, and p is the momentum of the particle."
+      "definition": "**wavelength associated with a** particle $$\\lambda = \\frac{h}{p}$$ (Unit: $$\\mathrm{m}$$)"
     },
     {
       "topic": "E2",
       "level": "HL",
       "term": "Compton scattering",
-      "definition": "Compton scattering is the scattering of a photon by a charged particle, typically an electron, resulting in a change in the photon's wavelength. It provided evidence for the particle nature of light and the conservation of energy and momentum in photon-electron interactions."
+      "definition": "**scattering of a photon** by a charged particle, typically an electron, resulting in a change in the photon's wavelength"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Isotope",
-      "definition": "An isotope is a variant of a chemical element that has the same number of protons but a different number of neutrons in its nucleus. Isotopes of an element have the same atomic number but different mass numbers."
+      "definition": "**variant of a chemical** element that has the same number of protons but a different number of neutrons in its nucleus"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Nuclear binding energy",
-      "definition": "Nuclear binding energy is the energy required to disassemble a nucleus into its constituent protons and neutrons. It is related to the mass defect by the equation E = Δmc^2, where E is the binding energy, Δm is the mass defect, and c is the speed of light."
+      "definition": "**energy required to disassemble** a nucleus into its constituent protons and neutrons $$E = \\Delta mc^2$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Mass defect",
-      "definition": "Mass defect is the difference between the mass of an atomic nucleus and the sum of the masses of its constituent protons and neutrons. It is a measure of the nuclear binding energy and is given by Δm = Z*m_p + N*m_n - M_nucleus, where Δm is the mass defect, Z is the number of protons, m_p is the mass of a proton, N is the number of neutrons, m_n is the mass of a neutron, and M_nucleus is the mass of the nucleus."
+      "definition": "**difference between the mass** of an atomic nucleus and the sum of the masses of its constituent protons and neutrons $$\\Delta m = Zm_p+Nm_n-M_{\\text{nucleus}}$$"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Strong nuclear force",
-      "definition": "The strong nuclear force is a fundamental force that acts between nucleons (protons and neutrons) in atomic nuclei. It is a short-range, attractive force responsible for holding the nucleus together against the repulsive electromagnetic force between protons."
+      "definition": "**fundamental force that acts** between nucleons (protons and neutrons) in atomic nuclei"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Radioactive decay",
-      "definition": "Radioactive decay is the spontaneous disintegration of an unstable atomic nucleus into a more stable configuration, resulting in the emission of particles or electromagnetic radiation. It is a random and spontaneous process."
+      "definition": "**spontaneous disintegration of an** unstable atomic nucleus into a more stable configuration, resulting in the emission of particles or electromagnetic radiation"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Alpha decay",
-      "definition": "Alpha decay is a type of radioactive decay in which an atomic nucleus emits an alpha particle (helium-4 nucleus), resulting in a decrease in the atomic number by 2 and the mass number by 4."
+      "definition": "**type of radioactive decay** in which an atomic nucleus emits an alpha particle (helium-4 nucleus), resulting in a decrease in the atomic number by 2 and the mass number by 4"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Beta decay",
-      "definition": "Beta decay is a type of radioactive decay in which an atomic nucleus emits a beta particle (electron or positron), resulting in a change in the atomic number by 1. It can be further classified as beta-minus (β^-) decay, where a neutron transforms into a proton and an electron, and beta-plus (β^+) decay, where a proton transforms into a neutron and a positron."
+      "definition": "**type of radioactive decay** in which an atomic nucleus emits a beta particle (electron or positron), resulting in a change in the atomic number by 1"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Gamma decay",
-      "definition": "Gamma decay is a type of radioactive decay in which an atomic nucleus transitions from a higher energy state to a lower energy state by emitting a gamma ray (high-energy photon). It does not change the atomic number or mass number of the nucleus."
+      "definition": "**type of radioactive decay** in which an atomic nucleus transitions from a higher energy state to a lower energy state by emitting a gamma ray (high-energy photon)"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Neutrino",
-      "definition": "A neutrino is a subatomic particle with no electric charge and very little mass. It is produced in beta plus decay and interacts very weakly with matter."
+      "definition": "**subatomic particle with no** electric charge and very little mass"
     },
     {
       "topic": "E3",
       "level": "SL",
       "term": "Antineutrino",
-      "definition": "An antineutrino is the antiparticle of a neutrino. It is produced in beta minus decay and interacts very weakly with matter."
+      "definition": "**antiparticle of a neutrino**"
     },
     {
       "topic": "E3",
       "level": "HL",
       "term": "Activity",
-      "definition": "Activity is the rate at which a radioactive substance decays. It is given by A = λN, where A is the activity, λ is the decay constant, and N is the number of undecayed nuclei."
+      "definition": "**rate at which a** radioactive substance decays $$A = \\lambda N$$ (Unit: $$\\mathrm{Bq}$$)"
     },
     {
       "topic": "E3",
       "level": "HL",
       "term": "Count rate",
-      "definition": "Count rate is the number of radioactive decays detected per unit time. It is typically measured in counts per second or counts per minute."
+      "definition": "**number of radioactive decays** detected per unit time (Unit: $$\\mathrm{s^{-1}}$$)"
     },
     {
       "topic": "E3",
       "level": "HL",
       "term": "Half-life",
-      "definition": "Half-life is the time required for half of the radioactive nuclei in a sample to decay. It is related to the decay constant by the equation T_1/2 = ln(2)/λ, where T_1/2 is the half-life and λ is the decay constant."
+      "definition": "**time required for half** of the radioactive nuclei in a sample to decay $$T_{1/2} = \\frac{\\ln 2}{\\lambda}$$ (Unit: $$\\mathrm{s}$$)"
     },
     {
       "topic": "E3",
       "level": "HL",
       "term": "Decay constant",
-      "definition": "Decay constant is an approximation of the probability of decay per unit time for a radioactive nucleus (only when sufficiently small λt)."
+      "definition": "**probability of decay per** unit time for a radioactive nucleus (Unit: $$\\mathrm{s^{-1}}$$)"
     },
     {
       "topic": "E3",
       "level": "HL",
       "term": "Radioactive decay law",
-      "definition": "The radioactive decay law describes the exponential decrease in the number of undecayed nuclei over time. It is given by N = N_0e^(-λt), where N is the number of undecayed nuclei at time t, N_0 is the initial number of nuclei, λ is the decay constant, and t is the time."
+      "definition": "**radioactive decay law describes** the exponential decrease in the number of undecayed nuclei over time $$N = N_0e^{-\\lambda t}$$"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Nuclear fission",
-      "definition": "Nuclear fission is a nuclear reaction in which a heavy nucleus splits into two or more lighter nuclei, releasing energy. It can be spontaneous or induced by the absorption of a neutron."
+      "definition": "**nuclear reaction in which** a heavy nucleus splits into two or more lighter nuclei, releasing energy"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Chain reaction",
-      "definition": "A chain reaction is a self-sustaining series of nuclear reactions in which the products of one reaction trigger further reactions. It is the basis for nuclear fission reactors and atomic bombs."
+      "definition": "**self-sustaining series of nuclear** reactions in which the products of one reaction trigger further reactions"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Control rod",
-      "definition": "A control rod is a device used in nuclear reactors to control the rate of the nuclear chain reaction by absorbing neutrons. It is typically made of a material with a high neutron absorption cross-section, such as cadmium or boron."
+      "definition": "**device used in nuclear** reactors to control the rate of the nuclear chain reaction by absorbing neutrons"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Moderator",
-      "definition": "A moderator is a material used in nuclear reactors to slow down fast neutrons to thermal energies, increasing the probability of fission. Common moderators include water, heavy water, and graphite."
+      "definition": "**material used in nuclear** reactors to slow down fast neutrons to thermal energies, increasing the probability of fission"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Heat exchanger",
-      "definition": "A heat exchanger is a device used in nuclear power plants to transfer heat from the reactor core to a secondary coolant system, which then generates steam to drive turbines."
+      "definition": "**device used in nuclear** power plants to transfer heat from the reactor core to a secondary coolant system, which then generates steam to drive turbines"
     },
     {
       "topic": "E4",
       "level": "SL",
       "term": "Shielding",
-      "definition": "Shielding is the use of materials to protect people and equipment from harmful radiation emitted by a nuclear reactor. It typically involves thick layers of concrete, lead, or other dense materials."
+      "definition": "**use of materials to** protect people and equipment from harmful radiation emitted by a nuclear reactor"
     },
     {
       "topic": "E5",
       "level": "SL",
       "term": "Stellar equilibrium",
-      "definition": "Stellar equilibrium is the balance between the outward pressure due to the radiation and the inward gravitational force in a star. It is essential for the stability of a star."
+      "definition": "**balance between the outward** pressure due to the radiation and the inward gravitational force in a star"
     },
     {
       "topic": "E5",
       "level": "SL",
       "term": "Nuclear fusion",
-      "definition": "Nuclear fusion is a nuclear reaction in which two or more atomic nuclei come close enough to form one or more different atomic nuclei and subatomic particles, releasing energy. It is the primary source of energy in stars."
+      "definition": "**nuclear reaction in which** two or more atomic nuclei come close enough to form one or more different atomic nuclei and subatomic particles, releasing energy"
     },
     {
       "topic": "E5",
       "level": "SL",
       "term": "Hertzsprung–Russell (HR) diagram",
-      "definition": "The Hertzsprung–Russell (HR) diagram is a scatter plot of stars showing the relationship between their luminosities and their effective temperatures. It is used to classify stars and understand their evolutionary stages."
+      "definition": "**scatter plot of stars** showing the relationship between their luminosities and their effective temperatures"
     },
     {
       "topic": "E5",
       "level": "SL",
       "term": "Stellar parallax",
-      "definition": "Stellar parallax is the apparent shift of the position of a nearby star against the background of more distant stars when viewed from opposite sides of Earth's orbit around the Sun. It is used to measure the distance to stars. The distance d in parsecs is given by d = 1/p, where p is the parallax angle in arcseconds."
+      "definition": "**apparent shift of the** position of a nearby star against the background of more distant stars when viewed from opposite sides of Earth's orbit around the Sun $$d = \\frac{1}{p}$$ (Unit: $$\\mathrm{arcsec}$$)"
     },
     {
       "topic": "E5",
       "level": "SL",
       "term": "Stellar radius",
-      "definition": "Stellar radius is the distance from the center of a star to its outer edge. It can be determined using various methods, including measuring the star's angular diameter and its distance from Earth."
+      "definition": "**distance from the center** of a star to its outer edge (Unit: $$\\mathrm{m}$$)"
     }
   ]
 }

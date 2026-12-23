@@ -7,7 +7,9 @@
 	<link rel="icon" type="image/x-icon" href="/favicon.ico">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="booklet.css">
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+	<script src="booklet.js"></script>
 </head>
 <body>
 	<header class="site-header">
@@ -72,6 +74,7 @@
 		</section>
 		<p class="note">Study aid: equation selection and notation may vary by syllabus version. Check the current IB Physics data booklet for authoritative wording and coverage.</p>
 	</main>
+	<data-booklet data-title="Data booklet" data-toggle-label="Data booklet"></data-booklet>
 	<script>
 		const sectionBadge=document.querySelector('#sectionBadge');
 		const count=document.querySelector('#count');
@@ -82,6 +85,7 @@
 		const topicOptions=document.querySelector('#topicOptions');
 		const topicsSummary=document.querySelector('#topicsSummary');
 		const status=document.querySelector('#status');
+		const booklet=document.querySelector('data-booklet');
 		const actionButtons=[...document.querySelectorAll('.buttons button')];
 		let cards=[];
 		let deck=[];
@@ -275,15 +279,17 @@
 			document.querySelector('#phenomenonAnswer').value='';
 			status.textContent='Your answers have been cleared.';
 		});
-
 		fetch('equations.json')
 			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
 			.then(data=>{
 				if(!Array.isArray(data)||data.length===0)throw new Error('equations.json must contain a non-empty array');
-				if(!data.every(card=>typeof card.description==='string'&&card.description.trim())){
-					throw new Error('Every card must have a non-empty description');
+				if(!data.every(card=>typeof card.section==='string'&&card.section.trim()
+					&&typeof card.eq==='string'&&card.eq.trim()
+					&&typeof card.description==='string'&&card.description.trim())){
+					throw new Error('Every card must have a section, equation, and non-empty description');
 				}
 				cards=data;
+				booklet.setEquations(cards);
 				cardCount.max=String(cards.length);
 				renderTopics();
 				updateTopicSummary();
@@ -293,6 +299,7 @@
 			.catch(error=>{
 				console.error('Unable to load flashcards:',error);
 				generateDeckButton.disabled=true;
+				booklet.setError('Unable to load the data booklet.');
 				clearDeck('Unable to load flashcards. Check that equations.json is available and served over HTTP.');
 			});
 	</script>

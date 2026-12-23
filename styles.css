@@ -58,7 +58,8 @@ body {
 	gap: 6px;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav summary {
 	padding: 9px 13px;
 	border-radius: 9px;
 	color: var(--muted-jet);
@@ -68,15 +69,60 @@ body {
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav summary:hover,
+.site-nav summary[aria-current="page"] {
 	background: white;
 	color: var(--jet-black);
 }
 
 .site-nav a:focus-visible,
+.site-nav summary:focus-visible,
 .site-brand:focus-visible {
 	outline: 3px solid var(--slate-blue);
 	outline-offset: 3px;
+}
+
+.nav-dropdown {
+	position: relative;
+}
+
+.nav-dropdown summary {
+	list-style: none;
+	cursor: pointer;
+	font-weight: 700;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+	display: none;
+}
+
+.nav-dropdown summary::after {
+	content: " ▾";
+}
+
+.nav-dropdown[open] summary::after {
+	content: " ▴";
+}
+
+.nav-dropdown-menu {
+	display: grid;
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 10;
+	min-width: 170px;
+	padding: 6px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 10px;
+	background: white;
+	box-shadow: 0 12px 28px #002a3224;
+}
+
+.nav-dropdown-menu a {
+	padding: 9px 11px;
+	border-radius: 7px;
+	white-space: nowrap;
 }
 
 .app {
@@ -459,6 +505,141 @@ select option {
 	padding: 17px;
 }
 
+.definition-list {
+	margin-top: 28px;
+}
+
+.definition-list-heading {
+	margin-bottom: 20px;
+}
+
+.definition-list-heading h2 {
+	margin: 0;
+}
+
+.definition-list-heading p {
+	margin: 6px 0 0;
+	color: var(--muted-jet);
+}
+
+.definition-list-title-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.filter-toggle {
+	display: grid;
+	width: 38px;
+	height: 38px;
+	padding: 9px;
+	place-items: center;
+	border: 1px solid var(--soft-jet);
+	background: var(--platinum);
+	color: var(--slate-blue);
+}
+
+.filter-toggle:hover {
+	background: var(--lavender-veil);
+}
+
+.filter-toggle svg {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}
+
+.definition-list-filters {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 12px;
+	margin: 18px 0 12px;
+	padding: 12px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 12px;
+	background: var(--platinum);
+}
+
+.definition-list-filters label {
+	color: var(--muted-jet);
+	font-size: .82rem;
+	font-weight: 700;
+}
+
+.definition-list-filters select {
+	display: block;
+	width: 100%;
+	margin-top: 5px;
+	padding: 8px 10px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 8px;
+	background: white;
+	color: var(--jet-black);
+	font: inherit;
+}
+
+.definition-list-filters > label {
+	max-width: 320px;
+}
+
+.definition-list-filters .topic-filter {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.definition-topic-heading {
+	margin: 34px 0 12px;
+	padding-bottom: 8px;
+	border-bottom: 2px solid var(--slate-blue);
+	font-size: 1.15rem;
+}
+
+.definition-topic-heading:first-child {
+	margin-top: 0;
+}
+
+.definition-list-item {
+	display: grid;
+	grid-template-columns: minmax(105px, .42fr) minmax(0, 2fr) 48px;
+	align-items: center;
+	gap: 14px;
+	padding: 11px 14px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 10px;
+	background: var(--platinum);
+	box-shadow: 0 3px 10px #002a320d;
+}
+
+.definition-list-item + .definition-list-item {
+	margin-top: 10px;
+}
+
+.definition-list-item h4 {
+	margin: 0;
+	font-size: .94rem;
+	line-height: 1.25;
+}
+
+.definition-level {
+	justify-self: end;
+	padding: 4px 8px;
+	border-radius: 7px;
+	background: var(--lavender-veil);
+	color: var(--slate-blue);
+	font-size: .75rem;
+	font-weight: 800;
+}
+
+.definition-list-text {
+	margin: 0;
+	font-size: .88rem;
+	line-height: 1.45;
+}
+
+.definition-list-text strong {
+	font-weight: 700;
+}
+
 .cardtop {
 	display: flex;
 	justify-content: space-between;
@@ -662,8 +843,14 @@ button:disabled {
 		gap: 2px;
 	}
 
-	.site-nav a {
+	.site-nav a,
+	.site-nav summary {
 		padding: 8px 10px;
+	}
+
+	.nav-dropdown-menu {
+		right: auto;
+		left: 0;
 	}
 
 	.study-options {
@@ -672,8 +859,22 @@ button:disabled {
 
 	.filters,
 	.topic-options,
-	.filter-controls {
+	.filter-controls,
+	.definition-list-filters {
 		grid-template-columns: 1fr;
+	}
+
+	.definition-list-filters > label {
+		max-width: none;
+	}
+
+	.definition-list-item {
+		grid-template-columns: minmax(0, 1fr) 48px;
+		gap: 7px 10px;
+	}
+
+	.definition-list-text {
+		grid-column: 1 / -1;
 	}
 
 	.variable-row {
@@ -693,4 +894,5 @@ button:disabled {
 	.equation {
 		padding: 25px 0 16px;
 	}
+
 }
