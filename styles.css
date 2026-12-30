@@ -855,18 +855,18 @@ button.danger {
 	margin: 0 0 19px;
 }
 
-.phenomenon-response {
+.card-response {
 	display: grid;
 	gap: 7px;
 	margin-top: 20px;
 	margin-bottom: 20px;
 }
 
-.phenomenon-response label {
+.card-response label {
 	font-size: .9rem;
 }
 
-.phenomenon-response textarea {
+.card-response textarea {
 	width: 100%;
 	min-height: 84px;
 	padding: 11px 12px;
@@ -1365,11 +1365,15 @@ button:disabled {
 
 .topic-row {
 	display: grid;
-	grid-template-columns: minmax(0, 1.5fr) minmax(65px, .65fr) minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1.5fr) minmax(65px, .65fr) minmax(0, 1fr) minmax(200px, max-content);
 	align-items: center;
 	gap: 8px 12px;
 	padding: 10px 2px;
 	border-bottom: 1px solid var(--soft-jet);
+}
+
+.topic-row .practice-links {
+	justify-content: flex-end;
 }
 
 .topic-row-title,

@@ -19,8 +19,13 @@
 		<nav class="site-nav" aria-label="Main navigation">
 			<a href="./">Home</a>
 			<a href="./equations.html" aria-current="page">Equations</a>
-			<a href="./definitions.html">Definitions</a>
-			<a href="./dashboard.html">Dashboard</a>
+			<details class="nav-dropdown">
+				<summary>Definitions</summary>
+				<div class="nav-dropdown-menu">
+					<a href="./definitions.html?view=flashcards">Flashcards</a>
+					<a href="./definitions.html?view=list">All definitions</a>
+				</div>
+			</details>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>
@@ -62,7 +67,7 @@
 				<div class="equation" id="equation"></div>
 				<p class="prompt">Write a meaning for every variable in its own row.</p>
 				<div class="variables" id="variables"></div>
-				<div class="phenomenon-response">
+				<div class="card-response">
 					<label for="phenomenonAnswer">Describe the phenomenon this equation describes</label>
 					<textarea id="phenomenonAnswer" rows="3" placeholder="Your description…" autocomplete="off"></textarea>
 				</div>
@@ -87,7 +92,6 @@
 			<div class="deck-summary" hidden>
 				<strong class="deck-progress"></strong>
 				<span class="deck-breakdown"></span>
-				<a href="./dashboard.html">View dashboard →</a>
 			</div>
 		</section>
 		<p class="note">Study aid: equation selection and notation may vary by syllabus version. Check the current IB Physics data booklet for authoritative wording and coverage.</p>
@@ -214,6 +218,7 @@
 			current=index;
 			const card=deck[index];
 			meaningsVisible=false;
+			document.querySelector('#phenomenonAnswer').value='';
 			ratings.show(current,false,card.section);
 			sectionBadge.textContent=`${card.section} · ${card.level}`;
 			count.textContent=`${index+1} / ${deck.length}`;

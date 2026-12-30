@@ -27,7 +27,6 @@
 					<a href="./definitions.html?view=list">All definitions</a>
 				</div>
 			</details>
-			<a href="./dashboard.html">Dashboard</a>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>
@@ -76,6 +75,10 @@
 						</div>
 					</div>
 				</div>
+				<div class="card-response">
+					<label for="definitionAnswer">Write a definition for this term</label>
+					<textarea id="definitionAnswer" rows="3" placeholder="Your definition…" autocomplete="off"></textarea>
+				</div>
 				<div class="rating-bar" hidden>
 					<p>How well did you recall this?</p>
 					<div class="rating-options" role="group" aria-label="Recall rating">
@@ -95,7 +98,6 @@
 			<div class="deck-summary" hidden>
 				<strong class="deck-progress"></strong>
 				<span class="deck-breakdown"></span>
-				<a href="./dashboard.html">View dashboard →</a>
 			</div>
 		</section>
 		<p class="note">Terminology and definitions adapted from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough.</p>
@@ -344,6 +346,7 @@
 		function renderCard(){
 			const card=deck[position];
 			answerVisible=false;
+			document.querySelector('#definitionAnswer').value='';
 			ratings.show(position,false,card.topic);
 			document.querySelector('#sectionBadge').textContent=`${card.topic} · ${card.level==='SL'?'Standard Level':'Higher Level'}`;
 			document.querySelector('#count').textContent=`${position+1} / ${deck.length}`;

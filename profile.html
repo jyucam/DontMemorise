@@ -15,8 +15,13 @@
 		<nav class="site-nav" aria-label="Main navigation">
 			<a href="./">Home</a>
 			<a href="./equations.html">Equations</a>
-			<a href="./definitions.html">Definitions</a>
-			<a href="./dashboard.html">Dashboard</a>
+			<details class="nav-dropdown">
+				<summary>Definitions</summary>
+				<div class="nav-dropdown-menu">
+					<a href="./definitions.html?view=flashcards">Flashcards</a>
+					<a href="./definitions.html?view=list">All definitions</a>
+				</div>
+			</details>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>

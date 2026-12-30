@@ -16,8 +16,13 @@
 		<nav class="site-nav" aria-label="Main navigation">
 			<a href="./" aria-current="page">Home</a>
 			<a href="./equations.html">Equations</a>
-			<a href="./definitions.html">Definitions</a>
-			<a href="./dashboard.html">Dashboard</a>
+			<details class="nav-dropdown">
+				<summary>Definitions</summary>
+				<div class="nav-dropdown-menu">
+					<a href="./definitions.html?view=flashcards">Flashcards</a>
+					<a href="./definitions.html?view=list">All definitions</a>
+				</div>
+			</details>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>
@@ -51,7 +56,7 @@
 				<span class="study-link">Explore definitions →</span>
 			</a>
 		</section>
-		<p class="home-dashboard-note">Rate your recall as you go. Sign in to follow your progress on <a href="./dashboard.html">your study dashboard</a>.</p>
+		<p class="home-dashboard-note">Rate your recall as you go. Sign in, then open your profile menu to follow your progress.</p>
 		<footer class="page-footer">Made for thoughtful practice. Check the current IB Physics data booklet for authoritative syllabus wording.</footer>
 	</main>
 </body>
