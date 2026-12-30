@@ -4,6 +4,8 @@ Don't Memorise is a small, browser-based active-recall study app for IB Diploma
 Physics. It provides equation flashcards, definition flashcards, and a
 navigable data-booklet-style reference.
 
+Check it out here: https://jyucam.github.io/DontMemorise/
+
 The app uses plain HTML, CSS, JavaScript, and JSON. It has no npm dependencies;
 the included Node.js server only serves the app files.
 
@@ -125,6 +127,8 @@ In a definition string:
 
 - Wrap inline LaTeX in `$$...$$`.
 - Wrap bold text in `**...**`.
+- Wrap subscript text in `<sub>...</sub>`, including in terms. For example,
+  `"term": "Carbon dioxide (CO<sub>2</sub>)"`.
 
 The definition page validates the JSON structure before enabling the deck
 controls.
