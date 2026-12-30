@@ -125,6 +125,105 @@ body {
 	white-space: nowrap;
 }
 
+auth-menu {
+	position: relative;
+	display: block;
+	flex: 0 0 auto;
+	width: 144px;
+	height: 36px;
+}
+
+auth-menu:not(:defined),
+auth-menu[aria-busy="true"] {
+	border-radius: 9px;
+	background: var(--soft-jet);
+}
+
+.nav-auth-button {
+	width: 100%;
+	height: 100%;
+	padding: 0 10px;
+	border-radius: 9px;
+	background: white;
+	color: var(--jet-black);
+	font-size: .9rem;
+}
+
+.avatar {
+	display: inline-grid;
+	width: 26px;
+	height: 26px;
+	flex: none;
+	place-items: center;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--lavender-veil);
+	color: var(--jet-black);
+	font-size: .72rem;
+	font-weight: 800;
+}
+
+.avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.site-nav .auth-dropdown > summary {
+	display: flex;
+	height: 36px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	padding: 4px 9px;
+}
+
+.auth-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.nav-dropdown-menu button {
+	padding: 9px 11px;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--muted-jet);
+	font-size: .9rem;
+	text-align: left;
+}
+
+.nav-dropdown-menu button:not(:disabled):hover {
+	background: var(--lavender-veil);
+	color: var(--jet-black);
+}
+
+.auth-error {
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: white;
+	color: var(--jet-black);
+	font-size: .82rem;
+	line-height: 1.4;
+}
+
+auth-menu > .auth-error {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 10;
+	width: 210px;
+	border: 1px solid var(--soft-jet);
+	box-shadow: 0 12px 28px #002a3224;
+}
+
+.auth-error:empty {
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+}
+
 .app {
 	max-width: 760px;
 	margin: auto;
@@ -505,6 +604,69 @@ select option {
 	padding: 17px;
 }
 
+.profile-card {
+	padding: clamp(17px, 4vw, 30px);
+}
+
+.profile-card h2 {
+	margin-top: 0;
+}
+
+.profile-account {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+	overflow-wrap: anywhere;
+}
+
+.profile-account .avatar {
+	width: 48px;
+	height: 48px;
+	font-size: 1rem;
+}
+
+.profile-form fieldset {
+	display: grid;
+	gap: 6px;
+	max-width: 420px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.profile-form label {
+	font-weight: 700;
+}
+
+.profile-form label span {
+	font-weight: 400;
+	color: var(--muted-jet);
+}
+
+.profile-form input {
+	min-width: 0;
+	padding: 10px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 8px;
+}
+
+.profile-form input,
+.profile-form select {
+	margin: 0 0 9px;
+}
+
+.danger-zone {
+	margin-top: 25px;
+	padding-top: 20px;
+	border-top: 1px solid var(--soft-jet);
+}
+
+button.danger {
+	background: var(--blush-rose);
+	color: #001a20;
+}
+
 .definition-list {
 	margin-top: 28px;
 }
@@ -840,7 +1002,17 @@ button:disabled {
 
 	.site-nav {
 		width: 100%;
+		flex-wrap: wrap;
 		gap: 2px;
+	}
+
+	auth-menu {
+		width: 76px;
+		margin-left: auto;
+	}
+
+	.auth-name {
+		display: none;
 	}
 
 	.site-nav a,
@@ -851,6 +1023,11 @@ button:disabled {
 	.nav-dropdown-menu {
 		right: auto;
 		left: 0;
+	}
+
+	.auth-dropdown .nav-dropdown-menu {
+		right: 0;
+		left: auto;
 	}
 
 	.study-options {

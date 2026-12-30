@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function cleanText(s) {
+      return s is string
+        && s == s.trim()
+        && s.matches('[^\\p{Cc}\\p{Zl}\\p{Zp}]*');
+    }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['displayName', 'courseLevel', 'examSession', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['displayName', 'courseLevel', 'examSession', 'createdAt', 'updatedAt'])
+        && cleanText(d.displayName)
+        && d.displayName.size() >= 1
+        && d.displayName.size() <= 60
+        && d.courseLevel in ['SL', 'HL']
+        && cleanText(d.examSession)
+        && d.examSession.size() <= 20
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow get:    if isOwner(uid);
+      allow create: if isOwner(uid)
+                    && validProfile(request.resource.data)
+                    && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+                    && validProfile(request.resource.data)
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(uid);
+    }
+  }
+}

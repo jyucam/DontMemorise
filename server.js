@@ -2,17 +2,24 @@ const http = require("http");
 const fs = require("fs/promises");
 const path = require("path");
 
-const port = Number(process.env.PORT) || 3000;
+const rawPort = process.env.PORT;
+const port = rawPort !== undefined && rawPort !== '' ? Number(rawPort) : 3000;
+if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  console.error('PORT must be an integer between 0 and 65535.');
+  process.exit(1);
+}
 const publicFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/equations.html", ["equations.html", "text/html; charset=utf-8"]],
   ["/definitions.html", ["definitions.html", "text/html; charset=utf-8"]],
+  ["/profile.html", ["profile.html", "text/html; charset=utf-8"]],
+  ["/favicon.ico", ["favicon.ico", "image/x-icon"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/booklet.css", ["booklet.css", "text/css; charset=utf-8"]],
-  ["/booklet.js", ["booklet.js", "application/javascript; charset=utf-8"]],
+  ...["booklet.js", "firebase-config.js", "firebase-app.js", "profile-store.js", "auth.js", "auth-menu.js", "profile.js"]
+    .map(file => [`/${file}`, [file, "application/javascript; charset=utf-8"]]),
   ["/equations.json", ["equations.json", "application/json; charset=utf-8"]],
-  ["/cards.json", ["cards.json", "application/json; charset=utf-8"]],
   ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
 ]);
 
@@ -54,7 +61,8 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`Server running at http://127.0.0.1:${port}/`);
+  const address = server.address();
+  console.log(`Server running at http://localhost:${address.port}/`);
 });
 
 server.on("error", (error) => {

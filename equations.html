@@ -6,10 +6,12 @@
 	<title>IB Physics Equation Flashcards</title>
 	<link rel="icon" type="image/x-icon" href="./favicon.ico">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-	<link rel="stylesheet" href="styles.css">
-	<link rel="stylesheet" href="booklet.css">
+	<link rel="stylesheet" href="./styles.css">
+	<link rel="stylesheet" href="./booklet.css">
+	<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-	<script src="booklet.js"></script>
+	<script src="./booklet.js"></script>
+	<script type="module" src="./auth-menu.js"></script>
 </head>
 <body>
 	<header class="site-header">
@@ -18,6 +20,7 @@
 			<a href="./">Home</a>
 			<a href="./equations.html" aria-current="page">Equations</a>
 			<a href="./definitions.html">Definitions</a>
+			<auth-menu></auth-menu>
 		</nav>
 	</header>
 	<main class="app">
@@ -91,6 +94,16 @@
 		let deck=[];
 		let current=-1;
 		let meaningsVisible=false;
+		let dataReady=false;
+		let levelTouched=false;
+		let deckGenerated=false;
+
+		function applyCoursePreference(session){
+			const pref=session?.profile?.courseLevel;
+			if((pref==='SL'||pref==='HL')&&!levelTouched&&!deckGenerated&&level.value!==pref){
+				level.value=pref;
+			}
+		}
 
 		function renderMath(source,target){katex.render(source,target,{throwOnError:false})}
 		function selectedTopics(){return [...topicOptions.querySelectorAll('input:checked')].map(input=>input.value)}
@@ -158,6 +171,7 @@
 			}
 			const generatedCount=Math.min(requestedCount,matchingCards.length);
 			deck=shuffled(matchingCards).slice(0,generatedCount);
+			deckGenerated=true;
 			actionButtons.forEach(button=>button.disabled=false);
 			current=deck[0].index;
 			render(current);
@@ -252,7 +266,16 @@
 			status.textContent=meaningsVisible?'Reference meanings are shown beside each answer box.':'Reference meanings are hidden.';
 		}
 
-		level.addEventListener('change',filtersChanged);
+		const ignoredKeys=new Set(['Tab','Shift','Escape','Meta','Control','Alt']);
+		level.addEventListener('pointerdown',()=>{levelTouched=true});
+		level.addEventListener('input',()=>{levelTouched=true});
+		level.addEventListener('keydown',event=>{if(!ignoredKeys.has(event.key))levelTouched=true});
+		level.addEventListener('change',()=>{
+			levelTouched=true;
+			if(dataReady)filtersChanged();
+		});
+		document.addEventListener('dm:session',event=>applyCoursePreference(event.detail));
+		applyCoursePreference(window.__dmSession);
 		cardCount.addEventListener('change',filtersChanged);
 		topicOptions.addEventListener('change',filtersChanged);
 		window.addEventListener('resize',()=>{
@@ -279,7 +302,7 @@
 			document.querySelector('#phenomenonAnswer').value='';
 			status.textContent='Your answers have been cleared.';
 		});
-		fetch('equations.json')
+		fetch('./equations.json')
 			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
 			.then(data=>{
 				if(!Array.isArray(data)||data.length===0)throw new Error('equations.json must contain a non-empty array');
@@ -293,6 +316,7 @@
 				cardCount.max=String(cards.length);
 				renderTopics();
 				updateTopicSummary();
+				dataReady=true;
 				generateDeckButton.disabled=false;
 				status.textContent='Your deck is empty. Choose your filters and generate a deck to begin.';
 			})

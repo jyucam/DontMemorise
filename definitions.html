@@ -6,11 +6,13 @@
 	<title>IB Physics Definition Flashcards — Don't Memorise</title>
 	<link rel="icon" type="image/x-icon" href="./favicon.ico">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-	<link rel="stylesheet" href="styles.css">
-	<link rel="stylesheet" href="booklet.css">
+	<link rel="stylesheet" href="./styles.css">
+	<link rel="stylesheet" href="./booklet.css">
+	<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-	<script src="booklet.js"></script>
+	<script src="./booklet.js"></script>
+	<script type="module" src="./auth-menu.js"></script>
 </head>
 <body>
 	<header class="site-header">
@@ -25,6 +27,7 @@
 					<a href="./definitions.html?view=list">All definitions</a>
 				</div>
 			</details>
+			<auth-menu></auth-menu>
 		</nav>
 	</header>
 	<main class="app">
@@ -141,6 +144,21 @@
 		let deck=[];
 		let position=0;
 		let answerVisible=false;
+		let dataReady=false;
+		let levelTouched=false;
+		let listLevelTouched=false;
+		let deckGenerated=false;
+		let pendingMath=new Set();
+
+		function applyCoursePreference(session){
+			const pref=session?.profile?.courseLevel;
+			if(pref!=='SL'&&pref!=='HL')return;
+			if(!levelTouched&&!deckGenerated&&level.value!==pref)level.value=pref;
+			if(!listLevelTouched&&listLevel.value!==pref){
+				listLevel.value=pref;
+				if(dataReady)renderDefinitionList();
+			}
+		}
 
 		function selectedTopics(container){
 			return [...container.querySelectorAll('input:checked')].map(input=>input.value);
@@ -258,11 +276,27 @@
 					definition.append(document.createTextNode(part));
 				}
 			});
-			renderMathInElement(definition,{
-						delimiters:[{left:'$$',right:'$$',display:false}],
+			if(window.renderMathInElement){
+				pendingMath?.delete(definition);
+				renderDefinitionMath(definition);
+			}else{
+				pendingMath?.add(definition);
+			}
+		}
+
+		function renderDefinitionMath(target){
+			window.renderMathInElement?.(target,{
+				delimiters:[{left:'$$',right:'$$',display:false}],
 				throwOnError:false
 			});
 		}
+
+		document.addEventListener('DOMContentLoaded',()=>{
+			for(const target of pendingMath){
+				if(target.isConnected)renderDefinitionMath(target);
+			}
+			pendingMath=null;
+		},{once:true});
 
 		function renderCard(){
 			const card=deck[position];
@@ -293,6 +327,7 @@
 				return;
 			}
 			deck=shuffle(matching).slice(0,Math.min(requested,matching.length));
+			deckGenerated=true;
 			position=0;
 			buttons.forEach(button=>button.disabled=false);
 			renderCard();
@@ -304,7 +339,19 @@
 			renderCard();
 		}
 
-		level.addEventListener('change',()=>{updateTopicSummary(topicOptions,topicsSummary);status.textContent='Filters changed. Generate a new deck to apply them.'});
+		const ignoredKeys=new Set(['Tab','Shift','Escape','Meta','Control','Alt']);
+		level.addEventListener('pointerdown',()=>{levelTouched=true});
+		level.addEventListener('input',()=>{levelTouched=true});
+		level.addEventListener('keydown',event=>{if(!ignoredKeys.has(event.key))levelTouched=true});
+		listLevel.addEventListener('pointerdown',()=>{listLevelTouched=true});
+		listLevel.addEventListener('input',()=>{listLevelTouched=true});
+		listLevel.addEventListener('keydown',event=>{if(!ignoredKeys.has(event.key))listLevelTouched=true});
+		level.addEventListener('change',()=>{
+			levelTouched=true;
+			if(dataReady)status.textContent='Filters changed. Generate a new deck to apply them.';
+		});
+		document.addEventListener('dm:session',event=>applyCoursePreference(event.detail));
+		applyCoursePreference(window.__dmSession);
 		cardCount.addEventListener('change',()=>{status.textContent='Card count changed. Generate a new deck to apply it.'});
 		topicOptions.addEventListener('change',()=>{updateTopicSummary(topicOptions,topicsSummary);status.textContent='Filters changed. Generate a new deck to apply them.'});
 		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
@@ -330,7 +377,10 @@
 			updateTopicSummary(listTopicOptions,listTopicsSummary);
 			renderDefinitionList();
 		});
-		listLevel.addEventListener('change',renderDefinitionList);
+		listLevel.addEventListener('change',()=>{
+			listLevelTouched=true;
+			if(dataReady)renderDefinitionList();
+		});
 		listFilterToggle.addEventListener('click',toggleListFilters);
 		document.querySelector('#selectAllListTopics').addEventListener('click',()=>{
 			listTopicOptions.querySelectorAll('input').forEach(input=>input.checked=true);
@@ -344,7 +394,7 @@
 		});
 		window.addEventListener('popstate',applyView);
 
-		fetch('definitions.json')
+		fetch('./definitions.json')
 			.then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()})
 			.then(data=>{
 				if(!data||typeof data!=='object'||!Array.isArray(data.definitions)||data.definitions.length===0){
@@ -359,22 +409,25 @@
 				)){
 					throw new Error('Every definition must include a topic, SL/HL level, term, and non-empty definition');
 				}
+				return definitions;
+			})
+			.then(definitions=>{
 				cards=definitions;
 				cardCount.max=String(cards.length);
 				renderTopics();
 				renderListTopics();
 				renderDefinitionList();
+				dataReady=true;
 				generateButton.disabled=false;
 				status.textContent='Choose your filters and generate a deck to begin.';
 				applyView();
-			})
-			.catch(error=>{
+			},error=>{
 				console.error('Unable to load definition flashcards:',error);
 				booklet.setError('Unable to load the definition reference.');
 				status.textContent='Unable to load flashcards. Check that definitions.json is available and served over HTTP.';
 				listStatus.textContent='Unable to load definitions. Check that definitions.json is available and served over HTTP.';
 			});
-		booklet.loadEquations('equations.json');
+		booklet.loadEquations('./equations.json');
 		applyView();
 	</script>
 </body>

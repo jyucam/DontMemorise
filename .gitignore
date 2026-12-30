@@ -1,2 +1,9 @@
 # ib sources
 ib_sources/
+node_modules/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+.env
+.env.*
+*service-account*.json

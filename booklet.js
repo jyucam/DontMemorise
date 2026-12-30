@@ -164,7 +164,7 @@
 			});
 		}
 
-		async loadEquations(source='equations.json'){
+		async loadEquations(source='./equations.json'){
 			try{
 				const response=await fetch(source);
 				if(!response.ok)throw new Error(`HTTP ${response.status}`);
