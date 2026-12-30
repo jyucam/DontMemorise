@@ -35,7 +35,7 @@ const assets = {
   'text/css; charset=utf-8': ['/styles.css', '/booklet.css'],
   'application/javascript; charset=utf-8': ['/booklet.js', '/firebase-config.js', '/firebase-app.js', '/profile-store.js', '/auth.js', '/auth-menu.js', '/profile.js',
     '/dashboard.js', '/syllabus.js', '/study-stats.js', '/study-store.js', '/deck-ratings.js'],
-  'application/json; charset=utf-8': ['/equations.json', '/definitions.json'],
+  'application/json; charset=utf-8': ['/equations.json', '/definitions.json', '/booklet-reference.json'],
   'image/x-icon': ['/favicon.ico'],
 };
 
@@ -57,6 +57,15 @@ test('does not expose configuration, tests, or the obsolete cards file', async (
     assert.equal(response.status, 404, path);
     await response.text();
   }
+});
+
+test('booklet reference includes mathematics and excludes circuit symbols', async () => {
+  const response = await fetch(baseURL + '/booklet-reference.json');
+  const sections = await response.json();
+  assert.ok(sections.some(section => section.title === 'Mathematical equations'));
+  assert.ok(sections.some(section => section.title === 'Fundamental constants'));
+  assert.ok(!sections.some(section => section.title === 'Electrical circuit symbols'));
+  assert.ok(!sections.some(section => section.title === 'Electromagnetic spectrum'));
 });
 
 test('rejects POST but allows HEAD without a body', async () => {

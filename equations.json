@@ -3455,7 +3455,7 @@
   {
     "section": "E5: Fusion and Stars",
     "level": "Standard and Higher Level",
-    "eq": "d(\\mathrm{parsec})=\\frac{1}{p(\\mathrm{arc-second})}",
+    "eq": "d(\\mathrm{parsec})=\\frac{1}{p(\\text{arc-second})}",
     "vars": [
       {
         "symbol": "d",
@@ -3465,7 +3465,7 @@
       {
         "symbol": "p",
         "meaning": "parallax angle in arcseconds",
-        "unit": "\\mathrm{arc-second}"
+        "unit": "\\text{arc-second}"
       }
     ],
     "description": "Distance from stellar parallax."

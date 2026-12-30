@@ -22,6 +22,7 @@ const publicFiles = new Map([
     .map(file => [`/${file}`, [file, "application/javascript; charset=utf-8"]]),
   ["/equations.json", ["equations.json", "application/json; charset=utf-8"]],
   ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
+  ["/booklet-reference.json", ["booklet-reference.json", "application/json; charset=utf-8"]],
 ]);
 
 const server = http.createServer(async (req, res) => {

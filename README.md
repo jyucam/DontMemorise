@@ -263,6 +263,15 @@ In a definition string:
 The definition page validates the JSON structure before enabling the deck
 controls.
 
+### `booklet-reference.json`
+
+Contains the shared mathematical equations, uncertainty rules, constants,
+metric multipliers, unit conversions, and electromagnetic spectrum reference
+shown in the side-panel data booklet. Circuit symbols are intentionally omitted;
+the topic equations continue to come from `equations.json`. Its general
+reference sections follow the supplied 2025 English v1.2 booklet in
+`ib_sources/`.
+
 ## Editing the study content
 
 1. Edit `equations.json` or `definitions.json`.
@@ -298,5 +307,7 @@ authoritative syllabus wording and coverage.
 - `firestore.rules` / `firebase.json` - Firestore rules and local emulator settings
 - `tests/` - unit, HTTP integration, and Firestore rules tests
 - `booklet.js` - reusable data-booklet web component
+- `booklet-reference.json` - mathematical and general reference tables for the booklet
 - `styles.css` / `booklet.css` - application styling
 - `equations.json` / `definitions.json` - study data
+- `booklet-reference.json` - shared non-topic data-booklet reference tables

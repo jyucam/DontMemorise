@@ -161,7 +161,7 @@
 	background: var(--lavender-veil);
 	color: var(--slate-blue);
 	font-size: .78rem;
-	font-weight: 800;
+	font-weight: 700;
 }
 
 .booklet-equations {
@@ -183,6 +183,218 @@
 .booklet-equation .katex-display {
 	margin: 0;
 	text-align: left;
+}
+
+.booklet-data-table {
+	width: 100%;
+	margin-top: 12px;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-size: .86rem;
+}
+
+.booklet-data-table caption {
+	padding: 18px 0 8px;
+	color: var(--jet-black);
+	font-size: .86rem;
+	font-weight: 800;
+	text-align: left;
+}
+
+.booklet-data-table th,
+.booklet-data-table td {
+	padding: 7px 4px;
+	border-bottom: 1px solid var(--soft-jet);
+	overflow-wrap: anywhere;
+	text-align: left;
+	vertical-align: top;
+}
+
+.booklet-data-table thead th {
+	color: var(--muted-jet);
+	font-size: .78rem;
+}
+
+.booklet-data-table tbody th {
+	font-size: .82rem;
+}
+
+.booklet-data-table-2 tr > :first-child {
+	width: 50%;
+}
+
+.booklet-data-table-3 tr > :first-child {
+	width: 34%;
+}
+
+.booklet-data-table-3 tr > :nth-child(2) {
+	width: 17%;
+}
+
+.booklet-data-table .katex {
+	font-size: 1.25em;
+}
+
+.booklet-data-table-unit-conversions {
+	font-size: 1rem;
+}
+
+.booklet-data-table-unit-conversions .katex {
+	font-size: 16px !important;
+}
+
+.booklet-math-prefix {
+	margin-right: 4px;
+	font-weight: 700;
+}
+
+.booklet-reference-label {
+	margin: 18px 0 8px;
+	font-size: .86rem;
+}
+
+.booklet-vector-diagram {
+	margin: 10px 0 14px;
+}
+
+.booklet-vector-canvas {
+	position: relative;
+	width: 100%;
+	max-width: 320px;
+	margin: 0 auto;
+}
+
+.booklet-vector-canvas svg {
+	display: block;
+	width: 100%;
+	overflow: visible;
+}
+
+.booklet-vector-label {
+	position: absolute;
+	transform: translate(-50%, -50%);
+}
+
+.booklet-vector-label-a {
+	top: 21%;
+	left: 78%;
+}
+
+.booklet-vector-label-av {
+	top: 53%;
+	left: 80%;
+}
+
+.booklet-vector-label-ah {
+	top: 80.5%;
+	left: 83%;
+}
+
+.booklet-vector-label-angle {
+	top: 73%;
+	left: 33%;
+}
+
+.booklet-vector-axis,
+.booklet-vector-main,
+.booklet-vector-dashed,
+.booklet-vector-angle {
+	fill: none;
+	stroke: var(--jet-black);
+	stroke-width: 1.5;
+}
+
+.booklet-vector-main {
+	stroke: var(--slate-blue);
+	stroke-width: 2;
+}
+
+.booklet-vector-dashed {
+	stroke-dasharray: 4 4;
+	stroke-width: 1;
+}
+
+.booklet-vector-equations {
+	display: grid;
+	gap: 5px;
+	margin-top: 5px;
+	font-size: .78rem;
+}
+
+.booklet-circuit-general {
+	margin-top: 10px;
+}
+
+.booklet-circuit-split {
+	margin-top: 18px;
+}
+
+.booklet-circuit-split h3 {
+	margin: 0 0 7px;
+	font-size: .86rem;
+}
+
+.booklet-data-table tbody tr:last-child th,
+.booklet-data-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.booklet-single-column {
+	display: grid;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.booklet-single-row {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--soft-jet);
+}
+
+.booklet-single-row:last-child {
+	border-bottom: 0;
+}
+
+.booklet-uncertainty-row {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 5px 8px;
+	font-size: .86rem;
+}
+
+.booklet-uncertainty-row strong {
+	font-size: .78rem;
+}
+
+.booklet-uncertainty-row .katex {
+	font-size: 1.25em;
+}
+
+.booklet-constant-row {
+	display: grid;
+	gap: 4px;
+	font-size: .86rem;
+}
+
+.booklet-constant-heading {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+
+.booklet-constant-row strong {
+	font-size: .86rem;
+}
+
+.booklet-constant-row .katex {
+	font-size: 1.25em;
+}
+
+.booklet-constant-row > span:last-child {
+	display: block;
+	width: 100%;
+	text-align: center;
 }
 
 .booklet-definition-term {
