@@ -20,6 +20,7 @@
 			<a href="./">Home</a>
 			<a href="./equations.html" aria-current="page">Equations</a>
 			<a href="./definitions.html">Definitions</a>
+			<a href="./dashboard.html">Dashboard</a>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>
@@ -66,6 +67,15 @@
 					<textarea id="phenomenonAnswer" rows="3" placeholder="Your description…" autocomplete="off"></textarea>
 				</div>
 				<p class="equation-description hidden" id="equationDescription"></p>
+				<div class="rating-bar" hidden>
+					<p>How well did you recall this?</p>
+					<div class="rating-options" role="group" aria-label="Recall rating">
+						<button type="button" aria-pressed="false">Again</button>
+						<button type="button" aria-pressed="false">Shaky</button>
+						<button type="button" aria-pressed="false">Got it</button>
+					</div>
+					<p class="rating-feedback" role="status"></p>
+				</div>
 				<div class="buttons">
 					<button class="primary" id="reveal" type="button" disabled>Reveal meanings</button>
 					<button class="secondary" id="prev" type="button" disabled>Previous card</button>
@@ -74,11 +84,24 @@
 				</div>
 			</div>
 			<p class="status" id="status" role="status">Loading flashcards…</p>
+			<div class="deck-summary" hidden>
+				<strong class="deck-progress"></strong>
+				<span class="deck-breakdown"></span>
+				<a href="./dashboard.html">View dashboard →</a>
+			</div>
 		</section>
 		<p class="note">Study aid: equation selection and notation may vary by syllabus version. Check the current IB Physics data booklet for authoritative wording and coverage.</p>
 	</main>
 	<data-booklet data-title="Data booklet" data-toggle-label="Data booklet"></data-booklet>
-	<script>
+	<script type="module">
+		import { onSession, recordStudyAttempt } from './auth.js';
+		import { createDeckRatings } from './deck-ratings.js';
+		import { parseTopicCode, parseTopicParam, TOPIC_BY_CODE } from './syllabus.js';
+		import { formatLocalDate } from './study-stats.js';
+
+		const ratings=createDeckRatings((label,rating)=>recordStudyAttempt({
+			topicCode:parseTopicCode(label),mode:'equations',rating,dateKey:formatLocalDate()
+		}));
 		const sectionBadge=document.querySelector('#sectionBadge');
 		const count=document.querySelector('#count');
 		const studyContent=document.querySelector('#studyContent');
@@ -122,6 +145,17 @@
 				topicOptions.append(label);
 			});
 		}
+		function applyTopicParam(){
+			const requested=parseTopicParam(window.location.search);
+			const inputs=[...topicOptions.querySelectorAll('input')];
+			const matches=input=>requested.includes(parseTopicCode(input.value));
+			if(inputs.some(matches))inputs.forEach(input=>input.checked=matches(input));
+			if(requested.some(code=>TOPIC_BY_CODE[code].hlOnly)){
+				level.value='HL';
+				levelTouched=true;
+			}
+			updateTopicSummary();
+		}
 		function matchesLevel(card){
 			return level.value==='all' ||
 				(level.value==='SL' && card.level==='Standard and Higher Level') ||
@@ -143,6 +177,7 @@
 			deck=[];
 			current=-1;
 			meaningsVisible=false;
+			ratings.start(0);
 			studyContent.classList.add('hidden');
 			sectionBadge.textContent='';
 			count.textContent='';
@@ -157,9 +192,7 @@
 		}
 		function generateDeck(){
 			const topics=selectedTopics();
-			const matchingCards=cards.map((card,index)=>({card,index})).filter(item=>
-				topics.some(topic=>topic===item.card.section)&&matchesLevel(item.card)
-			);
+			const matchingCards=cards.filter(card=>topics.includes(card.section)&&matchesLevel(card));
 			if(matchingCards.length===0){
 				status.textContent='No cards match these filters. Your current deck has been kept.';
 				return;
@@ -172,19 +205,18 @@
 			const generatedCount=Math.min(requestedCount,matchingCards.length);
 			deck=shuffled(matchingCards).slice(0,generatedCount);
 			deckGenerated=true;
+			ratings.start(deck.length);
 			actionButtons.forEach(button=>button.disabled=false);
-			current=deck[0].index;
-			render(current);
+			render(0);
 			status.textContent=`Generated ${deck.length} of ${matchingCards.length} matching cards.`;
 		}
 		function render(index){
-			const position=deck.findIndex(item=>item.index===index);
-			if(position<0)return;
 			current=index;
-			const card=deck[position].card;
+			const card=deck[index];
 			meaningsVisible=false;
+			ratings.show(current,false,card.section);
 			sectionBadge.textContent=`${card.section} · ${card.level}`;
-			count.textContent=`${position+1} / ${deck.length}`;
+			count.textContent=`${index+1} / ${deck.length}`;
 			const description=document.querySelector('#equationDescription');
 			description.textContent=card.description;
 			description.classList.add('hidden');
@@ -251,15 +283,14 @@
 			}
 		}
 		function showPrev(){
-			const position=deck.findIndex(item=>item.index===current);
-			render(deck[(position-1+deck.length)%deck.length].index);
+			render((current-1+deck.length)%deck.length);
 		}
 		function showNext(){
-			const position=deck.findIndex(item=>item.index===current);
-			render(deck[(position+1)%deck.length].index);
+			render((current+1)%deck.length);
 		}
 		function revealMeanings(){
 			meaningsVisible=!meaningsVisible;
+			ratings.show(current,meaningsVisible,deck[current].section);
 			document.querySelectorAll('.meaning').forEach(answer=>answer.classList.toggle('hidden',!meaningsVisible));
 			document.querySelector('#equationDescription').classList.toggle('hidden',!meaningsVisible);
 			document.querySelector('#reveal').textContent=meaningsVisible?'Hide meanings':'Reveal meanings';
@@ -274,8 +305,7 @@
 			levelTouched=true;
 			if(dataReady)filtersChanged();
 		});
-		document.addEventListener('dm:session',event=>applyCoursePreference(event.detail));
-		applyCoursePreference(window.__dmSession);
+		onSession(applyCoursePreference);
 		cardCount.addEventListener('change',filtersChanged);
 		topicOptions.addEventListener('change',filtersChanged);
 		window.addEventListener('resize',()=>{
@@ -315,7 +345,7 @@
 				booklet.setEquations(cards);
 				cardCount.max=String(cards.length);
 				renderTopics();
-				updateTopicSummary();
+				applyTopicParam();
 				dataReady=true;
 				generateDeckButton.disabled=false;
 				status.textContent='Your deck is empty. Choose your filters and generate a deck to begin.';

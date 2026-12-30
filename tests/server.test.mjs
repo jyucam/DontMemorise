@@ -31,9 +31,10 @@ after(async () => {
 });
 
 const assets = {
-  'text/html; charset=utf-8': ['/', '/index.html', '/equations.html', '/definitions.html?view=list', '/profile.html'],
+  'text/html; charset=utf-8': ['/', '/index.html', '/equations.html', '/definitions.html?view=list', '/profile.html', '/dashboard.html'],
   'text/css; charset=utf-8': ['/styles.css', '/booklet.css'],
-  'application/javascript; charset=utf-8': ['/booklet.js', '/firebase-config.js', '/firebase-app.js', '/profile-store.js', '/auth.js', '/auth-menu.js', '/profile.js'],
+  'application/javascript; charset=utf-8': ['/booklet.js', '/firebase-config.js', '/firebase-app.js', '/profile-store.js', '/auth.js', '/auth-menu.js', '/profile.js',
+    '/dashboard.js', '/syllabus.js', '/study-stats.js', '/study-store.js', '/deck-ratings.js'],
   'application/json; charset=utf-8': ['/equations.json', '/definitions.json'],
   'image/x-icon': ['/favicon.ico'],
 };

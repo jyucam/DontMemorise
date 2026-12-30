@@ -1,8 +1,8 @@
 # Don't Memorise
 
 Don't Memorise is a small, browser-based active-recall study app for IB Diploma
-Physics. It provides equation flashcards, definition flashcards, and a
-navigable data-booklet-style reference.
+Physics. It provides equation and definition flashcards, a navigable
+data-booklet-style reference, and a personal study dashboard.
 
 Check it out here: https://jyucam.github.io/DontMemorise/
 
@@ -31,6 +31,16 @@ runtime dependencies. The included Node.js server only serves the app files.
   - Your saved level preselects the course level on both flashcard pages and
     in the definition list, without overriding a manual choice or changing a
     generated deck.
+- **Self-ratings and study dashboard**
+  - After revealing an answer, choose **Again**, **Shaky**, or **Got it**. Each
+    card can be rated once per deck; the deck shows progress and a breakdown.
+  - Sign in with a saved profile to record ratings, track daily and weekly
+    streaks, and see topic strength, syllabus coverage, recent recall accuracy,
+    and suggested next steps. Weekly streaks count weeks with at least three
+    study days (Monday–Sunday). The exam countdown is approximate and uses the
+    first of the saved exam month.
+  - Guest ratings stay in memory for that deck and are never synced later.
+    The app does not store analytics or profile data in `localStorage`.
 
 ## Requirements
 
@@ -75,12 +85,18 @@ All app paths are relative so the same files work locally and at
 | `./definitions.html` | Definition flashcards |
 | `./definitions.html?view=list` | Full definition browser |
 | `./profile.html` | Google sign-in, study preferences, and account deletion |
+| `./dashboard.html` | Study habits, topic strength, accuracy trend, advice, and stats reset |
+
+Both flashcard pages accept topic codes, for example
+`./equations.html?topic=A1,B5` or `./definitions.html?topic=C4&topic=E4`.
+A deep link to an HL-only topic selects HL for that page without changing your
+saved preferences. C4 and E4 have definitions but no equation cards.
 
 ## Firebase setup
 
-The repository ships with placeholder values in `firebase-config.js` and
-`mode: 'disabled'`. Study features still work, and the app doesn't load the
-Firebase browser SDK in this mode.
+The hosted app uses the Firebase configuration in `firebase-config.js`.
+Unauthenticated visitors can still study and rate cards for the current deck.
+For a separate Firebase project, follow the setup below.
 
 1. In the [Firebase console](https://console.firebase.google.com/), create a
    project, register a web app, enable the **Google** provider in Authentication,
@@ -88,8 +104,10 @@ Firebase browser SDK in this mode.
 2. Under Authentication → Settings → Authorized domains, add
    `jyucam.github.io` (the hostname, without `/DontMemorise/`). Add `localhost`
    too if you need to test live sign-in locally.
-3. Publish `firestore.rules` before enabling live sign-in. Paste the file into
-   Firestore Database → Rules and publish it, or run:
+3. Publish `firestore.rules` before enabling live sign-in. For an existing
+   project, **republish the updated rules before rolling out the dashboard**;
+   otherwise rating writes and atomic account deletion are not permitted.
+   Paste the file into Firestore Database → Rules and publish it, or run:
 
    ```sh
    npx firebase login
@@ -123,16 +141,40 @@ exactly these fields:
 | `createdAt` | Server timestamp set on creation and never changed |
 | `updatedAt` | Server timestamp set on every write |
 
-Email and photo URL stay in Firebase Auth. Account deletion asks you to confirm
-with the same Google account, deletes the Firestore profile, and then deletes
-this app's Firebase Auth account, not your Google account. If the second step
-fails, retry deletion from the profile page. Signing in to an existing account
-without a profile will not recreate it automatically.
+Email and photo URL stay in Firebase Auth. Browser sign-in uses IndexedDB
+or session storage, not `localStorage`. Account deletion asks you to confirm
+with the same Google account, deletes the Firestore profile and study statistics
+in one atomic batch, and then deletes this app's Firebase Auth account, not your
+Google account. If the Auth step fails, retry deletion from the profile page.
+Signing in to an existing account without a profile will not recreate it
+or let a rating write create it automatically.
+
+### Study statistics
+
+The owner-only `users/{uid}/stats/summary` document requires an existing profile.
+It has exactly these fields in version 1:
+
+| Field | Value |
+| --- | --- |
+| `schemaVersion` | `1` |
+| `bestDailyStreak`, `bestWeeklyStreak` | Best streaks recorded, retained after daily history rolls off |
+| `totals` | Lifetime counters: `reviewed`, `gotIt`, `shaky`, `again`, `equations`, `definitions` |
+| `topics` | Counters per syllabus code, plus up to 12 latest numeric ratings (`0`/`1`/`2`) and a local `lastPracticed` date |
+| `daily` | Counters by local `YYYY-MM-DD` date for the latest 180 calendar days |
+| `updatedAt` | Server timestamp set on every write |
+
+Rating writes use transactions. Resetting study statistics deletes only the
+summary; both the profile and the sign-in account stay in place. The dashboard
+shows the current and previous 11 calendar weeks in the heatmap, with future
+cells in the current week left empty. The accuracy chart uses up to 14 active
+study days and is based on self-ratings, not exam marks.
 
 ### Emulators and tests
 
-Use Node.js 22.15 or newer for the tests and install the development-only tools
-with `npm install`. To try the app with local emulators, set
+Run the six plain Node.js test files with Node.js 22.15 or newer; these tests
+need no development dependencies. The separate Firestore rules suite uses the
+locked Firebase development tools. To try the app with local emulators in a
+separate working copy, set
 `mode: 'emulator'` and `projectId: 'demo-dontmemorise'` in
 `firebase-config.js`, and start the emulators:
 
@@ -144,10 +186,10 @@ Open the app on `localhost` or `127.0.0.1`. Run
 `localStorage.setItem('dm:emulators', '1')` in that origin's browser console and
 reload to opt in. Emulator mode stays disabled without all of these settings; it
 never connects to a live project. Remove the opt-in with
-`localStorage.removeItem('dm:emulators')` and restore the shipped config when done.
+`localStorage.removeItem('dm:emulators')` when done.
 
 ```sh
-npm test
+node --test tests/profile-store.test.mjs tests/firebase-mode.test.mjs tests/server.test.mjs tests/syllabus.test.mjs tests/study-stats.test.mjs tests/study-store.test.mjs
 npm run test:rules -- --project demo-dontmemorise
 ```
 
@@ -247,6 +289,9 @@ authoritative syllabus wording and coverage.
 - `equations.html` - equation flashcard page
 - `definitions.html` - definition flashcard and list page
 - `profile.html` / `profile.js` - account settings and deletion
+- `dashboard.html` / `dashboard.js` - study analytics and reset
+- `syllabus.js` / `study-stats.js` - canonical topics, analytics, and study advice
+- `deck-ratings.js` / `study-store.js` - in-deck ratings and transactional summary storage
 - `firebase-config.js` / `firebase-app.js` - configuration and guarded Firebase initialization
 - `auth.js` / `auth-menu.js` - session state and navigation menu
 - `profile-store.js` - profile validation and Firestore access

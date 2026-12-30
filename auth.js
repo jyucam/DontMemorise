@@ -1,8 +1,11 @@
 import { loadFirebaseServices } from './firebase-app.js';
 import { createProfileStore, ProfileInputError } from './profile-store.js';
+import { createEmptySummary, StudySummaryError } from './study-stats.js';
+import { createStudyStore } from './study-store.js';
 
 let services;
 let store;
+let studyStore;
 let provider;
 let initialization;
 let sessionGeneration = 0;
@@ -37,6 +40,8 @@ function isCurrent(uid) {
 async function syncUser(user, isNewUser = false) {
   const uid = user?.uid ?? null;
   if (!isCurrent(uid)) return;
+  const previousUid = session.user?.uid;
+  if (previousUid && previousUid !== uid) studyStore.cancelPending(previousUid);
   const generation = ++sessionGeneration;
   const deletionIncomplete = !!user && deletedProfileUid === uid;
   publish({
@@ -70,6 +75,7 @@ export function initAuth() {
     }
     services = loaded;
     store = createProfileStore(services);
+    studyStore = createStudyStore(services);
     provider = new services.authSdk.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
     services.authSdk.onAuthStateChanged(services.auth, user => {
@@ -83,7 +89,7 @@ export function initAuth() {
 }
 
 export function mapAuthError(error, fallback = 'Something went wrong. Please try again.') {
-  if (error instanceof ProfileInputError) return error.message;
+  if (error instanceof ProfileInputError || error instanceof StudySummaryError) return error.message;
   switch (error?.code) {
     case 'auth/popup-blocked': return 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.';
     case 'auth/popup-closed-by-user': return 'The sign-in window was closed. Try again when you’re ready.';
@@ -112,7 +118,7 @@ async function runOperation(operation, uid, action, fallback) {
     }
     if (isCurrent(uid) && (session.user?.uid ?? null) === uid) {
       const message = operation === 'delete' && session.deletionIncomplete
-        ? `Your Firestore profile was deleted, but your sign-in account remains. ${mapAuthError(error, 'Confirm deletion again to finish.')}`
+        ? `Your profile and study statistics were deleted, but your sign-in account remains. ${mapAuthError(error, 'Confirm deletion again to finish.')}`
         : mapAuthError(error, fallback);
       publish({ error: { operation, message } });
     }
@@ -135,6 +141,7 @@ export function signIn() {
 export function signOutUser() {
   const uid = session.user?.uid;
   if (!uid || session.busy || !isCurrent(uid)) return;
+  studyStore.cancelPending(uid);
   return runOperation('sign-out', uid, () => services.authSdk.signOut(services.auth), 'Unable to sign out. Please try again.');
 }
 
@@ -159,12 +166,17 @@ export function deleteAccount() {
     // Call the popup before yielding so this still runs in the confirmation click gesture.
     const credential = await services.authSdk.reauthenticateWithPopup(originalUser, provider);
     if (credential.user.uid !== capturedUid || !isCurrent(capturedUid)) {
-      throw new ProfileInputError('The active account changed. No profile was deleted.');
+      throw new ProfileInputError('The active account changed. No profile or study statistics were deleted.');
     }
 
-    await store.deleteProfile(capturedUid);
+    studyStore.cancelPending(capturedUid);
+    const { db, firestoreSdk } = services;
+    const batch = firestoreSdk.writeBatch(db);
+    batch.delete(firestoreSdk.doc(db, 'users', capturedUid, 'stats', 'summary'));
+    batch.delete(firestoreSdk.doc(db, 'users', capturedUid));
+    await batch.commit();
     deletedProfileUid = capturedUid;
-    if (!isCurrent(capturedUid)) throw new Error('The active account changed after profile deletion.');
+    if (!isCurrent(capturedUid)) throw new Error('The active account changed after profile and study statistics deletion.');
     ++sessionGeneration;
     publish({ profile: null, profileError: '', deletionIncomplete: true });
     await services.authSdk.deleteUser(originalUser);
@@ -172,4 +184,55 @@ export function deleteAccount() {
   }, 'Unable to delete your account. Please try again.').finally(() => {
     if (deletedProfileUid !== capturedUid) skipAutoProvisionUid = null;
   });
+}
+
+function isStudySession(uid, generation) {
+  return sessionGeneration === generation && session.user?.uid === uid && isCurrent(uid);
+}
+
+function canWriteStudy(uid, generation) {
+  return isStudySession(uid, generation) && !!session.profile && !session.deletionIncomplete
+    && session.busy !== 'delete' && session.busy !== 'sign-out';
+}
+
+export async function loadStudySummary() {
+  const uid = session.user?.uid;
+  const generation = sessionGeneration;
+  if (!uid || !isStudySession(uid, generation)) return null;
+  try {
+    const summary = await studyStore.getStudySummary(uid);
+    return isStudySession(uid, generation) ? summary : null;
+  } catch (error) {
+    if (!isStudySession(uid, generation)) return null;
+    throw error;
+  }
+}
+
+export async function recordStudyAttempt(attempt) {
+  const uid = session.user?.uid;
+  if (!uid) return { saved: false, reason: 'guest' };
+  if (!session.profile || session.deletionIncomplete) return { saved: false, reason: 'no-profile' };
+  const generation = sessionGeneration;
+  const isStillValid = () => canWriteStudy(uid, generation);
+  try {
+    const summary = await studyStore.recordAttempt(uid, attempt, { isStillValid });
+    if (summary && isStudySession(uid, generation)) return { saved: true, summary };
+    return { saved: false, reason: 'error', message: 'The study session changed before the rating could be confirmed.' };
+  } catch (error) {
+    return { saved: false, reason: 'error', message: mapAuthError(error, 'Unable to save this rating to your dashboard.') };
+  }
+}
+
+export async function resetStudyStats() {
+  const uid = session.user?.uid;
+  const generation = sessionGeneration;
+  if (!uid || !canWriteStudy(uid, generation)) return { ok: false, message: 'A signed-in account with a profile is required.' };
+  try {
+    // The store cancels queued ratings before it queues the delete.
+    const reset = await studyStore.resetStudySummary(uid);
+    if (reset && isStudySession(uid, generation)) return { ok: true, summary: createEmptySummary() };
+    return { ok: false, message: 'The study session changed before the reset could be confirmed.' };
+  } catch (error) {
+    return { ok: false, message: mapAuthError(error, 'Unable to reset your study statistics. Please try again.') };
+  }
 }

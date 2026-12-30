@@ -27,6 +27,7 @@
 					<a href="./definitions.html?view=list">All definitions</a>
 				</div>
 			</details>
+			<a href="./dashboard.html">Dashboard</a>
 			<auth-menu></auth-menu>
 		</nav>
 	</header>
@@ -75,6 +76,15 @@
 						</div>
 					</div>
 				</div>
+				<div class="rating-bar" hidden>
+					<p>How well did you recall this?</p>
+					<div class="rating-options" role="group" aria-label="Recall rating">
+						<button type="button" aria-pressed="false">Again</button>
+						<button type="button" aria-pressed="false">Shaky</button>
+						<button type="button" aria-pressed="false">Got it</button>
+					</div>
+					<p class="rating-feedback" role="status"></p>
+				</div>
 				<div class="flashcard-actions">
 					<button class="primary" id="reveal" type="button" disabled>Reveal definition</button>
 					<button class="secondary" id="prev" type="button" disabled>Previous</button>
@@ -82,6 +92,11 @@
 				</div>
 			</div>
 			<p class="status" id="status" role="status">Loading flashcards…</p>
+			<div class="deck-summary" hidden>
+				<strong class="deck-progress"></strong>
+				<span class="deck-breakdown"></span>
+				<a href="./dashboard.html">View dashboard →</a>
+			</div>
 		</section>
 		<p class="note">Terminology and definitions adapted from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough.</p>
 		</div>
@@ -122,7 +137,15 @@
 		</section>
 	</main>
 	<data-booklet data-title="Data booklet" data-toggle-label="Data booklet"></data-booklet>
-	<script>
+	<script type="module">
+		import { onSession, recordStudyAttempt } from './auth.js';
+		import { createDeckRatings } from './deck-ratings.js';
+		import { parseTopicCode, parseTopicParam, TOPIC_BY_CODE } from './syllabus.js';
+		import { formatLocalDate } from './study-stats.js';
+
+		const ratings=createDeckRatings((label,rating)=>recordStudyAttempt({
+			topicCode:parseTopicCode(label),mode:'definitions',rating,dateKey:formatLocalDate()
+		}));
 		const level=document.querySelector('#level');
 		const cardCount=document.querySelector('#cardCount');
 		const generateButton=document.querySelector('#generateDeck');
@@ -192,6 +215,22 @@
 
 		function renderListTopics(){
 			renderTopicOptions(listTopicOptions,listTopicsSummary,'list-topic');
+		}
+
+		function applyTopicParam(){
+			const requested=parseTopicParam(window.location.search);
+			const matches=input=>requested.includes(parseTopicCode(input.value));
+			for(const [container,summary] of [[topicOptions,topicsSummary],[listTopicOptions,listTopicsSummary]]){
+				const inputs=[...container.querySelectorAll('input')];
+				if(inputs.some(matches))inputs.forEach(input=>input.checked=matches(input));
+				updateTopicSummary(container,summary);
+			}
+			if(requested.some(code=>TOPIC_BY_CODE[code].hlOnly)){
+				level.value='HL';
+				levelTouched=true;
+				listLevel.value='all';
+				listLevelTouched=true;
+			}
 		}
 
 		function selectedView(){
@@ -305,6 +344,7 @@
 		function renderCard(){
 			const card=deck[position];
 			answerVisible=false;
+			ratings.show(position,false,card.topic);
 			document.querySelector('#sectionBadge').textContent=`${card.topic} · ${card.level==='SL'?'Standard Level':'Higher Level'}`;
 			document.querySelector('#count').textContent=`${position+1} / ${deck.length}`;
 			const term=document.querySelector('#term');
@@ -332,6 +372,7 @@
 			}
 			deck=shuffle(matching).slice(0,Math.min(requested,matching.length));
 			deckGenerated=true;
+			ratings.start(deck.length);
 			position=0;
 			buttons.forEach(button=>button.disabled=false);
 			renderCard();
@@ -354,8 +395,7 @@
 			levelTouched=true;
 			if(dataReady)status.textContent='Filters changed. Generate a new deck to apply them.';
 		});
-		document.addEventListener('dm:session',event=>applyCoursePreference(event.detail));
-		applyCoursePreference(window.__dmSession);
+		onSession(applyCoursePreference);
 		cardCount.addEventListener('change',()=>{status.textContent='Card count changed. Generate a new deck to apply it.'});
 		topicOptions.addEventListener('change',()=>{updateTopicSummary(topicOptions,topicsSummary);status.textContent='Filters changed. Generate a new deck to apply them.'});
 		document.querySelector('#selectAllTopics').addEventListener('click',()=>{
@@ -371,6 +411,7 @@
 		generateButton.addEventListener('click',generateDeck);
 		document.querySelector('#reveal').addEventListener('click',()=>{
 			answerVisible=!answerVisible;
+			ratings.show(position,answerVisible,deck[position].topic);
 			document.querySelector('#answer').classList.toggle('hidden',!answerVisible);
 			document.querySelector('#reveal').textContent=answerVisible?'Hide definition':'Reveal definition';
 			status.textContent=answerVisible?'Definition revealed.':'Definition hidden.';
@@ -420,6 +461,7 @@
 				cardCount.max=String(cards.length);
 				renderTopics();
 				renderListTopics();
+				applyTopicParam();
 				renderDefinitionList();
 				dataReady=true;
 				generateButton.disabled=false;

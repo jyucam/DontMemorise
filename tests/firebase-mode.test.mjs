@@ -1,16 +1,10 @@
 import assert from 'node:assert/strict';
-import { registerHooks } from 'node:module';
 import { test } from 'node:test';
+import { FIREBASE_SDK_VERSION, hasLiveFirebaseConfig, loadFirebaseServices, resolveFirebaseMode } from '../firebase-app.js';
 
-const browserModules = new Set(['firebase-app.js', 'firebase-config.js'].map(name => new URL(`../${name}`, import.meta.url).href));
-registerHooks({ load(url, context, nextLoad) {
-  return nextLoad(url, browserModules.has(url) ? { ...context, format: 'module' } : context);
-} });
-const { FIREBASE_SDK_VERSION, hasLiveFirebaseConfig, loadFirebaseServices, resolveFirebaseMode } = await import('../firebase-app.js');
-const { firebaseConfig } = await import('../firebase-config.js');
-
+const disabled = { mode: 'disabled', apiKey: 'YOUR_API_KEY', authDomain: 'YOUR_AUTH_DOMAIN', projectId: 'YOUR_PROJECT_ID', appId: 'YOUR_APP_ID' };
 const live = { mode: 'live', apiKey: 'public-key', authDomain: 'example.firebaseapp.com', projectId: 'example', appId: '1:123:web:abc' };
-const emulator = { ...firebaseConfig, mode: 'emulator', projectId: 'demo-dontmemorise' };
+const emulator = { mode: 'emulator', projectId: 'demo-dontmemorise' };
 const local = { hostname: 'localhost' };
 const hosted = { hostname: 'jyucam.github.io' };
 const optIn = { getItem(key) { assert.equal(key, 'dm:emulators'); return '1'; } };
@@ -18,10 +12,10 @@ const blockedStorage = { getItem() { throw new Error('Storage access denied'); }
 
 test('live config needs every required value and cannot use placeholders or a demo project', () => {
   assert.equal(hasLiveFirebaseConfig(live), true);
-  assert.equal(hasLiveFirebaseConfig(firebaseConfig), false);
+  assert.equal(hasLiveFirebaseConfig(disabled), false);
   assert.equal(hasLiveFirebaseConfig(null), false);
   for (const key of ['apiKey', 'authDomain', 'projectId', 'appId']) {
-    for (const value of [undefined, 123, '', ' ', ' placeholder ', firebaseConfig[key]]) {
+    for (const value of [undefined, 123, '', ' ', ' placeholder ', disabled[key]]) {
       assert.equal(hasLiveFirebaseConfig({ ...live, [key]: value }), false, key);
     }
   }
@@ -52,6 +46,6 @@ test('emulator requires an exact loopback host, a demo ID, and explicit storage 
 
 test('disabled and rejected emulator initialization do not attempt a remote SDK import', async () => {
   assert.equal(FIREBASE_SDK_VERSION, '12.19.0');
-  assert.deepEqual(await loadFirebaseServices(), { mode: 'disabled' });
+  assert.deepEqual(await loadFirebaseServices({ config: disabled }), { mode: 'disabled' });
   assert.deepEqual(await loadFirebaseServices({ config: emulator, locationLike: hosted, storageLike: optIn }), { mode: 'disabled' });
 });

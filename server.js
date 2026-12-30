@@ -1,6 +1,5 @@
-const http = require("http");
-const fs = require("fs/promises");
-const path = require("path");
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
 
 const rawPort = process.env.PORT;
 const port = rawPort !== undefined && rawPort !== '' ? Number(rawPort) : 3000;
@@ -14,10 +13,12 @@ const publicFiles = new Map([
   ["/equations.html", ["equations.html", "text/html; charset=utf-8"]],
   ["/definitions.html", ["definitions.html", "text/html; charset=utf-8"]],
   ["/profile.html", ["profile.html", "text/html; charset=utf-8"]],
+  ["/dashboard.html", ["dashboard.html", "text/html; charset=utf-8"]],
   ["/favicon.ico", ["favicon.ico", "image/x-icon"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/booklet.css", ["booklet.css", "text/css; charset=utf-8"]],
-  ...["booklet.js", "firebase-config.js", "firebase-app.js", "profile-store.js", "auth.js", "auth-menu.js", "profile.js"]
+  ...["booklet.js", "firebase-config.js", "firebase-app.js", "profile-store.js", "auth.js", "auth-menu.js", "profile.js",
+    "dashboard.js", "syllabus.js", "study-stats.js", "study-store.js", "deck-ratings.js"]
     .map(file => [`/${file}`, [file, "application/javascript; charset=utf-8"]]),
   ["/equations.json", ["equations.json", "application/json; charset=utf-8"]],
   ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
@@ -47,7 +48,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    const body = await fs.readFile(path.join(__dirname, file[0]));
+    const body = await readFile(new URL(`./${file[0]}`, import.meta.url));
     res.writeHead(200, {
       "Content-Type": file[1],
       "X-Content-Type-Options": "nosniff",

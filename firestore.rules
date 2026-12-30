@@ -24,6 +24,38 @@ service cloud.firestore {
         && d.updatedAt == request.time;
     }
 
+    function validCount(n) {
+      return n is int && n >= 0 && n <= 1000000;
+    }
+
+    function validTotals(t) {
+      let keys = ['reviewed', 'gotIt', 'shaky', 'again', 'equations', 'definitions'];
+      return t is map && t.keys().hasAll(keys) && t.keys().hasOnly(keys)
+        && validCount(t.reviewed)
+        && validCount(t.gotIt) && t.gotIt <= t.reviewed
+        && validCount(t.shaky) && t.shaky <= t.reviewed
+        && validCount(t.again) && t.again <= t.reviewed
+        && validCount(t.equations) && t.equations <= t.reviewed
+        && validCount(t.definitions) && t.definitions <= t.reviewed
+        && t.gotIt + t.shaky + t.again == t.reviewed
+        && t.equations + t.definitions == t.reviewed;
+    }
+
+    function validStatsSummary(d) {
+      let keys = ['schemaVersion', 'bestDailyStreak', 'bestWeeklyStreak', 'totals', 'topics', 'daily', 'updatedAt'];
+      return d.keys().hasAll(keys) && d.keys().hasOnly(keys)
+        && d.schemaVersion is int && d.schemaVersion == 1
+        && d.bestDailyStreak is int && d.bestDailyStreak >= 0 && d.bestDailyStreak <= 10000
+        && d.bestWeeklyStreak is int && d.bestWeeklyStreak >= 0 && d.bestWeeklyStreak <= 2000
+        && validTotals(d.totals)
+        && d.topics is map && d.topics.keys().hasOnly([
+          'A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3', 'C4', 'C5',
+          'D1', 'D2', 'D3', 'D4', 'E1', 'E2', 'E3', 'E4', 'E5'
+        ])
+        && d.daily is map && d.daily.size() <= 180
+        && d.updatedAt == request.time;
+    }
+
     match /users/{uid} {
       allow get:    if isOwner(uid);
       allow create: if isOwner(uid)
@@ -32,6 +64,15 @@ service cloud.firestore {
       allow update: if isOwner(uid)
                     && validProfile(request.resource.data)
                     && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(uid)
+                    && !existsAfter(/databases/$(database)/documents/users/$(uid)/stats/summary);
+    }
+
+    match /users/{uid}/stats/summary {
+      allow get:    if isOwner(uid);
+      allow create, update: if isOwner(uid)
+                            && existsAfter(/databases/$(database)/documents/users/$(uid))
+                            && validStatsSummary(request.resource.data);
       allow delete: if isOwner(uid);
     }
   }

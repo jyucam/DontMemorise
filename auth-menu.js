@@ -93,9 +93,12 @@ class AuthMenu extends HTMLElement {
         const profileLink = document.createElement('a');
         profileLink.setAttribute('href', './profile.html');
         profileLink.textContent = 'Profile';
+        const dashboardLink = document.createElement('a');
+        dashboardLink.setAttribute('href', './dashboard.html');
+        dashboardLink.textContent = 'Dashboard';
         this.button.textContent = 'Sign out';
         this.button.addEventListener('click', () => { void signOutUser(); });
-        menu.append(profileLink, this.button, this.error);
+        menu.append(dashboardLink, profileLink, this.button, this.error);
         details.append(summary, menu);
         this.append(details);
       } else {

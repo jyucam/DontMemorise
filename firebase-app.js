@@ -38,7 +38,10 @@ export async function loadFirebaseServices({ config = firebaseConfig, locationLi
   const app = appSdk.initializeApp(mode === 'emulator'
     ? { projectId: config.projectId, apiKey: 'demo-api-key', authDomain: `${config.projectId}.firebaseapp.com` }
     : liveConfig);
-  const auth = authSdk.getAuth(app);
+  const auth = authSdk.initializeAuth(app, {
+    persistence: [authSdk.indexedDBLocalPersistence, authSdk.browserSessionPersistence],
+    popupRedirectResolver: authSdk.browserPopupRedirectResolver,
+  });
   if (mode === 'emulator') authSdk.connectAuthEmulator(auth, 'http://127.0.0.1:9099');
   const db = firestoreSdk.getFirestore(app);
   if (mode === 'emulator') firestoreSdk.connectFirestoreEmulator(db, '127.0.0.1', 8080);

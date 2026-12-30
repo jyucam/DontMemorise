@@ -56,7 +56,7 @@ function render(session) {
   cancelButton.disabled = !!busy;
   status.textContent = error?.message || (busy === 'save' ? 'Saving profile…'
     : busy === 'delete' ? 'Deleting account…'
-    : deletionIncomplete ? 'Your Firestore profile was deleted, but your sign-in account remains. Retry account deletion to finish.'
+    : deletionIncomplete ? 'Your profile and study statistics were deleted, but your sign-in account remains. Retry account deletion to finish.'
     : profileLoading ? 'Loading your saved preferences…'
     : profileError || (saved ? 'Profile saved.' : profile ? '' : 'No saved profile. Save to create one, or use the Danger Zone to finish account deletion.'));
 }

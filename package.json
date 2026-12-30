@@ -4,11 +4,11 @@
   "description": "ibdp physics revision applet",
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/profile-store.test.mjs tests/firebase-mode.test.mjs tests/server.test.mjs",
+    "test": "node --test tests/profile-store.test.mjs tests/firebase-mode.test.mjs tests/server.test.mjs tests/syllabus.test.mjs tests/study-stats.test.mjs tests/study-store.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore \"node --test tests/firestore.rules.test.mjs\""
   },
   "devDependencies": {

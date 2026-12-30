@@ -1,13 +1,6 @@
 import assert from 'node:assert/strict';
-import { registerHooks } from 'node:module';
 import { test } from 'node:test';
-
-// The browser loads these .js files as ES modules; the Node server remains CommonJS.
-const browserModule = new URL('../profile-store.js', import.meta.url).href;
-registerHooks({ load(url, context, nextLoad) {
-  return nextLoad(url, url === browserModule ? { ...context, format: 'module' } : context);
-} });
-const { buildInitialProfileData, createProfileStore, isCleanText, validateProfileInput } = await import(browserModule);
+import { buildInitialProfileData, createProfileStore, isCleanText, validateProfileInput } from '../profile-store.js';
 
 const preferences = { displayName: 'Ada Lovelace', courseLevel: 'HL', examSession: 'May 2027' };
 const serverTimestamp = () => Symbol('server timestamp');
