@@ -64,7 +64,7 @@
       "topic": "A2: Forces and momentum",
       "level": "SL",
       "term": "Newton's 3rd law of motion",
-      "definition": "If A exerts a force on B, then B exerts a force of **equal magnitude** and **opposite direction** on A, i.e. $$F_\\text{A on B} = F_\\text{B on A}$$."
+      "definition": "If A exerts a force on B, then B exerts a force of **equal magnitude** and **opposite direction** on A, i.e. $$F_\\text{A on B} = - F_\\text{B on A}$$."
     },
     {
       "topic": "A2: Forces and momentum",
@@ -346,241 +346,241 @@
       "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Emissivity",
-      "definition": "**measure of a surface**'s ability to emit thermal radiation compared to an ideal black body at the same temperature $$e = \\frac{P/A}{\\sigma T^4}$$"
+      "definition": "Ratio of intensity (power radiated per unit area) of a body **compared to a black body**, i.e. $$e = \\frac{P/A}{\\sigma T^4}$$"
     },
     {
       "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Albedo",
-      "definition": "**measure of the reflectivity** of a surface, defined as the ratio of the total scattered power to the total incident power $$\\alpha = \\frac{\\text{scattered power}}{\\text{incident power}}$$"
+      "definition": "Ratio of the **total scattered (reflected) power** to the **total incident power** on a surface, i.e. $$\\alpha = \\frac{\\text{scattered power}}{\\text{incident power}}$$"
     },
     {
       "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Solar constant",
-      "definition": "**amount of solar electromagnetic** radiation received per unit area per unit time at the top of Earth's atmosphere, typically measured in watts per square meter (W/m^2) (Unit: $$\\mathrm{W\\,m^{-2}}$$)"
+      "definition": "**Intensity** of solar radiation at the **top of Earth's atmosphere**. (Unit: $$\\mathrm{W\\,m^{-2}}$$)"
     },
     {
       "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Greenhouse gases",
-      "definition": "**gases in Earth**'s atmosphere that absorb and emit infrared radiation, contributing to the greenhouse effect"
+      "definition": "Gases in Earth's atmosphere that **absorb and emit** infrared radiation, contributing to the greenhouse effect. E.g. H<sub>2</sub>O, CO<sub>2</sub>, CH<sub>4</sub> and NO<sub>x</sub>."
     },
     {
       "topic": "B2: Greenhouse effect",
       "level": "SL",
       "term": "Greenhouse effect",
-      "definition": "**process by which greenhouse** gases in Earth's atmosphere trap heat, leading to an increase in the planet's surface temperature"
+      "definition": "Infrared radiation emitted from Earth is absorbed by greenhouse gases in the atmosphere and reradiated in all directions, so half of the infrared radiation is directed back to Earth's surface. This results in a warming effect, similar to that of a greenhouse."
     },
     {
       "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Pressure",
-      "definition": "**force per unit area** exerted on a surface $$P = F/A$$ (Unit: $$\\mathrm{Pa}$$)"
+      "definition": "**Force per unit area** exerted on a surface, i.e. $$P = F/A$$ (Unit: $$\\mathrm{Pa}$$)"
     },
     {
       "topic": "B3: Gas laws",
       "level": "SL",
-      "term": "Amount of substance",
-      "definition": "**measure of the number** of particles (atoms, molecules, ions, or electrons) in a sample $$n = N/N_A$$ (Unit: $$\\mathrm{mol}$$)"
-    },
-    {
-      "topic": "B3: Gas laws",
-      "level": "SL",
-      "term": "Ideal gas",
-      "definition": "**theoretical gas composed of** a large number of particles that interact only through elastic collisions $$PV = nRT = Nk_BT$$"
-    },
-    {
-      "topic": "B3: Gas laws",
-      "level": "SL",
-      "term": "Ideal gas law",
-      "definition": "**equation that describes the** behavior of an ideal gas $$PV = nRT = Nk_BT$$"
+      "term": "Amount of substance (moles)",
+      "definition": "**Measure of number** of particles (atoms, molecules, ions, or electrons) in a sample, equal to $$6.02 \\times 10^{23} \\,\\mathrm{mol^{-1}}$$ times the number of particles, i.e. $$n = N/N_A$$ (Unit: $$\\mathrm{mol}$$)"
     },
     {
       "topic": "B3: Gas laws",
       "level": "SL",
       "term": "Internal energy of an ideal gas",
-      "definition": "**internal energy of an** ideal monatomic gas is the total energy of the gas due to the random motion of its particles $$U = \\frac{3}{2}Nk_BT = \\frac{3}{2}nRT$$ (Unit: $$\\mathrm{J}$$)"
+      "definition": "Total energy of the gas due to the random motion of its particles (so no potential energy), i.e. $$U = \\frac{3}{2}Nk_BT = \\frac{3}{2}nRT$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
-      "term": "First law of thermodynamics",
-      "definition": "**statement of the conservation** of energy for a thermodynamic system $$\\Delta U = Q-W$$"
+      "term": "1st law of thermodynamics",
+      "definition": "**Conservation of energy** for a thermodynamic system, where the change in internal energy is equal to the **net heat input minus the net work output**, i.e. $$\\Delta U = Q-W$$"
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Work done by a system",
-      "definition": "**energy transferred when the** system changes its volume against an external pressure $$W = P\\Delta V$$ (Unit: $$\\mathrm{J}$$)"
+      "definition": "Energy transferred when the system **changes its volume** against an **external pressure**, i.e. $$W = P\\Delta V$$ (Unit: $$\\mathrm{J}$$)"
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Entropy",
-      "definition": "**measure of the disorder** or randomness of a system $$\\Delta S = \\frac{\\Delta Q}{T},\\; S = k_B\\ln\\Omega$$ (Unit: $$\\mathrm{J\\,K^{-1}}$$)"
+      "definition": "Measure of the **disorder / randomness** of a system $$\\Delta S = \\frac{\\Delta Q}{T},\\; S = k_B\\ln\\Omega$$ (Unit: $$\\mathrm{J\\,K^{-1}}$$)"
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
-      "term": "Second law of thermodynamics",
-      "definition": "**second law of thermodynamics** states that the total entropy of an isolated system can never decrease over time"
+      "term": "2nd law of thermodynamics",
+      "definition": "The **total entropy** of an **isolated system** can **never decrease** over time"
+    },
+    {
+      "topic": "B4: Thermodynamics",
+      "level": "HL",
+      "term": "Kelvin Statement of 2nd Law",
+      "definition": "Work can be fully converted into heat but **heat cannot be fully converted into work**."
+    },
+    {
+      "topic": "B4: Thermodynamics",
+      "level": "HL",
+      "term": "Clausius' Statement of 2nd Law",
+      "definition": "Heat **cannot travel from cold to hot**, without the **addition of work**."
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isovolumetric process",
-      "definition": "**thermodynamic process in which** the volume of the system remains constant"
+      "definition": "Thermodynamic process in which the **volume** of the system **remains constant**."
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isobaric process",
-      "definition": "**thermodynamic process in which** the pressure of the system remains constant"
+      "definition": "Thermodynamic process in which the **pressure** of the system **remains constant**."
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Isothermal process",
-      "definition": "**thermodynamic process in which** the temperature of the system remains constant"
+      "definition": "Thermodynamic process in which the **temperature** of the system **remains constant**."
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Adiabatic process",
-      "definition": "**thermodynamic process in which** no heat is exchanged with the surroundings $$PV^{\\gamma} = \\text{constant}$$"
+      "definition": "Thermodynamic process in which **no heat is exchanged with surroundings**."
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Heat engine",
-      "definition": "**device that converts thermal** energy into mechanical work $$\\eta = \\frac{W_{\\text{out}}}{Q_{\\text{in}}}$$"
+      "definition": "Device that converts thermal energy into mechanical work"
     },
     {
       "topic": "B4: Thermodynamics",
       "level": "HL",
       "term": "Carnot cycle",
-      "definition": "**idealized thermodynamic cycle that** provides the maximum possible efficiency for a heat engine operating between two heat reservoirs $$\\eta_C = 1-\\frac{T_c}{T_h}$$"
+      "definition": "Idealised thermodynamic cycle that provides the **maximum possible efficiency** for a heat engine operating between **two heat reservoirs**, i.e. $$\\eta_\\text{Carnot} = 1-\\frac{T_c}{T_h}$$"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
-      "term": "Electromotive force (emf) & Internal resistance",
-      "definition": "**Electromotive force** (emf) is the voltage generated by a source of electrical energy, such as a battery or a generator $$\\epsilon = I(R+r)$$ (Unit: $$\\mathrm{V}$$)"
+      "term": "Electromotive force (emf)",
+      "definition": "**Energy per unit charge** provided by a source of electrical energy to **drive a charge around a circuit**. (Unit: $$\\mathrm{V}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
-      "term": "Direct current (dc)",
-      "definition": "**electric current that flows** in one direction only $$I = \\Delta q/\\Delta t$$ (Unit: $$\\mathrm{A}$$)"
+      "term": "Direct Current",
+      "definition": "**Rate of charge flow** through a conductor at a given time, i.e. $$I = \\frac{\\Delta q}{\\Delta t}$$ (Unit: $$\\mathrm{A}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Electric potential difference",
-      "definition": "**work done per unit** charge to move a positive charge between two points in an electric field $$V = W/q$$ (Unit: $$\\mathrm{V}$$)"
+      "definition": "**Work done per unit** charge to move a positive charge between two points in a circuit, i.e. $$V = \\frac{W}{q}$$ (Unit: $$\\mathrm{V}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Electrical conductor",
-      "definition": "**material that allows the** flow of electric charge due to the mobility of its charge carriers"
+      "definition": "Material that **allows the flow of electric charge** due to the **mobility of its charge carriers**, e.g. metals."
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Electrical insulator",
-      "definition": "**material that does not** allow the flow of electric charge due to the immobility of its charge carriers"
+      "definition": "material that **does not allow the flow of electric charge** due to the **immobility of its charge carriers**, e.g. air."
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Electrical resistance",
-      "definition": "**opposition to the flow** of electric current through a material $$R = V/I$$ (Unit: $$\\mathrm{\\Omega}$$)"
+      "definition": "Opposition to the flow of electric current through a material, ratio of **potential difference applied** to **current** between two points, i.e. $$R = \\frac{V}{I}$$ (Unit: $$\\mathrm{\\Omega}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Resistivity",
-      "definition": "**measure of a material**'s ability to resist the flow of electric current $$\\rho = RA/L$$ (Unit: $$\\mathrm{\\Omega\\,m}$$)"
+      "definition": "Material constant characterising the ability to resist the flow of electric current $$\\rho = \\frac{RA}{L}$$ (Unit: $$\\mathrm{\\Omega\\,m}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Ohm's law",
-      "definition": "**Ohm**'s law states that the current through a conductor between two points is directly proportional to the voltage across the two points given that the temperature of the conductor is constant $$V = IR$$"
+      "definition": "Current through a conductor between two points is directly proportional to the potential difference across the two points given that the temperature of the conductor is constant, i.e. $$V = IR$$"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Ohmic behavior",
-      "definition": "**characteristic of a material** that obeys Ohm's law, meaning the current through the material is directly proportional to the voltage across it"
+      "definition": "$$I$$-$$V$$ characteristics of a material **obeys Ohm's law**, e.g. resistor."
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Non-ohmic behavior",
-      "definition": "**characteristic of a material** that does not obey Ohm's law, meaning the current through the material is not directly proportional to the voltage across it"
+      "definition": "$$I$$-$$V$$ characteristics of a material **does not obey Ohm's law**, e.g. diode."
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Electrical power",
-      "definition": "**rate at which electrical** energy is transferred or converted $$P = IV = I^2R = \\frac{V^2}{R}$$ (Unit: $$\\mathrm{W}$$)"
+      "definition": "**Rate** at which **electrical energy is transferred or converted**, i.e. $$P = IV = I^2R = \\frac{V^2}{R}$$ (Unit: $$\\mathrm{W}$$)"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Series circuit",
-      "definition": "**electrical circuit in which** the components are connected end-to-end, so that the same current flows through each component $$R_s = R_1+R_2+\\cdots$$"
+      "definition": "Electrical circuit in which the components are **connected end-to-end**, so that the same current flows through each component $$R_s = R_1+R_2+\\cdots$$"
     },
     {
-      "topic": "B5",
+      "topic": "B5: Current and Circuits",
       "level": "SL",
       "term": "Parallel circuit",
-      "definition": "**electrical circuit in which** the components are connected across the same two points, so that the voltage across each component is the same $$\\frac{1}{R_p} = \\frac{1}{R_1}+\\frac{1}{R_2}+\\cdots$$"
+      "definition": "Electrical circuit in which the components are **connected across the same two points**, so that the potential difference across each component is the same $$\\frac{1}{R_p} = \\frac{1}{R_1}+\\frac{1}{R_2}+\\cdots$$"
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Simple harmonic motion",
-      "definition": "**type of periodic motion** in which the restoring force is directly proportional to the displacement from the equilibrium position and acts in the opposite direction $$a = -\\omega^2x$$"
+      "definition": "Motion where the **net force** is **directly proportional** and **in the opposite direction** to the **displacement from equilibrium position**, i.e. $$a = -\\omega^2x$$, resulting in periodic motion."
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Time period",
-      "definition": "**time taken for one** complete cycle of a periodic motion $$T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$$ (Unit: $$\\mathrm{s}$$)"
+      "definition": "**Time taken** for **one complete cycle** of a periodic motion, i.e. $$T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$$ (Unit: $$\\mathrm{s}$$)"
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Frequency",
-      "definition": "**number of complete cycles** of a periodic motion per unit time $$f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}$$ (Unit: $$\\mathrm{Hz}$$)"
+      "definition": "**Number of complete cycles** of a periodic motion **per unit time**, i.e. $$f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}$$ (Unit: $$\\mathrm{Hz}$$)"
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Angular frequency",
-      "definition": "**rate of change of** the phase of a sinusoidal waveform $$\\omega = 2\\pi f = \\frac{2\\pi}{T}$$ (Unit: $$\\mathrm{rad\\,s^{-1}}$$)"
+      "definition": "**Rate of change of the phase** of a sinusoidal waveform, i.e. $$\\omega = 2\\pi f = \\frac{2\\pi}{T}$$ (Unit: $$\\mathrm{rad\\,s^{-1}}$$)"
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Amplitude",
-      "definition": "**maximum displacement from the** equilibrium position in a periodic motion (Unit: $$\\mathrm{m}$$)"
+      "definition": "**Maximum displacement** from the **equilibrium position** in a periodic motion (Unit: $$\\mathrm{m}$$)"
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "SL",
       "term": "Equilibrium position",
-      "definition": "**position at which the** net force on an object is zero, and the object is at rest if it is not disturbed"
+      "definition": "Position at which the **net force on an object is zero**, and the **object is at rest** if it is not disturbed."
     },
     {
-      "topic": "C1",
+      "topic": "C1: Simple Harmonic Motion",
       "level": "HL",
       "term": "Phase angle",
-      "definition": "**measure of the position** of a point within a cycle of a periodic motion $$\\phi = \\omega t+\\phi_0$$ (Unit: $$\\mathrm{rad}$$)"
+      "definition": "**Measure of the position** of a point **within a cycle** of a periodic motion, varies as $$0 \\leq \\phi < 2\\pi$$. (Unit: $$\\mathrm{rad}$$)"
     },
     {
       "topic": "C2",

@@ -83,7 +83,7 @@
 			</div>
 			<p class="status" id="status" role="status">Loading flashcards…</p>
 		</section>
-		<p class="note">Terminology and definitions reproduced from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough. Check your current course materials for authoritative syllabus wording. In definitions.json, wrap inline equations in <code>$$...$$</code> and bold text in <code>**...**</code>.</p>
+		<p class="note">Terminology and definitions adapted from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough.</p>
 		</div>
 
 		<section id="listView" class="definition-list hidden" aria-labelledby="listHeading">
@@ -118,6 +118,7 @@
 			</div>
 			<p class="status" id="listStatus" role="status">Loading definitions…</p>
 			<div id="definitionList"></div>
+			<p class="note">Terminology and definitions adapted from <em>IBDP Physics Terminology (First exam 2025)</em> by Louis Wong — IGCSE and IB Physics Walkthrough.</p>
 		</section>
 	</main>
 	<data-booklet data-title="Data booklet" data-toggle-label="Data booklet"></data-booklet>
@@ -236,13 +237,13 @@
 				const item=document.createElement('article');
 				item.className='definition-list-item';
 				const heading=document.createElement('h4');
-				heading.textContent=card.term;
+				renderRichText(card.term,heading);
 				const badge=document.createElement('span');
 				badge.className='definition-level';
 				badge.textContent=card.level;
 				const definition=document.createElement('p');
 				definition.className='definition-list-text';
-				renderDefinition(card.definition,definition);
+				renderRichText(card.definition,definition);
 				item.append(heading,definition,badge);
 				definitionList.append(item);
 			});
@@ -264,23 +265,26 @@
 			return result;
 		}
 
-		function renderDefinition(source,target=document.querySelector('#definition')){
-			const definition=target;
-			definition.replaceChildren();
-			source.split(/(\*\*[\s\S]+?\*\*)/g).forEach(part=>{
+		function renderRichText(source,target){
+			target.replaceChildren();
+			source.split(/(\*\*[\s\S]+?\*\*|<sub>[\s\S]+?<\/sub>)/g).forEach(part=>{
 				if(part.startsWith('**')&&part.endsWith('**')&&part.length>4){
 					const bold=document.createElement('strong');
 					bold.textContent=part.slice(2,-2);
-					definition.append(bold);
+					target.append(bold);
+				}else if(part.startsWith('<sub>')&&part.endsWith('</sub>')){
+					const subscript=document.createElement('sub');
+					subscript.textContent=part.slice(5,-6);
+					target.append(subscript);
 				}else{
-					definition.append(document.createTextNode(part));
+					target.append(document.createTextNode(part));
 				}
 			});
 			if(window.renderMathInElement){
-				pendingMath?.delete(definition);
-				renderDefinitionMath(definition);
+				pendingMath?.delete(target);
+				renderDefinitionMath(target);
 			}else{
-				pendingMath?.add(definition);
+				pendingMath?.add(target);
 			}
 		}
 
@@ -304,9 +308,9 @@
 			document.querySelector('#sectionBadge').textContent=`${card.topic} · ${card.level==='SL'?'Standard Level':'Higher Level'}`;
 			document.querySelector('#count').textContent=`${position+1} / ${deck.length}`;
 			const term=document.querySelector('#term');
-			term.textContent=card.term;
-			term.setAttribute('aria-label',card.term);
-			renderDefinition(card.definition);
+			renderRichText(card.term,term);
+			term.setAttribute('aria-label',term.textContent);
+			renderRichText(card.definition,document.querySelector('#definition'));
 			const answer=document.querySelector('#answer');
 			answer.classList.add('hidden');
 			document.querySelector('#reveal').textContent='Reveal definition';
