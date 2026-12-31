@@ -1,63 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="A calmer way to practise IB Physics equations and definitions with active-recall flashcards.">
-	<title>Don't Memorise — IB Physics revision</title>
-	<link rel="icon" type="image/x-icon" href="./favicon.ico">
-	<link rel="stylesheet" href="./styles.css">
-	<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-	<script type="module" src="./auth-menu.js"></script>
-</head>
-<body>
-	<header class="site-header">
-		<a class="site-brand" href="./" aria-label="Don't Memorise home"><span class="brand-mark">D</span>Don't Memorise</a>
-		<nav class="site-nav" aria-label="Main navigation">
-			<a href="./" aria-current="page">Home</a>
-			<a href="./equations.html">Equations</a>
-			<details class="nav-dropdown">
-				<summary>Definitions</summary>
-				<div class="nav-dropdown-menu">
-					<a href="./definitions.html?view=flashcards">Flashcards</a>
-					<a href="./definitions.html?view=list">All definitions</a>
-				</div>
-			</details>
-			<auth-menu></auth-menu>
-		</nav>
-	</header>
-	<main class="app home">
-		<section class="home-hero">
-			<div class="eyebrow">IB Diploma Physics · Active recall</div>
-			<h1>Understand it.<br>Then remember it.</h1>
-			<p class="lead">Build confidence with focused practice for the equations and definitions in your Physics course. Short sessions, one card at a time.</p>
-			<a class="primary" href="./equations.html">Start studying</a>
-		</section>
-
-		<div class="section-heading">
-			<h2>Choose your practice</h2>
-			<p>Pick a deck and get straight to active recall.</p>
-		</div>
-		<section class="study-options" aria-label="Study options">
-			<a class="study-option" href="./equations.html">
-				<span class="study-icon" aria-hidden="true">
-					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M18 4H6l6 8-6 8h12" stroke="currentColor" stroke-width="3"/>
-					</svg>
-				</span>
-				<h3>Equation practice</h3>
-				<p>Work through an equation, recall what each variable means, and describe the physics behind it.</p>
-				<span class="study-link">Explore equations →</span>
-			</a>
-			<a class="study-option" href="./definitions.html">
-				<span class="study-icon" aria-hidden="true">Aa</span>
-				<h3>Definition flashcards</h3>
-				<p>See a symbol, think of its definition, then reveal the meaning and unit to check your recall.</p>
-				<span class="study-link">Explore definitions →</span>
-			</a>
-		</section>
-		<p class="home-dashboard-note">Rate your recall as you go. Sign in, then open your profile menu to follow your progress.</p>
-		<footer class="page-footer">Made for thoughtful practice. Check the current IB Physics data booklet for authoritative syllabus wording.</footer>
-	</main>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A calmer way to practise IB Physics equations and definitions with active-recall flashcards.">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <title>Don't Memorise — IB Physics revision</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

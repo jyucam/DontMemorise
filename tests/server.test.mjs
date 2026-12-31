@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
+import { request } from 'node:http';
 import { createInterface } from 'node:readline';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -30,33 +31,56 @@ after(async () => {
   await exited;
 });
 
-const assets = {
-  'text/html; charset=utf-8': ['/', '/index.html', '/equations.html', '/definitions.html?view=list', '/profile.html', '/dashboard.html'],
-  'text/css; charset=utf-8': ['/styles.css', '/booklet.css'],
-  'application/javascript; charset=utf-8': ['/booklet.js', '/firebase-config.js', '/firebase-app.js', '/profile-store.js', '/auth.js', '/auth-menu.js', '/profile.js',
-    '/dashboard.js', '/syllabus.js', '/study-stats.js', '/study-store.js', '/deck-ratings.js'],
-  'application/json; charset=utf-8': ['/equations.json', '/definitions.json', '/booklet-reference.json'],
-  'image/x-icon': ['/favicon.ico'],
-};
+async function getAsset(path, mime) {
+  const response = await fetch(new URL(path, baseURL));
+  assert.equal(response.status, 200, path);
+  assert.equal(response.headers.get('content-type'), `${mime}${mime.startsWith('image/') ? '' : '; charset=utf-8'}`, path);
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff', path);
+  const body = await response.arrayBuffer();
+  assert.ok(body.byteLength > 0, path);
+  return body;
+}
 
-test('serves only the public app assets with the expected MIME types and nosniff', async () => {
-  for (const [mime, paths] of Object.entries(assets)) {
-    for (const path of paths) {
-      const response = await fetch(baseURL + path);
-      assert.equal(response.status, 200, path);
-      assert.equal(response.headers.get('content-type'), mime, path);
-      assert.equal(response.headers.get('x-content-type-options'), 'nosniff', path);
-      assert.ok((await response.arrayBuffer()).byteLength > 0, path);
-    }
-  }
+test('serves the built SPA and the JS and CSS linked from its entry point', async () => {
+  const index = await getAsset('/', 'text/html');
+  assert.deepEqual(await getAsset('/index.html', 'text/html'), index);
+  const html = new TextDecoder().decode(index);
+  assert.match(html, /<div id="root"><\/div>/);
+  assert.doesNotMatch(html, /\/src\/main\.tsx/);
+  const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="(\.\/assets\/[^"/]+\.js)"/g)];
+  const styles = [...html.matchAll(/<link\b[^>]*\bhref="(\.\/assets\/[^"/]+\.css)"/g)];
+  assert.ok(scripts.length && styles.length, 'build should link its hashed JS and CSS under ./assets/');
+  for (const [, path] of scripts) await getAsset(path, 'application/javascript');
+  for (const [, path] of styles) await getAsset(path, 'text/css');
 });
 
-test('does not expose configuration, tests, or the obsolete cards file', async () => {
-  for (const path of ['/firestore.rules', '/firebase.json', '/package.json', '/package-lock.json', '/cards.json', '/tests/server.test.mjs']) {
+test('serves data files and the favicon with the expected MIME types and nosniff', async () => {
+  for (const path of ['/equations.json', '/definitions.json', '/booklet-reference.json']) await getAsset(path, 'application/json');
+  await getAsset('/favicon.ico', 'image/x-icon');
+});
+
+test('does not expose configuration, tests, or retired app files', async () => {
+  for (const path of ['/firestore.rules', '/firebase.json', '/package.json', '/package-lock.json', '/tests/server.test.mjs',
+    '/cards.json', '/equations.html', '/definitions.html', '/profile.html', '/dashboard.html', '/styles.css', '/auth-menu.js']) {
     const response = await fetch(baseURL + path);
     assert.equal(response.status, 404, path);
     await response.text();
   }
+});
+
+test('does not serve files outside dist for a parent-directory path', async () => {
+  // Pass the path directly so the HTTP client does not normalize away the traversal segment.
+  const url = new URL(baseURL);
+  const status = await new Promise((resolve, reject) => {
+    const req = request({ hostname: url.hostname, port: url.port, path: '/../package.json' }, response => {
+      response.resume();
+      response.on('end', () => resolve(response.statusCode));
+      response.on('error', reject);
+    });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal(status, 404);
 });
 
 test('booklet reference includes mathematics and excludes circuit symbols', async () => {
@@ -69,12 +93,13 @@ test('booklet reference includes mathematics and excludes circuit symbols', asyn
 });
 
 test('rejects POST but allows HEAD without a body', async () => {
-  const rejected = await fetch(baseURL + '/profile.html', { method: 'POST' });
+  const rejected = await fetch(baseURL + '/index.html', { method: 'POST' });
   assert.equal(rejected.status, 405);
   assert.equal(rejected.headers.get('allow'), 'GET, HEAD');
   await rejected.text();
-  const head = await fetch(baseURL + '/profile.html', { method: 'HEAD' });
+  const head = await fetch(baseURL + '/index.html', { method: 'HEAD' });
   assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.equal(await head.text(), '');
 });
 

@@ -1,6 +1,7 @@
 # ib sources
 ib_sources/
 node_modules/
+dist/
 .firebase/
 firebase-debug.log*
 firestore-debug.log*

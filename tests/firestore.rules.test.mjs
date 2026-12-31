@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import * as firestoreSdk from 'firebase/firestore';
-import { createStudyStore } from '../study-store.js';
+import { createStudyStore } from '../src/lib/study-store.ts';
 
 const { collection, deleteDoc, deleteField, doc, getDoc, getDocs, serverTimestamp, setDoc, Timestamp, updateDoc, writeBatch } = firestoreSdk;
 let env;

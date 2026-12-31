@@ -1,5 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const rawPort = process.env.PORT;
 const port = rawPort !== undefined && rawPort !== '' ? Number(rawPort) : 3000;
@@ -7,67 +9,74 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error('PORT must be an integer between 0 and 65535.');
   process.exit(1);
 }
-const publicFiles = new Map([
-  ["/", ["index.html", "text/html; charset=utf-8"]],
-  ["/index.html", ["index.html", "text/html; charset=utf-8"]],
-  ["/equations.html", ["equations.html", "text/html; charset=utf-8"]],
-  ["/definitions.html", ["definitions.html", "text/html; charset=utf-8"]],
-  ["/profile.html", ["profile.html", "text/html; charset=utf-8"]],
-  ["/dashboard.html", ["dashboard.html", "text/html; charset=utf-8"]],
-  ["/favicon.ico", ["favicon.ico", "image/x-icon"]],
-  ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
-  ["/booklet.css", ["booklet.css", "text/css; charset=utf-8"]],
-  ...["booklet.js", "firebase-config.js", "firebase-app.js", "profile-store.js", "auth.js", "auth-menu.js", "profile.js",
-    "dashboard.js", "syllabus.js", "study-stats.js", "study-store.js", "deck-ratings.js"]
-    .map(file => [`/${file}`, [file, "application/javascript; charset=utf-8"]]),
-  ["/equations.json", ["equations.json", "application/json; charset=utf-8"]],
-  ["/definitions.json", ["definitions.json", "application/json; charset=utf-8"]],
-  ["/booklet-reference.json", ["booklet-reference.json", "application/json; charset=utf-8"]],
+
+const dist = fileURLToPath(new URL('./dist/', import.meta.url));
+const contentTypes = new Map([
+  ['.html', 'text/html; charset=utf-8'],
+  ['.css', 'text/css; charset=utf-8'],
+  ['.js', 'application/javascript; charset=utf-8'],
+  ['.json', 'application/json; charset=utf-8'],
+  ['.ico', 'image/x-icon'],
+  ['.svg', 'image/svg+xml'],
+  ['.woff', 'font/woff'],
+  ['.woff2', 'font/woff2'],
+  ['.ttf', 'font/ttf'],
 ]);
 
+function notFound(res) {
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Not Found\n');
+}
+
 const server = http.createServer(async (req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    res.writeHead(405, { Allow: "GET, HEAD" });
-    res.end("Method Not Allowed\n");
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    res.end('Method Not Allowed\n');
     return;
   }
 
   let pathname;
   try {
-    pathname = new URL(req.url, "http://localhost").pathname;
+    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   } catch {
     res.writeHead(400);
-    res.end("Bad Request\n");
+    res.end('Bad Request\n');
     return;
   }
 
-  const file = publicFiles.get(pathname);
-  if (!file) {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Not Found\n");
+  // Serve only files in the Vite build, not the project root. Hash routes never reach the server.
+  const file = pathname === '/' ? 'index.html' : pathname.slice(1);
+  const segments = file.split('/');
+  const contentType = contentTypes.get(extname(file));
+  if (!contentType || segments.some(part => part.startsWith('.') || !/^[\w.-]+$/.test(part))) {
+    notFound(res);
     return;
   }
 
   try {
-    const body = await readFile(new URL(`./${file[0]}`, import.meta.url));
+    const body = await readFile(join(dist, ...segments));
     res.writeHead(200, {
-      "Content-Type": file[1],
-      "X-Content-Type-Options": "nosniff",
+      'Content-Type': contentType,
+      'X-Content-Type-Options': 'nosniff',
     });
-    res.end(req.method === "HEAD" ? undefined : body);
+    res.end(req.method === 'HEAD' ? undefined : body);
   } catch (error) {
-    console.error(`Unable to serve ${file[0]}:`, error);
-    res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Internal Server Error\n");
+    if (['ENOENT', 'ENOTDIR', 'EISDIR'].includes(error.code)) {
+      notFound(res);
+      return;
+    }
+    console.error(`Unable to serve ${file}:`, error);
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Internal Server Error\n');
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, '127.0.0.1', () => {
   const address = server.address();
   console.log(`Server running at http://localhost:${address.port}/`);
 });
 
-server.on("error", (error) => {
-  console.error("Unable to start server:", error);
+server.on('error', error => {
+  console.error('Unable to start server:', error);
   process.exitCode = 1;
 });
