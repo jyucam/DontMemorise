@@ -1059,8 +1059,22 @@ button:disabled {
 	background: var(--platinum);
 }
 
-.rating-bar > p:first-child {
-	margin: 0 0 9px;
+.rating-header {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-bottom: 9px;
+	font-weight: 700;
+}
+
+.rating-header p {
+	margin: 0;
+}
+
+.rating-suggestion {
+	color: var(--muted-jet);
+	font-size: .85rem;
 	font-weight: 700;
 }
 
@@ -1074,18 +1088,151 @@ button:disabled {
 	gap: 8px;
 }
 
+.rating-options .rating-again,
+.var-incorrect,
+.automark-chip.is-missed {
+	--mark-bg: #fcecf1;
+	--mark-hover: #f8dde7;
+	--mark-border: #b96d87;
+	--mark-text: #861b42;
+	--mark-fill: #a8214d;
+}
+
+.rating-options .rating-shaky,
+.var-partial {
+	--mark-bg: #fdf2dd;
+	--mark-hover: #f8e8c6;
+	--mark-border: #aa8448;
+	--mark-text: #694106;
+	--mark-fill: #8a500d;
+}
+
+.rating-options .rating-got-it,
+.var-correct,
+.automark-chip.is-hit {
+	--mark-bg: #e7f4ec;
+	--mark-hover: #d7eee2;
+	--mark-border: #61937c;
+	--mark-text: #15513e;
+	--mark-fill: #176149;
+}
+
+.var-blank {
+	--mark-bg: var(--platinum);
+	--mark-border: #9da9ac;
+	--mark-text: var(--muted-jet);
+}
+
 .rating-options button {
 	padding: 8px 12px;
-	border: 1px solid var(--soft-jet);
-	background: white;
-	color: var(--jet-black);
+	border: 1px solid var(--mark-border);
+	background: var(--mark-bg);
+	color: var(--mark-text);
+}
+
+.rating-options button:hover:not(:disabled) {
+	background: var(--mark-hover);
+	border-color: var(--mark-fill);
+}
+
+.rating-options button:disabled {
+	border-style: dashed;
+	background: var(--platinum);
+	opacity: 1;
+}
+
+.rating-options button.is-suggested {
+	border-color: var(--mark-fill);
+	box-shadow: 0 0 0 1px var(--mark-fill);
 }
 
 .rating-options button[aria-pressed="true"] {
-	border-color: var(--jet-black);
-	background: var(--jet-black);
+	border: 1px solid var(--mark-fill);
+	background: var(--mark-fill);
 	color: white;
-	opacity: 1;
+}
+
+.automark-panel,
+.automark-summary {
+	display: grid;
+	gap: 6px;
+	padding: 12px 14px;
+	border: 1px solid var(--soft-jet);
+	border-radius: 10px;
+	background: var(--lavender-veil);
+	font-size: .9rem;
+	line-height: 1.4;
+	text-align: left;
+}
+
+.automark-panel {
+	margin: 16px auto 0;
+	max-width: 560px;
+}
+
+.automark-panel p,
+.automark-summary p {
+	margin: 0;
+}
+
+.automark-points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.automark-chip,
+.var-badge {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 5px;
+	padding: 2px 7px;
+	border: 1px solid var(--mark-border);
+	border-radius: 999px;
+	background: var(--mark-bg);
+	color: var(--mark-text);
+	font-size: .8rem;
+	font-weight: 700;
+}
+
+.automark-chip {
+	overflow-wrap: anywhere;
+}
+
+.automark-warning {
+	color: #861b42;
+	font-weight: 700;
+}
+
+.var-verdict {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 5px 7px;
+	margin-top: 5px;
+	color: var(--muted-jet);
+	font-size: .8rem;
+	overflow-wrap: anywhere;
+}
+
+.variable-row.var-correct input,
+.variable-row.var-partial input,
+.variable-row.var-incorrect input,
+.variable-row.var-blank input {
+	border-color: var(--mark-border);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .rating-feedback {
@@ -1584,6 +1731,11 @@ button:disabled {
 
 	.meaning {
 		font-size: .8rem;
+	}
+
+	.automark-panel,
+	.automark-summary {
+		padding: 9px 10px;
 	}
 
 	.equation {

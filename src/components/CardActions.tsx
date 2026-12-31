@@ -1,9 +1,9 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { MouseEventHandler } from 'react';
+import type { RatingBarProps } from './RatingBar';
 
 export interface CardControls {
   revealed: boolean;
-  visit: number;
-  rating: ReactNode;
+  ratingProps: Omit<RatingBarProps, 'revealed' | 'suggestedRating'>;
   onReveal: () => void;
   onPrevious: MouseEventHandler<HTMLButtonElement>;
   onNext: MouseEventHandler<HTMLButtonElement>;

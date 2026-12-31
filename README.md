@@ -22,7 +22,7 @@ Vite writes the build to `dist/`, and `npm start` runs `server.js` to serve that
 
 ## Study and reference
 
-- **Study** (`#/study`): generate a shuffled deck of equations, definitions, or both. Choose a course level, card count, and topics. SL decks include SL content; HL decks include both levels. Reveal the answer and rate each card once per deck: **Again**, **Shaky**, or **Got it**. Guest ratings are not saved or synced later.
+- **Study** (`#/study`): generate a shuffled deck of equations, definitions, or both. Choose a course level, card count, and topics. SL decks include SL content; HL decks include both levels. Reveal the answer and rate each card once per deck: **Again**, **Shaky**, or **Got it**. If you type an answer, browser-only automarking highlights matched concepts and common physics mix-ups, then suggests a rating. You always choose the final rating. Guest ratings are not saved or synced later.
 - **Resources** (`#/resources`): open the same data booklet available on Study, or browse all definitions in syllabus order. The list's SL and HL filters match the selected level exactly.
 - **Dashboard** (`#/dashboard`, in the account menu): review daily and weekly streaks, activity, recall accuracy, topic strength, and practice suggestions. Weekly streaks require three active days from Monday to Sunday. The exam countdown uses the first day of the saved exam month as an estimate. Reset clears saved study statistics, not your profile.
 - **Profile** (`#/profile`, in the account menu): set your display name, course level, and optional exam session, or delete your Don't Memorise account.

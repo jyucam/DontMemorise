@@ -1,13 +1,19 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { markEquationCard } from '../lib/automark';
 import type { EquationCard } from '../lib/cards';
 import { CardActions } from './CardActions';
 import type { CardControls } from './CardActions';
 import { MathFormula } from './MathFormula';
+import { RatingBar } from './RatingBar';
 
-export function EquationCardView({ card, revealed, visit, rating, onReveal, onPrevious, onNext, onClear }: CardControls & { card: EquationCard }) {
+const statusLabels = { correct: 'Correct', partial: 'Close', incorrect: 'Check', blank: 'Blank' };
+
+export function EquationCardView({ card, revealed, ratingProps, onReveal, onPrevious, onNext, onClear }: CardControls & { card: EquationCard }) {
   const equation = useRef<HTMLDivElement>(null);
   const variables = useRef<HTMLDivElement>(null);
-  const response = useRef<HTMLFormElement>(null);
+  const [answers, setAnswers] = useState(() => card.vars.map(() => ''));
+  const [phenomenon, setPhenomenon] = useState('');
+  const automark = revealed ? markEquationCard(card, answers, phenomenon) : null;
 
   useLayoutEffect(() => {
     const formula = equation.current!;
@@ -41,28 +47,49 @@ export function EquationCardView({ card, revealed, visit, rating, onReveal, onPr
     <>
       <div className={`equation${lengthClass}`} id="equation" ref={equation}><MathFormula math={card.eq} displayMode /></div>
       <p className="prompt">Write a meaning for every variable in its own row.</p>
-      <form ref={response} onSubmit={event => event.preventDefault()}>
+      <form onSubmit={event => event.preventDefault()}>
         <div className="variables" id="variables" ref={variables}>
-          {card.vars.map((variable, index) => (
-            <div className="variable-row" key={index}>
-              <span className="symbol" aria-hidden="true"><MathFormula math={variable.symbol} /></span>
-              <input key={visit} id={`answer-${index}`} type="text" autoComplete="off"
-                aria-label={`Your definition of ${variable.symbol}`} placeholder="Your definition…" />
-              <span className={`meaning${revealed ? '' : ' hidden'}`}>
-                {variable.meaning}{variable.unit && <> (<span className="unit"><MathFormula math={variable.unit} /></span>)</>}
-              </span>
-            </div>
-          ))}
+          {card.vars.map((variable, index) => {
+            const verdict = automark?.variables[index];
+            return (
+              <div className={`variable-row${verdict ? ` var-${verdict.status}` : ''}`} key={index}>
+                <span className="symbol" aria-hidden="true"><MathFormula math={variable.symbol} /></span>
+                <input id={`answer-${index}`} type="text" autoComplete="off" value={answers[index]}
+                  onChange={({ target: { value } }) => setAnswers(previous => previous.map((answer, i) => i === index ? value : answer))}
+                  aria-label={`Your definition of ${variable.symbol}`} aria-describedby={verdict ? `var-verdict-${index}` : undefined}
+                  placeholder="Your definition…" />
+                <span className={`meaning${revealed ? '' : ' hidden'}`}>
+                  {variable.meaning}{variable.unit && <> (<span className="unit"><MathFormula math={variable.unit} /></span>)</>}
+                  {verdict && <span className="var-verdict" id={`var-verdict-${index}`}>
+                    <span className={`var-badge is-${verdict.status}`}>{statusLabels[verdict.status]}</span>
+                    {verdict.note && <span>{verdict.note}</span>}
+                  </span>}
+                </span>
+              </div>
+            );
+          })}
         </div>
         <div className="card-response">
           <label htmlFor="phenomenonAnswer">Describe the phenomenon this equation describes</label>
-          <textarea key={visit} id="phenomenonAnswer" rows={3} placeholder="Your description…" autoComplete="off" />
+          <textarea id="phenomenonAnswer" rows={3} value={phenomenon} onChange={event => setPhenomenon(event.target.value)}
+            placeholder="Your description…" autoComplete="off" />
         </div>
       </form>
       <p className={`equation-description${revealed ? '' : ' hidden'}`} id="equationDescription">{card.description}</p>
-      {rating}
+      {automark && <div className="automark-summary">
+        <p><strong>Automark: {automark.correctVars}/{automark.totalVars} variables matched</strong>
+          {automark.partialVars > 0 && ` · ${automark.partialVars} close`}</p>
+        <p>{automark.phenomenonStatus === 'blank' ? automark.phenomenon.note : <>
+          Phenomenon: {statusLabels[automark.phenomenonStatus]}{automark.phenomenon.note && ` · ${automark.phenomenon.note}`}
+        </>}</p>
+      </div>}
+      <RatingBar {...ratingProps} revealed={revealed} suggestedRating={automark?.suggestedRating} />
       <CardActions className="buttons" revealLabel={revealed ? 'Hide meanings' : 'Reveal meanings'} clearLabel="Clear answers"
-        onReveal={onReveal} onPrevious={onPrevious} onNext={onNext} onClear={() => { response.current!.reset(); onClear(); }} />
+        onReveal={onReveal} onPrevious={onPrevious} onNext={onNext} onClear={() => {
+          setAnswers(card.vars.map(() => ''));
+          setPhenomenon('');
+          onClear();
+        }} />
     </>
   );
 }

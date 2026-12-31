@@ -3,7 +3,8 @@ import type { MouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { DefinitionCardView } from '../components/DefinitionCardView';
 import { EquationCardView } from '../components/EquationCardView';
-import { DeckSummary, RatingBar, useDeckRatings } from '../components/RatingBar';
+import { DeckSummary, useDeckRatings } from '../components/RatingBar';
+import type { CardControls } from '../components/CardActions';
 import { DefinitionCredit, StudyDisclaimer } from '../components/StudyNotes';
 import { TopicSelector } from '../components/TopicSelector';
 import { useAuth } from '../context/AuthContext';
@@ -107,8 +108,8 @@ function Study({ search }: { search: string }) {
     setStatus('');
   }
 
-  const controls = card ? {
-    revealed, visit,
+  const controls: CardControls | null = card ? {
+    revealed,
     onReveal: () => {
       setRevealed(!revealed);
       setStatus(card.mode === 'equations'
@@ -118,9 +119,12 @@ function Study({ search }: { search: string }) {
     onPrevious: (event: MouseEvent<HTMLButtonElement>) => changeCard(-1, event),
     onNext: (event: MouseEvent<HTMLButtonElement>) => changeCard(1, event),
     onClear: () => setStatus(card.mode === 'equations' ? 'Your answers have been cleared.' : 'Your answer has been cleared.'),
-    rating: <RatingBar revealed={revealed} rated={ratings.get(index)} authLoading={authLoading} onRate={rating => {
-      void rate(index, rating, () => recordStudyAttempt({ topicCode: card.topicCode, mode: card.mode, rating, dateKey: formatLocalDate() }));
-    }} />,
+    ratingProps: {
+      rated: ratings.get(index), authLoading,
+      onRate: rating => {
+        void rate(index, rating, () => recordStudyAttempt({ topicCode: card.topicCode, mode: card.mode, rating, dateKey: formatLocalDate() }));
+      },
+    },
   } : null;
 
   return (
@@ -171,7 +175,9 @@ function Study({ search }: { search: string }) {
             </div>
             <span className="count">{index + 1} / {deck.length}</span>
           </div>
-          {card.mode === 'equations' ? <EquationCardView card={card} {...controls} /> : <DefinitionCardView card={card} {...controls} />}
+          {card.mode === 'equations'
+            ? <EquationCardView key={visit} card={card} {...controls} />
+            : <DefinitionCardView key={visit} card={card} {...controls} />}
         </>}
         <p className="status" role="status">{dataStatus ?? (noModes ? noModesMessage : status)}</p>
         <DeckSummary ratings={ratings} size={deck.length} />

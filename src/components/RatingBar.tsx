@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import type { StudyAttemptResult } from '../lib/auth';
 import type { Rating } from '../lib/study-stats';
 
-const options = [[0, 'Again'], [1, 'Shaky'], [2, 'Got it']] as const;
+const options = [[0, 'Again', 'rating-again'], [1, 'Shaky', 'rating-shaky'], [2, 'Got it', 'rating-got-it']] as const;
+
+const ratingLabel = (rating: Rating) => options[rating][1];
 
 type RatedSlot = { rating: Rating; feedback: string };
 type DeckRatings = ReadonlyMap<number, RatedSlot>;
@@ -26,7 +28,7 @@ export function useDeckRatings() {
   async function rate(slot: number, rating: Rating, save: () => Promise<StudyAttemptResult>) {
     if (slots.current.has(slot)) return;
     const generation = deckGeneration.current;
-    const label = options[rating][1];
+    const label = ratingLabel(rating);
     update(new Map(slots.current).set(slot, { rating, feedback: `Rated: ${label} · saving…` }));
 
     const result = await save();
@@ -41,16 +43,26 @@ export function useDeckRatings() {
   return { ratings, start, rate };
 }
 
-export function RatingBar({ revealed, rated, authLoading, onRate }: {
-  revealed: boolean; rated?: RatedSlot; authLoading: boolean; onRate: (rating: Rating) => void;
-}) {
+export type RatingBarProps = {
+  revealed: boolean;
+  rated?: RatedSlot;
+  authLoading: boolean;
+  onRate: (rating: Rating) => void;
+  suggestedRating?: Rating | null;
+};
+
+export function RatingBar({ revealed, rated, authLoading, onRate, suggestedRating }: RatingBarProps) {
+  const suggestion = rated ? null : suggestedRating;
   return (
     <div className="rating-bar" hidden={!revealed}>
-      <p>How well did you recall this?</p>
+      <div className="rating-header">
+        <p>How well did you recall this?</p>
+        {suggestion != null && <span className="rating-suggestion">Suggested: {ratingLabel(suggestion)}</span>}
+      </div>
       <div className="rating-options" role="group" aria-label="Recall rating">
-        {options.map(([rating, label]) => (
-          <button type="button" key={rating} aria-pressed={rated?.rating === rating} disabled={!!rated || authLoading}
-            onClick={() => onRate(rating)}>{label}</button>
+        {options.map(([rating, label, className]) => (
+          <button type="button" key={rating} className={className + (suggestion === rating ? ' is-suggested' : '')}
+            aria-pressed={rated?.rating === rating} disabled={!!rated || authLoading} onClick={() => onRate(rating)}>{label}</button>
         ))}
       </div>
       <p className="rating-feedback" role="status">{rated?.feedback ?? (authLoading ? 'Checking account status…' : '')}</p>
