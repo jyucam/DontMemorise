@@ -125,6 +125,12 @@ body {
 	white-space: nowrap;
 }
 
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a[aria-current="page"] {
+	background: var(--lavender-veil);
+	color: var(--jet-black);
+}
+
 .auth-menu {
 	position: relative;
 	display: block;
@@ -307,8 +313,12 @@ body {
 }
 
 .study-option {
-	display: flex;
 	min-height: 230px;
+}
+
+.study-option,
+.sim-card {
+	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	padding: 24px;
@@ -321,12 +331,15 @@ body {
 	transition: transform .16s ease, box-shadow .16s ease;
 }
 
-.study-option:hover {
+.study-option:hover,
+.sim-card:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 14px 30px #002a321a;
 }
 
-.study-option:focus-visible {
+.study-option:focus-visible,
+.sim-card:focus-visible,
+.back-link:focus-visible {
 	outline: 3px solid var(--slate-blue);
 	outline-offset: 3px;
 }
@@ -343,6 +356,7 @@ body {
 	font-weight: 750;
 }
 
+.study-option h2,
 .study-option h3 {
 	margin: 22px 0 8px;
 	font-size: 1.25rem;
@@ -696,6 +710,66 @@ button.danger {
 .resources-booklet-banner p {
 	margin: 0;
 	color: var(--muted-jet);
+}
+
+.resources-options {
+	margin-top: 16px;
+}
+
+.back-link {
+	display: inline-block;
+	margin-bottom: 16px;
+	color: var(--muted-jet);
+	font-size: .9rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.back-link:hover {
+	color: var(--jet-black);
+	text-decoration: underline;
+}
+
+.simulations-page {
+	max-width: 1080px;
+}
+
+.sim-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+	gap: 16px;
+}
+
+.sim-card {
+	gap: 10px;
+}
+
+.badge.sim-topic-badge {
+	padding: 5px 10px;
+	font-size: .82rem;
+}
+
+.sim-icon {
+	display: grid;
+	width: 56px;
+	height: 56px;
+	margin-top: 4px;
+	place-items: center;
+	border-radius: 14px;
+	background: var(--lavender-veil);
+	color: var(--slate-blue);
+}
+
+.sim-name {
+	margin: 4px 0 0;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.sim-description {
+	margin: 0;
+	color: var(--muted-jet);
+	line-height: 1.55;
 }
 
 .orbit-page {
@@ -1754,7 +1828,8 @@ button:disabled {
 		left: auto;
 	}
 
-	.study-options {
+	.study-options,
+	.sim-grid {
 		grid-template-columns: 1fr;
 	}
 

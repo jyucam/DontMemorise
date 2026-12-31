@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { runOrbitPython, toCartesianPoints } from '../lib/pyodide-orbit';
 import type { OrbitData } from '../lib/pyodide-orbit';
+import { formatSimulationTopic } from '../lib/simulations';
 
 const ANIMATION_DURATION_MS = 8000;
 
@@ -22,7 +24,7 @@ export default function OrbitPage() {
   const points = useMemo(() => data ? toCartesianPoints(data) : [], [data]);
 
   useEffect(() => {
-    document.title = "Orbit animation — Don't Memorise";
+    document.title = "Orbital Motion — Don't Memorise";
   }, []);
 
   useEffect(() => {
@@ -158,8 +160,9 @@ export default function OrbitPage() {
 
   return (
     <main className="app orbit-page">
-      <div className="eyebrow">IB Diploma Physics · Orbital motion</div>
-      <h1>Orbit animation</h1>
+      <Link className="back-link" to="/resources/simulations">← Simulations</Link>
+      <div className="eyebrow">IB Diploma Physics · {formatSimulationTopic('D1')}</div>
+      <h1>Orbital Motion</h1>
       <p className="lead">
         The Python simulation runs in your browser through Pyodide. Change the initial
         position and velocities, then animate the resulting trajectory.

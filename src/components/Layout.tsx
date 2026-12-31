@@ -7,7 +7,7 @@ const DataBooklet = lazy(() => import('./DataBooklet'));
 export function Layout() {
   const { pathname, search } = useLocation();
   const study = useMatch('/study');
-  const resources = useMatch('/resources');
+  const resources = useMatch('/resources/*');
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [pathname, search]);
   return (
     <>

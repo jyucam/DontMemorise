@@ -9,7 +9,7 @@ const options = [
     </svg>
   ), description: 'Work through an equation, recall what each variable means, and describe the physics behind it.', link: 'Explore equations →' },
   { title: 'Definition flashcards', to: '/study?mode=definitions', icon: 'Aa', description: 'Recall the definition for each physics term. Reveal the answer when you’re ready.', link: 'Explore definitions →' },
-  { title: 'Resources & definitions', to: '/resources', icon: '≡', description: 'Open the data booklet or browse every definition in syllabus order.', link: 'Browse resources →' },
+  { title: 'Resources', to: '/resources', icon: '≡', description: 'Open the data booklet, look up definitions, or explore interactive physics simulations.', link: 'Browse resources →' },
 ];
 
 export function HomePage() {

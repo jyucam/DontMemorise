@@ -7,6 +7,8 @@ import { HomePage } from './pages/HomePage';
 
 const StudyPage = lazy(() => import('./pages/StudyPage'));
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage'));
+const DefinitionsPage = lazy(() => import('./pages/DefinitionsPage'));
+const SimulationsPage = lazy(() => import('./pages/SimulationsPage'));
 const OrbitPage = lazy(() => import('./pages/OrbitPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
@@ -20,7 +22,10 @@ export function App() {
             <Route index element={<HomePage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="resources" element={<ResourcesPage />} />
-            <Route path="orbit" element={<OrbitPage />} />
+            <Route path="resources/definitions" element={<DefinitionsPage />} />
+            <Route path="resources/simulations" element={<SimulationsPage />} />
+            <Route path="resources/simulations/orbit" element={<OrbitPage />} />
+            <Route path="orbit" element={<Navigate to="/resources/simulations/orbit" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

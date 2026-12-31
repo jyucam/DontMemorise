@@ -23,11 +23,11 @@ Vite writes the build to `dist/`, and `npm start` runs `server.js` to serve that
 ## Study and reference
 
 - **Study** (`#/study`): generate a shuffled deck of equations, definitions, or both. Choose a course level, card count, and topics. SL decks include SL content; HL decks include both levels. Reveal the answer and rate each card once per deck: **Again**, **Shaky**, or **Got it**. If you type an answer, browser-only automarking highlights matched concepts and common physics mix-ups, then suggests a rating. You always choose the final rating. Guest ratings are not saved or synced later.
-- **Resources** (`#/resources`): open the same data booklet available on Study, or browse all definitions in syllabus order. The list's SL and HL filters match the selected level exactly.
+- **Resources** (`#/resources`): open the same data booklet available on Study, browse syllabus-ordered **Definitions** (`#/resources/definitions`), or explore interactive **Simulations** (`#/resources/simulations`). The definitions list's SL and HL filters match the selected level exactly.
 - **Dashboard** (`#/dashboard`, in the account menu): review daily and weekly streaks, activity, recall accuracy, topic strength, and practice suggestions. Weekly streaks require three active days from Monday to Sunday. The exam countdown uses the first day of the saved exam month as an estimate. Reset clears saved study statistics, not your profile.
 - **Profile** (`#/profile`, in the account menu): set your display name, course level, and optional exam session, or delete your Don't Memorise account.
 
-Deep links can preselect modes and topics, for example `#/study?mode=equations&topic=A1,B5` or `#/resources?topic=C4&topic=E4`. A link to an HL-only topic enables HL content for that view without changing your profile. C4 and E4 have definitions but no equation cards.
+Deep links can preselect modes and topics, for example `#/study?mode=equations&topic=A1,B5` or `#/resources/definitions?topic=C4&topic=E4`. Older `#/resources?topic=...` links still open the filtered definitions list when they specify a valid topic. A link to an HL-only topic enables HL content for that view without changing your profile. C4 and E4 have definitions but no equation cards.
 
 ## Checks
 
