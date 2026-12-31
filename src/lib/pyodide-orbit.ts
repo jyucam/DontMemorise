@@ -1,5 +1,7 @@
 import orbitSource from '../../python_sims/orbit.py?raw';
 
+export { orbitSource };
+
 interface Pyodide {
   loadPackagesFromImports: (source: string) => Promise<void>;
   runPython: (source: string) => unknown;
@@ -38,6 +40,7 @@ export interface OrbitPoint {
   y: number;
 }
 
+const MU = 6.67e-11 * 5.97e24;
 const PYODIDE_VERSION = '0.27.7';
 const PYODIDE_INDEX_URL =
   `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -92,6 +95,26 @@ del _orbit_source
   return orbitReadyPromise;
 }
 
+export function isEllipticalOrbit({ tangentialSpeed0, r0, radialSpeed0 }: Pick<
+  OrbitOptions, 'tangentialSpeed0' | 'r0' | 'radialSpeed0'
+>): boolean {
+  if (!Number.isFinite(tangentialSpeed0) || !Number.isFinite(radialSpeed0) || !Number.isFinite(r0) || r0 <= 0) {
+    return false;
+  }
+  return 0.5 * (radialSpeed0 ** 2 + tangentialSpeed0 ** 2) - MU / r0 < 0;
+}
+
+function formatPyodideError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : String(error);
+  if (!message.includes('Traceback (most recent call last):')) {
+    return error instanceof Error ? error : new Error(message);
+  }
+
+  const traceback = message.trimEnd();
+  const lastLine = traceback.slice(traceback.lastIndexOf('\n') + 1).trim();
+  return new Error(lastLine.replace(/^ValueError: /, ''));
+}
+
 export async function runOrbitPython(options: OrbitOptions): Promise<OrbitData> {
   if (!Number.isFinite(options.tangentialSpeed0) || options.tangentialSpeed0 < 0) {
     throw new Error('Initial tangential speed must be finite and non-negative.');
@@ -118,11 +141,16 @@ export async function runOrbitPython(options: OrbitOptions): Promise<OrbitData> 
     N: options.N,
     duration: options.duration,
   }));
-  const result = pyodide.runPython(`
+  let result: unknown;
+  try {
+    result = pyodide.runPython(`
 _opts = json.loads(_orbit_options)
 del _orbit_options
 json.dumps(orbit.integrate(**_opts))
 `);
+  } catch (error) {
+    throw formatPyodideError(error);
+  }
   if (typeof result !== 'string') {
     throw new Error('Python returned an unexpected orbit result.');
   }

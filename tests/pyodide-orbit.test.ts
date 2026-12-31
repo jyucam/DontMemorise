@@ -25,6 +25,49 @@ function mockPyodide() {
 
 afterEach(() => vi.unstubAllGlobals());
 
+test('only negative specific energy gives an elliptical orbit', async () => {
+  const { isEllipticalOrbit } = await import('../src/lib/pyodide-orbit.ts');
+  const speed = 4096;
+  const r0 = (6.67e-11 * 5.97e24) / speed ** 2;
+  const initial = { tangentialSpeed0: speed, r0 };
+
+  expect(isEllipticalOrbit({ ...initial, radialSpeed0: 0 })).toBe(true);
+  // At equal radial and tangential speeds, the energy is exactly zero (parabolic).
+  expect(isEllipticalOrbit({ ...initial, radialSpeed0: speed })).toBe(false);
+  expect(isEllipticalOrbit({ ...initial, radialSpeed0: 2 * speed })).toBe(false);
+});
+
+test('non-finite initial conditions and non-positive radii are not elliptical', async () => {
+  const { isEllipticalOrbit } = await import('../src/lib/pyodide-orbit.ts');
+
+  expect(isEllipticalOrbit({ ...options, tangentialSpeed0: NaN })).toBe(false);
+  expect(isEllipticalOrbit({ ...options, radialSpeed0: -Infinity })).toBe(false);
+  expect(isEllipticalOrbit({ ...options, r0: Infinity })).toBe(false);
+  expect(isEllipticalOrbit({ ...options, r0: 0 })).toBe(false);
+  expect(isEllipticalOrbit({ ...options, r0: -1 })).toBe(false);
+});
+
+test.each(['ValueError: The trajectory reaches r <= 0.', 'The trajectory reaches r <= 0.'])(
+  'orbit integration reports only the message from traceback line %j',
+  async lastLine => {
+    const { runPython } = mockPyodide();
+    const traceback = [
+      'Traceback (most recent call last):',
+      '  File "/lib/python312.zip/_pyodide/_base.py", line 597, in eval_code',
+      '  File "orbit.py", line 85, in integrate',
+      lastLine,
+      '\n',
+    ].join('\n');
+    runPython.mockImplementation(source => {
+      if (source.includes('orbit.integrate(**_opts)')) throw new Error(traceback);
+      return undefined;
+    });
+    const { runOrbitPython } = await import('../src/lib/pyodide-orbit.ts');
+
+    await expect(runOrbitPython(options)).rejects.toThrow(/^The trajectory reaches r <= 0\.$/);
+  },
+);
+
 test('concurrent orbit calls wait for one package load and one module initialization', async () => {
   const { loadPackagesFromImports, runPython, set, loadPyodide } = mockPyodide();
   const packagesStarted = Promise.withResolvers<void>();

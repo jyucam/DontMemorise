@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { runOrbitPython, toCartesianPoints } from '../lib/pyodide-orbit';
+import { isEllipticalOrbit, orbitSource, runOrbitPython, toCartesianPoints } from '../lib/pyodide-orbit';
 import type { OrbitData } from '../lib/pyodide-orbit';
 import { formatSimulationTopic } from '../lib/simulations';
 
@@ -22,6 +22,7 @@ export default function OrbitPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const points = useMemo(() => data ? toCartesianPoints(data) : [], [data]);
+  const usingPeriod = usePeriod && isEllipticalOrbit({ tangentialSpeed0, r0, radialSpeed0 });
 
   useEffect(() => {
     document.title = "Orbital Motion — Don't Memorise";
@@ -38,7 +39,7 @@ export default function OrbitPage() {
           r0,
           radialSpeed0,
           N,
-          duration: usePeriod ? null : duration,
+          duration: usingPeriod ? null : duration,
         });
         if (!cancelled) {
           setData(result);
@@ -59,7 +60,7 @@ export default function OrbitPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [N, duration, r0, radialSpeed0, tangentialSpeed0, usePeriod]);
+  }, [N, duration, r0, radialSpeed0, tangentialSpeed0, usingPeriod]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -67,12 +68,17 @@ export default function OrbitPage() {
     const context = canvas.getContext('2d');
     if (!context) return;
 
+    if (points.length < 2) {
+      context.resetTransform();
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
     let animationFrame = 0;
     let previousTimestamp: number | null = null;
     let resizeObserver: ResizeObserver | null = null;
 
     const draw = (elapsed: number) => {
-      if (points.length < 2) return;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const dpr = window.devicePixelRatio || 1;
@@ -214,7 +220,7 @@ export default function OrbitPage() {
           </label>
           <label>Duration (s)
             <input type="number" min="0.001" step="0.001" value={duration}
-              disabled={usePeriod} onChange={event => setDuration(Number(event.target.value))} />
+              disabled={usingPeriod} onChange={event => setDuration(Number(event.target.value))} />
           </label>
           <label>
             <input type="checkbox" checked={usePeriod} onChange={event => setUsePeriod(event.target.checked)} />
@@ -222,6 +228,10 @@ export default function OrbitPage() {
           </label>
         </div>
       </section>
+      <details className="orbit-code">
+        <summary>View Python code (orbit.py)</summary>
+        <pre><code>{orbitSource}</code></pre>
+      </details>
     </main>
   );
 }
