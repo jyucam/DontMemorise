@@ -2,6 +2,7 @@ import orbitSource from '../../python_sims/orbit.py?raw';
 
 interface Pyodide {
   runPython: (source: string) => unknown;
+  globals: { set: (name: string, value: unknown) => void };
 }
 
 interface PyodideLoader {
@@ -61,32 +62,57 @@ async function getPyodide(): Promise<Pyodide> {
         throw new Error('Pyodide did not initialize.');
       }
       return window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+    }).catch(error => {
+      pyodidePromise = null;
+      throw error;
     });
   }
   return pyodidePromise;
 }
 
 export async function runOrbitPython(options: OrbitOptions): Promise<OrbitData> {
+  if (!Number.isFinite(options.tangentialSpeed0) || options.tangentialSpeed0 < 0) {
+    throw new Error('Initial tangential speed must be finite and non-negative.');
+  }
+  if (!Number.isFinite(options.r0) || options.r0 <= 0) {
+    throw new Error('Initial radius must be finite and positive.');
+  }
+  if (!Number.isFinite(options.radialSpeed0)) {
+    throw new Error('Initial radial speed must be finite.');
+  }
+  if (!Number.isInteger(options.N) || options.N < 3) {
+    throw new Error('Steps must be a whole number of at least 3.');
+  }
+  if (options.duration !== null && (!Number.isFinite(options.duration) || options.duration <= 0)) {
+    throw new Error('Duration must be finite and positive.');
+  }
+
   const pyodide = await getPyodide();
 
   if (!sourceLoaded) {
-    pyodide.runPython(orbitSource);
+    // Load into a named module so `if __name__ == "__main__": plot()` does not run in Pyodide.
+    pyodide.globals.set('_orbit_source', orbitSource);
+    pyodide.runPython(`
+import json, types
+orbit = types.ModuleType('orbit')
+exec(compile(_orbit_source, 'orbit.py', 'exec'), orbit.__dict__)
+del _orbit_source
+`);
     sourceLoaded = true;
   }
 
-  const duration = options.duration === null ? 'None' : options.duration;
-  const source = `
-import json
-result = integrate(
-    tangential_speed0=${options.tangentialSpeed0},
-    r0=${options.r0},
-    radial_speed0=${options.radialSpeed0},
-    N=${options.N},
-    duration=${duration},
-)
-json.dumps(result)
-`;
-  const result = pyodide.runPython(source);
+  pyodide.globals.set('_orbit_options', JSON.stringify({
+    tangential_speed0: options.tangentialSpeed0,
+    r0: options.r0,
+    radial_speed0: options.radialSpeed0,
+    N: options.N,
+    duration: options.duration,
+  }));
+  const result = pyodide.runPython(`
+_opts = json.loads(_orbit_options)
+del _orbit_options
+json.dumps(orbit.integrate(**_opts))
+`);
   if (typeof result !== 'string') {
     throw new Error('Python returned an unexpected orbit result.');
   }
