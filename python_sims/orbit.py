@@ -1,4 +1,4 @@
-import math
+import numpy as np
 
 G = 6.67e-11
 M = 5.97e24
@@ -26,7 +26,7 @@ def orbital_period(tangential_speed0, r0, radial_speed0):
     if energy >= 0:
         return None
     semi_major_axis = -MU / (2 * energy)
-    return 2 * math.pi * math.sqrt(semi_major_axis**3 / MU)
+    return float(2 * np.pi * np.sqrt(semi_major_axis**3 / MU))
 
 
 def angular_velocity(r, angular_momentum):
@@ -47,13 +47,13 @@ def integrate(
     N=1000,
     duration=None,
 ):
-    if not math.isfinite(tangential_speed0) or tangential_speed0 < 0:
+    if not np.isfinite(float(tangential_speed0)) or tangential_speed0 < 0:
         raise ValueError("tangential_speed0 must be finite and non-negative.")
-    if not math.isfinite(r0) or r0 <= 0:
+    if not np.isfinite(float(r0)) or r0 <= 0:
         raise ValueError("r0 must be finite and positive.")
-    if not math.isfinite(radial_speed0):
+    if not np.isfinite(float(radial_speed0)):
         raise ValueError("radial_speed0 must be finite.")
-    if not isinstance(N, int) or N < 3:
+    if isinstance(N, bool) or not isinstance(N, int) or N < 3:
         raise ValueError("N must be an integer of at least 3.")
 
     kind = trajectory_type(tangential_speed0, r0, radial_speed0)
@@ -63,14 +63,14 @@ def integrate(
         if period is None:
             raise ValueError("duration is required for an open trajectory.")
         duration = period
-    if not math.isfinite(duration) or duration <= 0:
+    if not np.isfinite(float(duration)) or duration <= 0:
         raise ValueError("duration must be finite and positive.")
 
     initial_angular_velocity = tangential_speed0 / r0
     angular_momentum = r0**2 * initial_angular_velocity
     dt = duration / N
-    radii = [r0]
-    angles = [0.0]
+    radii = np.empty(N, dtype=np.float64)
+    radii[0] = r0
     r_previous = r0
     r_current = r0
 
@@ -91,43 +91,20 @@ def integrate(
         if r_new <= 0:
             raise ValueError("The trajectory reaches r <= 0.")
 
-        theta_new = (
-            angles[-1]
-            + (
-                angular_velocity(r_current, angular_momentum)
-                + angular_velocity(r_new, angular_momentum)
-            ) * dt / 2
-        )
-        radii.append(r_new)
-        angles.append(theta_new)
+        radii[i] = r_new
         r_previous = r_current
         r_current = r_new
 
+    omega = angular_velocity(radii, angular_momentum)
+    angles = np.empty(N, dtype=np.float64)
+    angles[0] = 0.0
+    angles[1:] = np.cumsum(0.5 * (omega[:-1] + omega[1:]) * dt)
+
     return {
-        "radii": radii,
-        "angles": angles,
-        "period": period,
-        "dt": dt,
-        "duration": duration,
+        "radii": radii.tolist(),
+        "angles": angles.tolist(),
+        "period": float(period) if period is not None else None,
+        "dt": float(dt),
+        "duration": float(duration),
         "trajectory_type": kind,
     }
-
-
-def plot():
-    from matplotlib import pyplot as plt
-
-    data = integrate()
-    radii = data["radii"]
-    angles = data["angles"]
-    x = [r * math.cos(theta) for r, theta in zip(radii, angles)]
-    y = [r * math.sin(theta) for r, theta in zip(radii, angles)]
-
-    plt.plot(x, y)
-    plt.axis("equal")
-    plt.xlabel("x")
-    plt.ylabel("y")
-    plt.show()
-
-
-if __name__ == "__main__":
-    plot()

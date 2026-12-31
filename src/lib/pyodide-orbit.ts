@@ -1,6 +1,7 @@
 import orbitSource from '../../python_sims/orbit.py?raw';
 
 interface Pyodide {
+  loadPackagesFromImports: (source: string) => Promise<void>;
   runPython: (source: string) => unknown;
   globals: { set: (name: string, value: unknown) => void };
 }
@@ -41,7 +42,7 @@ const PYODIDE_VERSION = '0.27.7';
 const PYODIDE_INDEX_URL =
   `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 let pyodidePromise: Promise<Pyodide> | null = null;
-let sourceLoaded = false;
+let orbitReadyPromise: Promise<Pyodide> | null = null;
 
 function loadPyodideScript(): Promise<void> {
   if (window.loadPyodide) return Promise.resolve();
@@ -70,6 +71,27 @@ async function getPyodide(): Promise<Pyodide> {
   return pyodidePromise;
 }
 
+function getOrbitPyodide(): Promise<Pyodide> {
+  if (!orbitReadyPromise) {
+    orbitReadyPromise = getPyodide().then(async pyodide => {
+      await pyodide.loadPackagesFromImports(orbitSource);
+      // Keep the orbit source in its own module namespace.
+      pyodide.globals.set('_orbit_source', orbitSource);
+      pyodide.runPython(`
+import json, types
+orbit = types.ModuleType('orbit')
+exec(compile(_orbit_source, 'orbit.py', 'exec'), orbit.__dict__)
+del _orbit_source
+`);
+      return pyodide;
+    }).catch(error => {
+      orbitReadyPromise = null;
+      throw error;
+    });
+  }
+  return orbitReadyPromise;
+}
+
 export async function runOrbitPython(options: OrbitOptions): Promise<OrbitData> {
   if (!Number.isFinite(options.tangentialSpeed0) || options.tangentialSpeed0 < 0) {
     throw new Error('Initial tangential speed must be finite and non-negative.');
@@ -87,19 +109,7 @@ export async function runOrbitPython(options: OrbitOptions): Promise<OrbitData> 
     throw new Error('Duration must be finite and positive.');
   }
 
-  const pyodide = await getPyodide();
-
-  if (!sourceLoaded) {
-    // Load into a named module so `if __name__ == "__main__": plot()` does not run in Pyodide.
-    pyodide.globals.set('_orbit_source', orbitSource);
-    pyodide.runPython(`
-import json, types
-orbit = types.ModuleType('orbit')
-exec(compile(_orbit_source, 'orbit.py', 'exec'), orbit.__dict__)
-del _orbit_source
-`);
-    sourceLoaded = true;
-  }
+  const pyodide = await getOrbitPyodide();
 
   pyodide.globals.set('_orbit_options', JSON.stringify({
     tangential_speed0: options.tangentialSpeed0,
