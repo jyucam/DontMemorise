@@ -698,6 +698,89 @@ button.danger {
 	color: var(--muted-jet);
 }
 
+.orbit-page {
+	max-width: 1100px;
+}
+
+.orbit-panel {
+	margin-top: 2rem;
+	padding: 1rem;
+	border: 1px solid #d9e2ec;
+	border-radius: 1rem;
+	background: #fff;
+}
+
+.orbit-canvas {
+	display: block;
+	width: 100%;
+	height: min(70vh, 620px);
+	min-height: 360px;
+	background: #f8fafc;
+	border-radius: .75rem;
+}
+
+.orbit-controls {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin-top: 1rem;
+}
+
+.orbit-controls button,
+.orbit-controls select {
+	padding: .55rem .8rem;
+	border: 1px solid #cbd5e1;
+	border-radius: .45rem;
+	background: #fff;
+	color: #0f172a;
+	font: inherit;
+}
+
+.orbit-controls label {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.orbit-controls span {
+	margin-left: auto;
+	color: #475569;
+}
+
+.orbit-status {
+	margin: .75rem 0 0;
+	color: #475569;
+}
+
+.orbit-error {
+	color: #b91c1c;
+}
+
+.orbit-inputs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: .75rem;
+	margin-top: 1rem;
+}
+
+.orbit-inputs label {
+	display: flex;
+	flex-direction: column;
+	gap: .35rem;
+	color: #475569;
+	font-size: .9rem;
+}
+
+.orbit-inputs input[type="number"] {
+	padding: .55rem .7rem;
+	border: 1px solid #cbd5e1;
+	border-radius: .45rem;
+	background: #fff;
+	color: #0f172a;
+	font: inherit;
+}
+
 .definition-list {
 	margin-top: 28px;
 }

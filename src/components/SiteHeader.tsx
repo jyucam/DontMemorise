@@ -9,6 +9,7 @@ export function SiteHeader() {
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/study">Study</NavLink>
         <NavLink to="/resources">Resources</NavLink>
+        <NavLink to="/orbit">Orbit</NavLink>
         <AuthMenu />
       </nav>
     </header>
